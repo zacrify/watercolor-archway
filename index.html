@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>5-Pass Watercolor Archway Studio & 2.5D Tunnel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js r128 (Reliable Non-Module UMD Build) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #F8F4EC;
+            font-family: 'Inter', sans-serif;
+            color: #3d3128;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        #webgl-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        #webgl-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .paper-vignette {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(
+                ellipse at center,
+                rgba(248, 244, 236, 0) 62%,
+                rgba(232, 224, 208, 0.22) 86%,
+                rgba(214, 202, 182, 0.44) 100%
+            );
+            z-index: 5;
+        }
+        .paper-glass {
+            background: rgba(248, 244, 236, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(110, 82, 60, 0.18);
+            box-shadow: 0 10px 30px rgba(61, 49, 40, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+        .btn-soft {
+            transition: all 0.18s ease;
+        }
+        .btn-soft:active {
+            transform: scale(0.97);
+        }
+        .btn-active {
+            background-color: #5b7f52 !important;
+            color: #f8f4ec !important;
+            border-color: #4a6a42 !important;
+            box-shadow: 0 2px 8px rgba(91, 127, 82, 0.28);
+        }
+        /* Custom Storybook Range Sliders */
+        input[type="range"].wc-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 5px;
+            background: rgba(110, 82, 60, 0.20);
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].wc-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #5b7f52;
+            border: 2px solid #f8f4ec;
+            box-shadow: 0 1px 4px rgba(61, 49, 40, 0.35);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+        input[type="range"].wc-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"].wc-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #5b7f52;
+            border: 2px solid #f8f4ec;
+            box-shadow: 0 1px 4px rgba(61, 49, 40, 0.35);
+            cursor: pointer;
+        }
+        /* Subtle custom scrollbar for control panel */
+        .panel-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .panel-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .panel-scroll::-webkit-scrollbar-thumb {
+            background: rgba(110, 82, 60, 0.24);
+            border-radius: 999px;
+        }
+        .drop-highlight {
+            border-color: #5b7f52 !important;
+            background-color: rgba(91, 127, 82, 0.14) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- WebGL Viewport -->
+    <div id="webgl-container"></div>
+    <div class="paper-vignette"></div>
+
+    <!-- Top-Left Title & Mode Switcher -->
+    <div class="fixed top-3 left-3 z-20 flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-68px)]">
+        <div class="paper-glass pointer-events-auto rounded-2xl px-3.5 py-2 flex flex-wrap items-center gap-3">
+            <div class="flex flex-col">
+                <h1 class="font-serif-title text-lg sm:text-xl font-bold leading-tight text-[#3a2a1e] tracking-tight">
+                    5-Pass Watercolor Archway Studio
+                </h1>
+                <span id="statusSubtitle" class="text-[10px] text-[#6e523c]/85">
+                    Procedural Storybook Fallback • Drop your 5 layers anytime
+                </span>
+            </div>
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-[#e8dfd0]/80 border border-[#6e523c]/15">
+                <button id="btnModeStudio" class="btn-soft btn-active px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer">
+                    Single Archway Studio
+                </button>
+                <button id="btnModeTunnel" class="btn-soft px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#3d3128] hover:bg-[#f8f4ec]/60 cursor-pointer">
+                    2.5D Forest Tunnel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top-Right Collapsible Control Panel -->
+    <div class="fixed top-3 right-3 z-30 flex flex-col items-end gap-2 max-w-[310px] w-[calc(100vw-24px)] pointer-events-none">
+        <!-- Collapse Toggle Button -->
+        <button id="btnTogglePanel" class="paper-glass btn-soft pointer-events-auto px-3 py-2 rounded-xl flex items-center gap-2 text-xs font-medium text-[#3d3128] cursor-pointer">
+            <svg class="w-4 h-4 text-[#5b7f52]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+            </svg>
+            <span id="lblTogglePanel">Studio Controls</span>
+        </button>
+
+        <!-- Control Panel Body -->
+        <div id="controlPanel" class="paper-glass pointer-events-auto w-full rounded-2xl p-3 flex flex-col gap-3 max-h-[calc(100vh-155px)] overflow-y-auto panel-scroll">
+            <!-- 1. Smart 5-File Drag & Drop -->
+            <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e523c]/85">5-Pass Artwork</span>
+                    <button id="btnResetAssets" class="text-[11px] font-medium text-[#96653f] hover:text-[#3d3128] underline cursor-pointer">
+                        Reset to Default
+                    </button>
+                </div>
+
+                <label id="multiDropzone" class="btn-soft flex flex-col items-center justify-center gap-1 p-2.5 rounded-xl border-2 border-dashed border-[#8a684b]/35 bg-[#f2ecdf]/80 hover:bg-[#ebe3d2] cursor-pointer text-center">
+                    <svg class="w-5 h-5 text-[#5b7f52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                    </svg>
+                    <span class="text-xs font-medium text-[#3d3128]">Drop all 5 layer images here</span>
+                    <span class="text-[10px] text-[#6e523c]/80">Auto-matches filenames by keywords</span>
+                    <input id="multiFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden">
+                </label>
+
+                <!-- 5 Individual Layer Cards -->
+                <div class="flex flex-col gap-1.5">
+                    <!-- 2A: Light Trunk Underwash -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#efe9dc]/80 border border-[#6e523c]/15">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbTrunkLight" alt="2A Light Trunk" class="w-10 h-6 object-cover rounded-md bg-white border border-[#6e523c]/20 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">2A. Light Trunk Wash</span>
+                                    <span id="tagTrunkLight" class="text-[9px] text-[#8a684b] truncate">Default Procedural</span>
+                                </div>
+                                <input id="uploadTrunkLight" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visTrunkLight" type="checkbox" checked title="Toggle Visibility" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#6e523c]/75">Opacity</span>
+                            <input id="opTrunkLight" type="range" min="0" max="1" step="0.01" value="0.95" class="wc-slider flex-1">
+                            <span id="lblOpTrunkLight" class="text-[10px] font-medium text-[#5e4a3a] w-7 text-right tabular-nums">95%</span>
+                        </div>
+                    </div>
+
+                    <!-- 2B: Dark Trunk Glaze -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#efe9dc]/80 border border-[#6e523c]/15">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbTrunkDark" alt="2B Dark Trunk" class="w-10 h-6 object-cover rounded-md bg-white border border-[#6e523c]/20 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">2B. Dark Trunk Glaze</span>
+                                    <span id="tagTrunkDark" class="text-[9px] text-[#8a684b] truncate">Default Procedural</span>
+                                </div>
+                                <input id="uploadTrunkDark" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visTrunkDark" type="checkbox" checked title="Toggle Visibility" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#6e523c]/75">Opacity</span>
+                            <input id="opTrunkDark" type="range" min="0" max="1" step="0.01" value="0.72" class="wc-slider flex-1">
+                            <span id="lblOpTrunkDark" class="text-[10px] font-medium text-[#5e4a3a] w-7 text-right tabular-nums">72%</span>
+                        </div>
+                    </div>
+
+                    <!-- 3: Canopy Blooms -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#efe9dc]/80 border border-[#6e523c]/15">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbCanopy" alt="3 Canopy Blooms" class="w-10 h-6 object-cover rounded-md bg-white border border-[#6e523c]/20 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">3. Canopy Blooms</span>
+                                    <span id="tagCanopy" class="text-[9px] text-[#8a684b] truncate">Default Procedural</span>
+                                </div>
+                                <input id="uploadCanopy" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visCanopy" type="checkbox" checked title="Toggle Visibility" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#6e523c]/75">Opacity</span>
+                            <input id="opCanopy" type="range" min="0" max="1" step="0.01" value="0.95" class="wc-slider flex-1">
+                            <span id="lblOpCanopy" class="text-[10px] font-medium text-[#5e4a3a] w-7 text-right tabular-nums">95%</span>
+                        </div>
+                    </div>
+
+                    <!-- 4: Moss & Shadows -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#efe9dc]/80 border border-[#6e523c]/15">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbShadow" alt="4 Moss & Shadows" class="w-10 h-6 object-cover rounded-md bg-white border border-[#6e523c]/20 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">4. Moss & Shadows</span>
+                                    <span id="tagShadow" class="text-[9px] text-[#8a684b] truncate">Default Procedural</span>
+                                </div>
+                                <input id="uploadShadow" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visShadow" type="checkbox" checked title="Toggle Visibility" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#6e523c]/75">Opacity</span>
+                            <input id="opShadow" type="range" min="0" max="1" step="0.01" value="0.48" class="wc-slider flex-1">
+                            <span id="lblOpShadow" class="text-[10px] font-medium text-[#5e4a3a] w-7 text-right tabular-nums">48%</span>
+                        </div>
+                    </div>
+
+                    <!-- 1: Pen-and-Ink Contours -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#efe9dc]/80 border border-[#6e523c]/15">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbInk" alt="1 Pen-and-Ink" class="w-10 h-6 object-cover rounded-md bg-white border border-[#6e523c]/20 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">1. Pen-and-Ink Contours</span>
+                                    <span id="tagInk" class="text-[9px] text-[#8a684b] truncate">Default Procedural</span>
+                                </div>
+                                <input id="uploadInk" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visInk" type="checkbox" checked title="Toggle Visibility" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#6e523c]/75">Opacity</span>
+                            <input id="opInk" type="range" min="0" max="1" step="0.01" value="0.85" class="wc-slider flex-1">
+                            <span id="lblOpInk" class="text-[10px] font-medium text-[#5e4a3a] w-7 text-right tabular-nums">85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-px bg-[#6e523c]/15"></div>
+
+            <!-- 2. Blend Mode & Choreography -->
+            <div class="flex flex-col gap-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e523c]/85">Blending & Choreography</span>
+
+                <!-- Blend Mode Toggle -->
+                <div class="flex flex-col gap-1">
+                    <span class="text-[10px] font-medium text-[#6e523c]/85">Watercolor Blend Mode</span>
+                    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#e8dfd0]/80 border border-[#6e523c]/15">
+                        <button id="btnBlendGlaze" class="btn-soft btn-active py-1.5 px-2 rounded-lg text-[11px] font-medium cursor-pointer">
+                            Luminous Glaze
+                        </button>
+                        <button id="btnBlendMultiply" class="btn-soft py-1.5 px-2 rounded-lg text-[11px] font-medium text-[#3d3128] hover:bg-[#f8f4ec]/60 cursor-pointer">
+                            Pure Multiply
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ink First vs Ink Last -->
+                <div class="flex flex-col gap-1">
+                    <span class="text-[10px] font-medium text-[#6e523c]/85">Ink Pass Timing</span>
+                    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#e8dfd0]/80 border border-[#6e523c]/15">
+                        <button id="btnInkFirst" class="btn-soft py-1.5 px-2 rounded-lg text-[11px] font-medium text-[#3d3128] hover:bg-[#f8f4ec]/60 cursor-pointer">
+                            Ink First
+                        </button>
+                        <button id="btnInkLast" class="btn-soft btn-active py-1.5 px-2 rounded-lg text-[11px] font-medium cursor-pointer">
+                            Ink Last
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dark Glaze Delay (0 - 0.35) -->
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Dark Glaze Delay (2B)</span>
+                        <span id="lblGlazeDelay" class="font-medium tabular-nums">+12%</span>
+                    </div>
+                    <input id="sliderGlazeDelay" type="range" min="0.00" max="0.35" step="0.01" value="0.12" class="wc-slider w-full">
+                </div>
+
+                <!-- Wet Edge Intensity (0 - 1.0) -->
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Wet Edge Intensity</span>
+                        <span id="lblWetEdge" class="font-medium tabular-nums">65%</span>
+                    </div>
+                    <input id="sliderWetEdge" type="range" min="0.0" max="1.0" step="0.05" value="0.65" class="wc-slider w-full">
+                </div>
+
+                <!-- Paper Grain Strength -->
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Paper Grain Strength</span>
+                        <span id="lblPaperGrain" class="font-medium tabular-nums">1.0x</span>
+                    </div>
+                    <input id="sliderPaperGrain" type="range" min="0.0" max="2.0" step="0.1" value="1.0" class="wc-slider w-full">
+                </div>
+
+                <!-- Paint Speed -->
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Paint Speed</span>
+                        <span id="lblPaintSpeed" class="font-medium tabular-nums">1.0x</span>
+                    </div>
+                    <input id="sliderPaintSpeed" type="range" min="0.3" max="2.5" step="0.1" value="1.0" class="wc-slider w-full">
+                </div>
+            </div>
+
+            <div class="h-px bg-[#6e523c]/15"></div>
+
+            <!-- 3. Tunnel Controls (Visible in 2.5D Tunnel Mode) -->
+            <div id="tunnelOptionsBlock" class="hidden flex-col gap-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e523c]/85">2.5D Tunnel Controls</span>
+                <label class="flex items-center justify-between gap-2 cursor-pointer text-xs">
+                    <span class="font-medium">Auto-Walk Forward</span>
+                    <input id="chkAutoWalk" type="checkbox" checked class="accent-[#5b7f52] w-4 h-4 cursor-pointer">
+                </label>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Walk Speed</span>
+                        <span id="lblWalkSpeed" class="font-medium tabular-nums">1.0x</span>
+                    </div>
+                    <input id="sliderWalkSpeed" type="range" min="0.3" max="2.5" step="0.1" value="1.0" class="wc-slider w-full">
+                </div>
+
+                <label class="flex items-center justify-between gap-2 cursor-pointer text-xs">
+                    <div class="flex flex-col">
+                        <span class="font-medium">Paper-Cutout Occlusion</span>
+                        <span class="text-[10px] text-[#6e523c]/80">Front trees block back trees cleanly</span>
+                    </div>
+                    <input id="chkOcclusion" type="checkbox" checked class="accent-[#35696d] w-4 h-4 cursor-pointer">
+                </label>
+                <div class="h-px bg-[#6e523c]/15"></div>
+            </div>
+
+            <!-- 4. Debug Geodesic Flow Map Toggle -->
+            <label class="flex items-center justify-between gap-2 cursor-pointer text-xs">
+                <div class="flex flex-col">
+                    <span class="font-medium">View Geodesic Flow Map</span>
+                    <span class="text-[10px] text-[#6e523c]/80">Inspect root-to-tip BFS wavefront</span>
+                </div>
+                <input id="chkDebugFlow" type="checkbox" class="accent-[#96653f] w-4 h-4 cursor-pointer">
+            </label>
+        </div>
+    </div>
+
+    <!-- Bottom Floating Studio Timeline Bar with Live 5-Track Gantt Choreography -->
+    <div id="studioBottomBar" class="fixed bottom-3 left-0 right-0 flex justify-center px-3 z-20 pointer-events-none">
+        <div class="paper-glass pointer-events-auto rounded-2xl px-3.5 py-2.5 w-full max-w-2xl flex flex-col gap-2">
+            <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                <button id="btnPlayPause" class="btn-soft btn-active w-8 h-8 rounded-full flex items-center justify-center shrink-0 cursor-pointer" title="Play / Pause (Space)">
+                    <svg id="iconPause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+                    </svg>
+                    <svg id="iconPlay" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+
+                <button id="btnReplayStudio" class="btn-soft px-2.5 py-1.5 rounded-full text-xs font-medium bg-[#efe9dc] hover:bg-[#e6dccb] text-[#3d3128] border border-[#6e523c]/20 flex items-center gap-1 shrink-0 cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-[#96653f]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>Restart</span>
+                </button>
+
+                <button id="btnLoopStudio" class="btn-soft btn-active px-2.5 py-1.5 rounded-full text-xs font-medium border flex items-center gap-1 shrink-0 cursor-pointer" title="Toggle Loop">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114.93-4M20 12a8 8 0 01-14.93 4m14.93-4h-3m-12 0h3"></path>
+                    </svg>
+                    <span>Loop</span>
+                </button>
+
+                <div class="flex-1 flex items-center gap-2 min-w-[140px]">
+                    <input id="timelineSlider" type="range" min="0" max="1" step="0.002" value="0" class="wc-slider w-full">
+                    <span id="lblTimeline" class="text-xs font-medium text-[#3d3128] w-9 text-right tabular-nums">0%</span>
+                </div>
+            </div>
+
+            <!-- Live 5-Track Gantt Choreography Bar -->
+            <div class="relative w-full flex flex-col gap-1 pt-0.5">
+                <div id="ganttPlayhead" class="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[#3a2a1e]/80 z-10 rounded-full" style="left: 0%;"></div>
+
+                <div class="relative h-3 w-full rounded-full bg-[#e6ddcd]/75 overflow-hidden flex items-center">
+                    <div id="ganttTrunkLight" class="absolute top-0 bottom-0 rounded-full bg-[#d4a86e]/90 flex items-center px-1.5">
+                        <span class="text-[8.5px] font-semibold text-[#3a2a1e] truncate">2A Light Wash</span>
+                    </div>
+                </div>
+                <div class="relative h-3 w-full rounded-full bg-[#e6ddcd]/75 overflow-hidden flex items-center">
+                    <div id="ganttTrunkDark" class="absolute top-0 bottom-0 rounded-full bg-[#8e5332]/90 flex items-center px-1.5">
+                        <span class="text-[8.5px] font-semibold text-[#f8f4ec] truncate">2B Dark Glaze</span>
+                    </div>
+                </div>
+                <div class="relative h-3 w-full rounded-full bg-[#e6ddcd]/75 overflow-hidden flex items-center">
+                    <div id="ganttCanopy" class="absolute top-0 bottom-0 rounded-full bg-[#7ea66c]/90 flex items-center px-1.5">
+                        <span class="text-[8.5px] font-semibold text-[#f8f4ec] truncate">3 Canopy Blooms</span>
+                    </div>
+                </div>
+                <div class="relative h-3 w-full rounded-full bg-[#e6ddcd]/75 overflow-hidden flex items-center">
+                    <div id="ganttShadow" class="absolute top-0 bottom-0 rounded-full bg-[#35696d]/90 flex items-center px-1.5">
+                        <span class="text-[8.5px] font-semibold text-[#f8f4ec] truncate">4 Moss & Shadows</span>
+                    </div>
+                </div>
+                <div class="relative h-3 w-full rounded-full bg-[#e6ddcd]/75 overflow-hidden flex items-center">
+                    <div id="ganttInk" class="absolute top-0 bottom-0 rounded-full bg-[#3a2a1e]/90 flex items-center px-1.5">
+                        <span class="text-[8.5px] font-semibold text-[#f8f4ec] truncate">1 Pen-and-Ink</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Floating Tunnel Walk Bar (2.5D Forest Tunnel Mode) -->
+    <div id="tunnelBottomBar" class="hidden fixed bottom-4 left-0 right-0 justify-center px-3 z-20 pointer-events-none">
+        <div class="paper-glass pointer-events-auto rounded-full px-2.5 py-2 flex items-center gap-2">
+            <button id="btnWalkHold" class="btn-soft flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-[#3d3128] bg-[#efe9dc]/85 hover:bg-[#e6dccb] border border-[#6e523c]/20 cursor-pointer">
+                <svg class="w-4 h-4 text-[#5b7f52]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                </svg>
+                <span>Hold to Walk</span>
+            </button>
+
+            <button id="btnAutoBottom" class="btn-soft btn-active flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border cursor-pointer">
+                <span>Auto-Walk</span>
+            </button>
+
+            <button id="btnReplayTunnel" class="btn-soft flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#3d3128] bg-[#efe9dc]/85 hover:bg-[#e6dccb] border border-[#6e523c]/20 cursor-pointer">
+                <span>Replay</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // =====================================================================
+            // 1. CONSTANTS & STATE
+            // =====================================================================
+            const PAPER_COLOR = new THREE.Color('#F8F4EC');
+            const LAYER_KEYS = ['trunkLight', 'trunkDark', 'canopy', 'shadow', 'ink'];
+            const BFS_W = 256;
+            const BFS_H = 144;
+
+            const state = {
+                mode: 'studio', // 'studio' | 'tunnel'
+                playing: true,
+                loop: true,
+                timeline: 0.0,
+                paintSpeed: 1.0,
+                inkFirst: false,
+                blendMode: 0.0, // 0.0 = Luminous Glaze, 1.0 = Pure Multiply
+                glazeDelay: 0.12,
+                wetEdge: 0.65,
+                paperGrain: 1.0,
+                debugFlow: false,
+                autoWalk: true,
+                walkSpeed: 1.0,
+                occlusion: true,
+                holdWalk: false,
+                keyWalk: false,
+                mouseX: 0,
+                mouseY: 0,
+                customCount: 0
+            };
+
+            const layerTextures = {};
+            const layerCanvases = {};
+            let trunkFlowTexture = null;
+            let inkFlowTexture = null;
+
+            // =====================================================================
+            // 2. PROCEDURAL STORYBOOK ARCHWAY FALLBACK GENERATOR (1024 x 576)
+            //    Generates 5 aligned watercolor passes on pure #FFFFFF backgrounds
+            // =====================================================================
+            function createCanvas(w, h) {
+                const c = document.createElement('canvas');
+                c.width = w;
+                c.height = h;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, w, h);
+                return { c, ctx };
+            }
+
+            // Shared organic branch skeleton for both trunks so all 5 passes align perfectly
+            const BRANCH_PATHS = [
+                // Left Trunk Main & Forks
+                { pts: [[135, 515], [140, 420], [160, 320], [215, 225], [260, 125], [275, 55]], wStart: 54, wEnd: 7 },
+                { pts: [[160, 320], [115, 255], [75, 190], [45, 145]], wStart: 28, wEnd: 5 },
+                { pts: [[148, 365], [95, 310], [50, 270]], wStart: 20, wEnd: 4 },
+                { pts: [[180, 290], [250, 235], [305, 155], [355, 85], [415, 55]], wStart: 26, wEnd: 5 },
+                { pts: [[215, 225], [295, 130], [380, 75], [445, 62]], wStart: 18, wEnd: 4 },
+                // Right Trunk Main & Arching Branches
+                { pts: [[865, 515], [855, 420], [840, 325], [810, 230], [770, 130], [745, 55]], wStart: 62, wEnd: 8 },
+                { pts: [[840, 345], [745, 260], [670, 155], [575, 95], [475, 65], [390, 45]], wStart: 34, wEnd: 5 },
+                { pts: [[855, 295], [890, 195], [905, 95]], wStart: 30, wEnd: 8 },
+                { pts: [[878, 250], [935, 210], [968, 178]], wStart: 20, wEnd: 5 },
+                { pts: [[670, 155], [600, 120], [545, 78]], wStart: 14, wEnd: 3 }
+            ];
+
+            function drawTaperedBranch(ctx, pts, wStart, wEnd, color, alpha, offsetX, offsetY) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.strokeStyle = color;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                const steps = 32;
+                for (let s = 0; s < pts.length - 1; s++) {
+                    const p0 = pts[s];
+                    const p1 = pts[s + 1];
+                    const t0 = s / (pts.length - 1);
+                    const t1 = (s + 1) / (pts.length - 1);
+                    for (let i = 0; i < steps; i++) {
+                        const f0 = i / steps;
+                        const f1 = (i + 1) / steps;
+                        const tMid = t0 + (t1 - t0) * ((f0 + f1) * 0.5);
+                        const w = wStart + (wEnd - wStart) * tMid;
+                        ctx.lineWidth = Math.max(1.2, w);
+                        ctx.beginPath();
+                        ctx.moveTo(p0[0] + (p1[0] - p0[0]) * f0 + offsetX, p0[1] + (p1[1] - p0[1]) * f0 + offsetY);
+                        ctx.lineTo(p0[0] + (p1[0] - p0[0]) * f1 + offsetX, p0[1] + (p1[1] - p0[1]) * f1 + offsetY);
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+
+            function drawRoots(ctx, cx, cy, color, alpha, scaleX) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(cx - 26 * scaleX, cy - 30);
+                ctx.quadraticCurveTo(cx - 38 * scaleX, cy + 5, cx - 68 * scaleX, cy + 16);
+                ctx.lineTo(cx - 25 * scaleX, cy + 14);
+                ctx.lineTo(cx, cy + 20);
+                ctx.lineTo(cx + 28 * scaleX, cy + 14);
+                ctx.lineTo(cx + 62 * scaleX, cy + 16);
+                ctx.quadraticCurveTo(cx + 34 * scaleX, cy + 4, cx + 26 * scaleX, cy - 30);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawWatercolorBlob(ctx, cx, cy, rx, ry, color, alpha, seed) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const pts = 20;
+                for (let i = 0; i <= pts; i++) {
+                    const a = (i / pts) * Math.PI * 2;
+                    const wobble = 0.78 + 0.22 * Math.sin(a * 3 + seed) + 0.14 * Math.cos(a * 5 - seed * 1.7);
+                    const x = cx + Math.cos(a) * rx * wobble;
+                    const y = cy + Math.sin(a) * ry * wobble;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function generateFallbackLayers() {
+                const W = 1024, H = 576;
+
+                // 2A: Light Trunk Underwash (Warm Golden Tan / Ochre)
+                const cLight = createCanvas(W, H);
+                drawRoots(cLight.ctx, 135, 505, '#dfb987', 0.85, 1.0);
+                drawRoots(cLight.ctx, 865, 505, '#dfb987', 0.85, 1.1);
+                BRANCH_PATHS.forEach((b) => {
+                    drawTaperedBranch(cLight.ctx, b.pts, b.wStart, b.wEnd, '#e3be8d', 0.82, 0, 0);
+                    drawTaperedBranch(cLight.ctx, b.pts, b.wStart * 0.6, b.wEnd * 0.6, '#d39d66', 0.45, -3, 2);
+                });
+
+                // 2B: Dark Trunk Glaze (Burnt Sienna Bark Strokes)
+                const cDark = createCanvas(W, H);
+                drawRoots(cDark.ctx, 135, 508, '#935935', 0.65, 0.85);
+                drawRoots(cDark.ctx, 865, 508, '#935935', 0.65, 0.95);
+                BRANCH_PATHS.forEach((b, idx) => {
+                    const side = idx < 5 ? -1 : 1;
+                    drawTaperedBranch(cDark.ctx, b.pts, b.wStart * 0.45, b.wEnd * 0.55, '#8c512d', 0.78, side * 7, 3);
+                    drawTaperedBranch(cDark.ctx, b.pts, b.wStart * 0.22, b.wEnd * 0.3, '#6e3d20', 0.60, side * 11, 5);
+                });
+
+                // 3: Canopy Blooms (Sunlit Yellow-Green, Sage, Soft Teal)
+                const cCanopy = createCanvas(W, H);
+                const canopySpots = [
+                    [82, 235, 62, 52, '#7fa495', 0.65, 1.1],
+                    [115, 165, 68, 56, '#c7d378', 0.70, 2.3],
+                    [180, 110, 74, 54, '#92b473', 0.68, 3.7],
+                    [275, 88, 66, 48, '#a4c4b5', 0.66, 4.9],
+                    [350, 128, 58, 44, '#c4cf74', 0.68, 5.4],
+                    [445, 76, 62, 42, '#cfd682', 0.66, 6.2],
+                    [565, 74, 68, 44, '#98b97c', 0.68, 7.1],
+                    [655, 108, 64, 48, '#87aa70', 0.66, 8.5],
+                    [630, 165, 48, 36, '#7ea05f', 0.72, 9.2],
+                    [805, 98, 72, 52, '#7fa8a1', 0.68, 10.4],
+                    [850, 118, 56, 42, '#bdd07e', 0.64, 11.1],
+                    [930, 165, 58, 46, '#8fb275', 0.66, 12.6]
+                ];
+                canopySpots.forEach(([x, y, rx, ry, col, a, s]) => {
+                    drawWatercolorBlob(cCanopy.ctx, x, y, rx, ry, col, a, s);
+                    drawWatercolorBlob(cCanopy.ctx, x + 12, y - 8, rx * 0.65, ry * 0.65, col, a * 0.55, s + 2.1);
+                });
+
+                // 4: Moss & Deep Shadows (Olive Moss + Deep Umber + Teal Shadow Pockets)
+                const cShadow = createCanvas(W, H);
+                // Olive moss along inner right arch
+                drawTaperedBranch(cShadow.ctx, [[838, 345], [755, 265], [685, 175]], 18, 8, '#738c3a', 0.82, -8, -4);
+                drawTaperedBranch(cShadow.ctx, [[165, 315], [220, 235]], 12, 5, '#6e8738', 0.72, 6, -3);
+                // Deep umber crevices
+                drawTaperedBranch(cShadow.ctx, [[135, 510], [140, 415], [156, 330]], 16, 6, '#5c3822', 0.75, -14, 4);
+                drawTaperedBranch(cShadow.ctx, [[865, 510], [855, 410], [842, 330]], 18, 7, '#5c3822', 0.75, 14, 4);
+                // Cool teal shadow pockets in foliage
+                drawWatercolorBlob(cShadow.ctx, 76, 228, 36, 28, '#2f5f63', 0.72, 2.2);
+                drawWatercolorBlob(cShadow.ctx, 818, 96, 44, 32, '#285a62', 0.75, 4.4);
+                drawWatercolorBlob(cShadow.ctx, 590, 76, 28, 20, '#366564', 0.65, 6.8);
+
+                // 1: Pen-and-Ink Contours
+                const cInk = createCanvas(W, H);
+                cInk.ctx.strokeStyle = '#2b211a';
+                cInk.ctx.lineCap = 'round';
+                BRANCH_PATHS.forEach((b) => {
+                    // Left & right contour edges of each branch
+                    for (let side of [-1, 1]) {
+                        cInk.ctx.beginPath();
+                        for (let i = 0; i < b.pts.length; i++) {
+                            const t = i / (b.pts.length - 1);
+                            const halfW = (b.wStart + (b.wEnd - b.wStart) * t) * 0.48;
+                            const px = b.pts[i][0] + side * halfW;
+                            const py = b.pts[i][1] + (side * 2);
+                            if (i === 0) cInk.ctx.moveTo(px, py);
+                            else cInk.ctx.lineTo(px, py);
+                        }
+                        cInk.ctx.lineWidth = 1.6;
+                        cInk.ctx.stroke();
+                    }
+                    // Subtle inner bark hatch lines
+                    cInk.ctx.beginPath();
+                    cInk.ctx.moveTo(b.pts[0][0] - 4, b.pts[0][1] - 10);
+                    cInk.ctx.lineTo(b.pts[1][0] - 3, b.pts[1][1] + 5);
+                    cInk.ctx.lineWidth = 1.0;
+                    cInk.ctx.stroke();
+                });
+
+                return {
+                    trunkLight: cLight.c,
+                    trunkDark: cDark.c,
+                    canopy: cCanopy.c,
+                    shadow: cShadow.c,
+                    ink: cInk.c
+                };
+            }
+
+            // =====================================================================
+            // 3. REAL GEODESIC (BFS) ROOT-TO-TIP FLOW MAP (256 x 144)
+            // =====================================================================
+            function computeGeodesicFlowTexture(sourceCanvas, dilateRadius) {
+                const off = document.createElement('canvas');
+                off.width = BFS_W;
+                off.height = BFS_H;
+                const ctx = off.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, BFS_W, BFS_H);
+                ctx.drawImage(sourceCanvas, 0, 0, BFS_W, BFS_H);
+
+                const imgData = ctx.getImageData(0, 0, BFS_W, BFS_H).data;
+                const N = BFS_W * BFS_H;
+                const painted = new Uint8Array(N);
+
+                let maxY = 0;
+                for (let y = 0; y < BFS_H; y++) {
+                    for (let x = 0; x < BFS_W; x++) {
+                        const idx = (y * BFS_W + x) * 4;
+                        const lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
+                        if (lum < 236) {
+                            painted[y * BFS_W + x] = 1;
+                            if (y > maxY) maxY = y;
+                        }
+                    }
+                }
+
+                // Optional dilation bridge (especially helpful for broken pen-and-ink contours)
+                let mask = painted;
+                if (dilateRadius > 0) {
+                    mask = new Uint8Array(N);
+                    for (let y = 0; y < BFS_H; y++) {
+                        for (let x = 0; x < BFS_W; x++) {
+                            if (painted[y * BFS_W + x]) {
+                                for (let dy = -dilateRadius; dy <= dilateRadius; dy++) {
+                                    const ny = y + dy;
+                                    if (ny < 0 || ny >= BFS_H) continue;
+                                    for (let dx = -dilateRadius; dx <= dilateRadius; dx++) {
+                                        const nx = x + dx;
+                                        if (nx >= 0 && nx < BFS_W) mask[ny * BFS_W + nx] = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                const dist = new Float32Array(N);
+                dist.fill(-1);
+                const queue = new Int32Array(N);
+                let head = 0, tail = 0;
+
+                // Seed from bottom root band of the painted region
+                const rootThresholdY = Math.max(0, maxY - 12);
+                for (let y = rootThresholdY; y <= maxY; y++) {
+                    for (let x = 0; x < BFS_W; x++) {
+                        const i = y * BFS_W + x;
+                        if (mask[i]) {
+                            dist[i] = 0;
+                            queue[tail++] = i;
+                        }
+                    }
+                }
+
+                // 8-connected BFS traversal
+                const dirs = [
+                    [-1, 0, 1.0], [1, 0, 1.0], [0, -1, 1.0], [0, 1, 1.0],
+                    [-1, -1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [1, 1, 1.414]
+                ];
+                let maxDist = 1.0;
+
+                while (head < tail) {
+                    const curr = queue[head++];
+                    const cx = curr % BFS_W;
+                    const cy = (curr / BFS_W) | 0;
+                    const cd = dist[curr];
+
+                    for (let d = 0; d < 8; d++) {
+                        const nx = cx + dirs[d][0];
+                        const ny = cy + dirs[d][1];
+                        if (nx < 0 || nx >= BFS_W || ny < 0 || ny >= BFS_H) continue;
+                        const ni = ny * BFS_W + nx;
+                        if (mask[ni] && dist[ni] < 0) {
+                            const nd = cd + dirs[d][2];
+                            dist[ni] = nd;
+                            if (nd > maxDist) maxDist = nd;
+                            queue[tail++] = ni;
+                        }
+                    }
+                }
+
+                // Pack into RGBA DataTexture (flip Y for WebGL UV space)
+                const texData = new Uint8Array(N * 4);
+                for (let y = 0; y < BFS_H; y++) {
+                    const glY = BFS_H - 1 - y;
+                    for (let x = 0; x < BFS_W; x++) {
+                        const srcIdx = y * BFS_W + x;
+                        const dstIdx = (glY * BFS_W + x) * 4;
+                        if (dist[srcIdx] >= 0) {
+                            const norm = Math.min(1.0, dist[srcIdx] / maxDist);
+                            texData[dstIdx] = Math.round(norm * 255);
+                            texData[dstIdx + 1] = 255; // reached
+                            texData[dstIdx + 2] = 0;
+                            texData[dstIdx + 3] = 255;
+                        } else {
+                            // Unreached pixels fall back smoothly to vertical height
+                            const fallbackNorm = Math.max(0, Math.min(1, 1.0 - (y / BFS_H)));
+                            texData[dstIdx] = Math.round(fallbackNorm * 255);
+                            texData[dstIdx + 1] = 0;
+                            texData[dstIdx + 2] = 0;
+                            texData[dstIdx + 3] = 255;
+                        }
+                    }
+                }
+
+                const tex = new THREE.DataTexture(texData, BFS_W, BFS_H, THREE.RGBAFormat);
+                tex.magFilter = THREE.LinearFilter;
+                tex.minFilter = THREE.LinearFilter;
+                tex.needsUpdate = true;
+                return tex;
+            }
+
+            // =====================================================================
+            // 4. WEBGL1-COMPATIBLE GLSL SHADERS (ZERO TILED TEXTURES)
+            // =====================================================================
+            const NOISE_AND_PAPER_GLSL = `
+                float pHash(vec2 p) {
+                    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+                    p3 += dot(p3, p3.yzx + 33.33);
+                    return fract((p3.x + p3.y) * p3.z);
+                }
+
+                float pNoise(vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    float a = pHash(i);
+                    float b = pHash(i + vec2(1.0, 0.0));
+                    float c = pHash(i + vec2(0.0, 1.0));
+                    float d = pHash(i + vec2(1.0, 1.0));
+                    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+                }
+
+                float fbm(vec2 p) {
+                    float v = 0.0;
+                    float amp = 0.5;
+                    for (int i = 0; i < 4; i++) {
+                        v += amp * pNoise(p);
+                        p = p * 2.03 + vec2(13.7, 29.1);
+                        amp *= 0.5;
+                    }
+                    return v;
+                }
+
+                vec3 sampleScreenPaper(vec2 fragCoord, vec3 baseIvory, float grainStrength) {
+                    float coarse = pNoise(fragCoord * 0.026);
+                    float mid    = pNoise(fragCoord * 0.092 + vec2(17.3, 9.1));
+                    float fine   = pNoise(fragCoord * 0.27  + vec2(41.7, 23.4));
+                    float grain  = (coarse * 0.35 + mid * 0.40 + fine * 0.25) - 0.5;
+
+                    float fiberH = pNoise(vec2(fragCoord.x * 0.042, fragCoord.y * 0.21) + vec2(5.2, 11.8)) - 0.5;
+                    float fiberV = pNoise(vec2(fragCoord.x * 0.21, fragCoord.y * 0.042) + vec2(31.4, 7.6)) - 0.5;
+                    float fiber  = (fiberH + fiberV) * 0.5;
+
+                    float tooth = (grain * 0.025 + fiber * 0.011) * grainStrength;
+                    vec3 warmTint = vec3(1.0 + tooth, 1.0 + tooth * 0.96, 1.0 + tooth * 0.86);
+                    return clamp(baseIvory * warmTint, 0.0, 1.0);
+                }
+            `;
+
+            const BG_VERTEX_SHADER = `
+                void main() {
+                    gl_Position = vec4(position.xy, 0.9999, 1.0);
+                }
+            `;
+
+            const BG_FRAGMENT_SHADER = `
+                precision highp float;
+                uniform vec3 uPaperColor;
+                uniform float uPaperGrain;
+                ${NOISE_AND_PAPER_GLSL}
+                void main() {
+                    vec3 col = sampleScreenPaper(gl_FragCoord.xy, uPaperColor, uPaperGrain);
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            `;
+
+            const ARCH_VERTEX_SHADER = `
+                varying vec2 vUv;
+                varying float vFogDepth;
+                void main() {
+                    vUv = uv;
+                    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                    vFogDepth = -mvPosition.z;
+                    gl_Position = projectionMatrix * mvPosition;
+                }
+            `;
+
+            const ARCH_FRAGMENT_SHADER = `
+                precision highp float;
+                uniform sampler2D uTrunkLightTex;
+                uniform sampler2D uTrunkDarkTex;
+                uniform sampler2D uCanopyTex;
+                uniform sampler2D uShadowTex;
+                uniform sampler2D uInkTex;
+                uniform sampler2D uTrunkFlowTex;
+                uniform sampler2D uInkFlowTex;
+
+                uniform vec3 uPaperColor;
+                uniform float uPaperGrain;
+                uniform float uTimeProgress;
+                uniform float uInkFirst;
+                uniform float uBlendMode;
+                uniform float uGlazeDelay;
+                uniform float uWetEdgeIntensity;
+
+                uniform float uVisTrunkLight;
+                uniform float uVisTrunkDark;
+                uniform float uVisCanopy;
+                uniform float uVisShadow;
+                uniform float uVisInk;
+
+                uniform float uOpTrunkLight;
+                uniform float uOpTrunkDark;
+                uniform float uOpCanopy;
+                uniform float uOpShadow;
+                uniform float uOpInk;
+
+                uniform float uOcclusionMode;
+                uniform float uDebugFlow;
+                uniform float uUseFog;
+                uniform float uFogNear;
+                uniform float uFogFar;
+
+                varying vec2 vUv;
+                varying float vFogDepth;
+
+                ${NOISE_AND_PAPER_GLSL}
+
+                float phase(float t, float startT, float endT) {
+                    return clamp((t - startT) / max(0.0001, endT - startT), 0.0, 1.0);
+                }
+
+                // Clean JPEG near-white backgrounds cleanly
+                vec3 cleanWhite(vec3 rgb) {
+                    float lum = dot(rgb, vec3(0.299, 0.587, 0.114));
+                    float maxC = max(rgb.r, max(rgb.g, rgb.b));
+                    float minC = min(rgb.r, min(rgb.g, rgb.b));
+                    float sat = maxC - minC;
+                    float clean = smoothstep(0.91, 0.98, lum) * (1.0 - smoothstep(0.03, 0.12, sat));
+                    return mix(rgb, vec3(1.0), clean);
+                }
+
+                void main() {
+                    vec3 paperCol = sampleScreenPaper(gl_FragCoord.xy, uPaperColor, uPaperGrain);
+
+                    vec3 lightRGB  = cleanWhite(texture2D(uTrunkLightTex, vUv).rgb);
+                    vec3 darkRGB   = cleanWhite(texture2D(uTrunkDarkTex, vUv).rgb);
+                    vec3 canopyRGB = cleanWhite(texture2D(uCanopyTex, vUv).rgb);
+                    vec3 shadowRGB = cleanWhite(texture2D(uShadowTex, vUv).rgb);
+                    vec3 inkRGB    = cleanWhite(texture2D(uInkTex, vUv).rgb);
+
+                    vec2 trunkFlowSample = texture2D(uTrunkFlowTex, vUv).rg;
+                    vec2 inkFlowSample   = texture2D(uInkFlowTex, vUv).rg;
+
+                    // Debug View: Geodesic BFS Wavefront
+                    if (uDebugFlow > 0.5) {
+                        float d = trunkFlowSample.r;
+                        float reached = trunkFlowSample.g;
+                        vec3 cRoot = vec3(0.35, 0.18, 0.10);
+                        vec3 cMid  = vec3(0.76, 0.56, 0.24);
+                        vec3 cTip  = vec3(0.18, 0.48, 0.50);
+                        vec3 heat = d < 0.5 ? mix(cRoot, cMid, d * 2.0) : mix(cMid, cTip, (d - 0.5) * 2.0);
+                        float pulse = smoothstep(0.035, 0.0, abs(d - uTimeProgress));
+                        heat = mix(heat, vec3(1.0, 0.98, 0.90), pulse * 0.85);
+                        vec3 dbgCol = mix(vec3(1.0), heat, reached * 0.92);
+                        if (uOcclusionMode > 0.5 && reached < 0.1) discard;
+                        gl_FragColor = vec4(paperCol * dbgCol, 1.0);
+                        return;
+                    }
+
+                    // Procedural capillary, granulation & directional fibrous bark-grain noise
+                    float capNoise  = fbm(vUv * vec2(12.0, 7.0));
+                    float granNoise = pNoise(vUv * vec2(26.0, 15.0) + vec2(4.2, 8.1));
+                    float barkFiber = fbm(vec2(vUv.x * 38.0 + capNoise * 1.4, vUv.y * 6.0));
+
+                    // Choreography Timing Windows
+                    float sLight, eLight, sDark, eDark, sCanopy, eCanopy, sShadow, eShadow, sInk, eInk;
+                    if (uInkFirst > 0.5) {
+                        sInk    = 0.00; eInk    = 0.24;
+                        sLight  = 0.16; eLight  = 0.48;
+                        sDark   = min(0.70, sLight + uGlazeDelay);
+                        eDark   = min(0.92, sDark + 0.34);
+                        sCanopy = 0.40; eCanopy = 0.80;
+                        sShadow = 0.58; eShadow = 0.98;
+                    } else {
+                        sLight  = 0.00; eLight  = 0.34;
+                        sDark   = min(0.58, sLight + uGlazeDelay);
+                        eDark   = min(0.84, sDark + 0.36);
+                        sCanopy = 0.28; eCanopy = 0.72;
+                        sShadow = 0.48; eShadow = 0.88;
+                        sInk    = 0.74; eInk    = 1.00;
+                    }
+
+                    float pLight  = phase(uTimeProgress, sLight, eLight);
+                    float pDark   = phase(uTimeProgress, sDark, eDark);
+                    float pCanopy = phase(uTimeProgress, sCanopy, eCanopy);
+                    float pShadow = phase(uTimeProgress, sShadow, eShadow);
+                    float pInk    = phase(uTimeProgress, sInk, eInk);
+
+                    // PASS 2A: Light Trunk Underwash
+                    float lightFlow = clamp(trunkFlowSample.r + (capNoise - 0.5) * 0.12, 0.0, 1.0);
+                    float lightThresh = pLight * 1.15 - 0.05;
+                    float lightMask = smoothstep(lightThresh + 0.075, lightThresh - 0.04, lightFlow) * uVisTrunkLight * uOpTrunkLight;
+                    float lightWetRim = smoothstep(0.065, 0.0, abs(lightFlow - lightThresh))
+                                      * smoothstep(0.02, 0.14, pLight)
+                                      * (1.0 - smoothstep(0.88, 1.0, pLight))
+                                      * uWetEdgeIntensity * uVisTrunkLight;
+
+                    // PASS 2B: Dark Trunk Glaze (Directional Fibrous Bark Grain)
+                    float darkFlow = clamp(trunkFlowSample.r + (barkFiber - 0.5) * 0.20 + (capNoise - 0.5) * 0.06, 0.0, 1.0);
+                    float darkThresh = pDark * 1.18 - 0.06;
+                    float darkMask = smoothstep(darkThresh + 0.045, darkThresh - 0.025, darkFlow) * uVisTrunkDark * uOpTrunkDark;
+                    float darkWetRim = smoothstep(0.05, 0.0, abs(darkFlow - darkThresh))
+                                     * smoothstep(0.03, 0.16, pDark)
+                                     * (1.0 - smoothstep(0.86, 1.0, pDark))
+                                     * uWetEdgeIntensity * uVisTrunkDark;
+
+                    // PASS 3: Canopy Blooms (8 Staggered Wet Drop Centers)
+                    vec2 blooms[8];
+                    blooms[0] = vec2(0.08, 0.59);
+                    blooms[1] = vec2(0.15, 0.76);
+                    blooms[2] = vec2(0.29, 0.84);
+                    blooms[3] = vec2(0.43, 0.86);
+                    blooms[4] = vec2(0.57, 0.86);
+                    blooms[5] = vec2(0.64, 0.71);
+                    blooms[6] = vec2(0.82, 0.82);
+                    blooms[7] = vec2(0.92, 0.69);
+
+                    float canopyMask = 0.0;
+                    float canopyRim = 0.0;
+                    if (uVisCanopy > 0.5 && pCanopy > 0.001) {
+                        for (int i = 0; i < 8; i++) {
+                            float delay = float(i) * 0.052;
+                            float localP = clamp((pCanopy - delay) / (1.0 - 0.052 * 7.0), 0.0, 1.0);
+                            vec2 diff = (vUv - blooms[i]) * vec2(1.78, 1.0);
+                            float dist = length(diff) + (capNoise - 0.5) * 0.11 + (granNoise - 0.5) * 0.05;
+                            float radius = localP * 0.44;
+                            float m = smoothstep(radius + 0.055, radius - 0.035, dist);
+                            canopyMask = max(canopyMask, m);
+                            float rim = smoothstep(0.038, 0.0, abs(dist - radius))
+                                      * smoothstep(0.02, 0.18, localP)
+                                      * (1.0 - smoothstep(0.85, 1.0, localP));
+                            canopyRim = max(canopyRim, rim);
+                        }
+                        canopyRim *= uWetEdgeIntensity;
+                    }
+                    canopyMask *= uOpCanopy;
+
+                    // PASS 4: Moss & Deep Shadows (Capillary Seepage)
+                    float shadowVal = capNoise * 0.62 + granNoise * 0.38;
+                    float shadowThresh = pShadow * 1.24 - 0.10;
+                    float shadowMask = smoothstep(shadowThresh + 0.12, shadowThresh - 0.06, shadowVal) * uVisShadow * uOpShadow;
+                    float shadowWetRim = smoothstep(0.09, 0.0, abs(shadowVal - shadowThresh))
+                                       * smoothstep(0.05, 0.20, pShadow)
+                                       * (1.0 - smoothstep(0.86, 1.0, pShadow))
+                                       * uWetEdgeIntensity * uVisShadow;
+
+                    // PASS 1: Pen-and-Ink Contours (Geodesic Ink BFS Reveal)
+                    float inkFlow = clamp(inkFlowSample.r + (capNoise - 0.5) * 0.045, 0.0, 1.0);
+                    float inkThresh = pInk * 1.08 - 0.03;
+                    float inkMask = smoothstep(inkThresh + 0.022, inkThresh - 0.012, inkFlow) * uVisInk * uOpInk;
+
+                    // Subtle wet-edge pigment pooling darkening
+                    vec3 lightCol  = lightRGB  * (1.0 - lightWetRim  * 0.10);
+                    vec3 darkCol   = darkRGB   * (1.0 - darkWetRim   * 0.11);
+                    vec3 canopyCol = canopyRGB * (1.0 - canopyRim    * 0.09);
+                    vec3 shadowCol = shadowRGB * (1.0 - shadowWetRim * 0.10);
+
+                    // Total paint density for clean paper-cutout occlusion in Tunnel mode
+                    float dLight  = (1.0 - min(lightRGB.r,  min(lightRGB.g,  lightRGB.b)))  * lightMask;
+                    float dDark   = (1.0 - min(darkRGB.r,   min(darkRGB.g,   darkRGB.b)))   * darkMask;
+                    float dCanopy = (1.0 - min(canopyRGB.r, min(canopyRGB.g, canopyRGB.b))) * canopyMask;
+                    float dShadow = (1.0 - min(shadowRGB.r, min(shadowRGB.g, shadowRGB.b))) * shadowMask;
+                    float dInk    = (1.0 - min(inkRGB.r,    min(inkRGB.g,    inkRGB.b)))    * inkMask;
+                    float totalDensity = max(max(dLight, dDark), max(max(dCanopy, dShadow), dInk));
+
+                    vec3 base = paperCol;
+
+                    if (uBlendMode < 0.5) {
+                        // LUMINOUS GLAZE MODE (Anti-Crush)
+                        base = mix(base, base * lightCol, lightMask);
+                        base = mix(base, base * canopyCol, canopyMask);
+
+                        // Dark Trunk Glaze: Darken-weighted blend
+                        vec3 darkGlaze = mix(min(base, darkCol), base * darkCol, 0.28);
+                        base = mix(base, darkGlaze, darkMask);
+
+                        // Moss & Shadows: Pigment-aware olive moss glaze vs umber/teal darken
+                        float shadowPaint = 1.0 - min(shadowRGB.r, min(shadowRGB.g, shadowRGB.b));
+                        float isMoss = step(shadowRGB.r * 0.96, shadowRGB.g) * step(shadowRGB.b, shadowRGB.g);
+                        vec3 mossBlended = mix(base, shadowCol * (0.94 + paperCol * 0.08), clamp(shadowPaint * 1.35, 0.0, 1.0));
+                        vec3 shadowBlended = mix(min(base, shadowCol), base * shadowCol, 0.22);
+                        vec3 pass4Result = mix(shadowBlended, mossBlended, isMoss);
+                        base = mix(base, pass4Result, shadowMask);
+
+                        // Gentle shadow-floor lift before Ink
+                        vec3 shadowFloor = vec3(0.24, 0.20, 0.16);
+                        base = max(base, mix(base, shadowFloor, 0.45));
+
+                        // Warm sepia Pen-and-Ink Contours (#2B211A)
+                        vec3 sepiaInk = vec3(0.1686, 0.1294, 0.1020);
+                        float inkStrength = clamp((1.0 - dot(inkRGB, vec3(0.299, 0.587, 0.114))) * 1.18, 0.0, 1.0);
+                        base = mix(base, sepiaInk, inkStrength * inkMask);
+                    } else {
+                        // PURE MULTIPLY MODE
+                        vec3 mLight  = mix(vec3(1.0), lightCol,  lightMask);
+                        vec3 mDark   = mix(vec3(1.0), darkCol,   darkMask);
+                        vec3 mCanopy = mix(vec3(1.0), canopyCol, canopyMask);
+                        vec3 mShadow = mix(vec3(1.0), shadowCol, shadowMask);
+                        vec3 mInk    = mix(vec3(1.0), inkRGB,    inkMask);
+                        base = paperCol * (mLight * mDark * mCanopy * mShadow * mInk);
+                    }
+
+                    // Distance fog in 2.5D Tunnel Mode
+                    if (uUseFog > 0.5) {
+                        float fogFactor = smoothstep(uFogNear, uFogFar, vFogDepth);
+                        base = mix(base, paperCol, fogFactor);
+                    }
+
+                    if (uOcclusionMode > 0.5 && totalDensity < 0.025) {
+                        discard;
+                    }
+                    gl_FragColor = vec4(base, 1.0);
+                }
+            `;
+
+            // =====================================================================
+            // 5. THREE.JS SCENE SETUP
+            // =====================================================================
+            const container = document.getElementById('webgl-container');
+            const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
+            camera.position.set(0, 0, 11.5);
+
+            // Background Procedural Paper Quad
+            const bgMat = new THREE.ShaderMaterial({
+                vertexShader: BG_VERTEX_SHADER,
+                fragmentShader: BG_FRAGMENT_SHADER,
+                uniforms: {
+                    uPaperColor: { value: PAPER_COLOR },
+                    uPaperGrain: { value: state.paperGrain }
+                },
+                depthTest: false,
+                depthWrite: false
+            });
+            const bgMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat);
+            bgMesh.renderOrder = -10;
+            bgMesh.frustumCulled = false;
+            scene.add(bgMesh);
+
+            // Initialize Fallback Textures & BFS Flow Maps
+            const defaults = generateFallbackLayers();
+            LAYER_KEYS.forEach((k) => {
+                layerCanvases[k] = defaults[k];
+                const tex = new THREE.CanvasTexture(defaults[k]);
+                tex.minFilter = THREE.LinearFilter;
+                tex.magFilter = THREE.LinearFilter;
+                layerTextures[k] = tex;
+            });
+            trunkFlowTexture = computeGeodesicFlowTexture(layerCanvases.trunkLight, 1);
+            inkFlowTexture = computeGeodesicFlowTexture(layerCanvases.ink, 2);
+
+            function createArchMaterial(isTunnel) {
+                return new THREE.ShaderMaterial({
+                    vertexShader: ARCH_VERTEX_SHADER,
+                    fragmentShader: ARCH_FRAGMENT_SHADER,
+                    uniforms: {
+                        uTrunkLightTex:    { value: layerTextures.trunkLight },
+                        uTrunkDarkTex:     { value: layerTextures.trunkDark },
+                        uCanopyTex:        { value: layerTextures.canopy },
+                        uShadowTex:        { value: layerTextures.shadow },
+                        uInkTex:           { value: layerTextures.ink },
+                        uTrunkFlowTex:     { value: trunkFlowTexture },
+                        uInkFlowTex:       { value: inkFlowTexture },
+                        uPaperColor:       { value: PAPER_COLOR },
+                        uPaperGrain:       { value: state.paperGrain },
+                        uTimeProgress:     { value: 0.0 },
+                        uInkFirst:         { value: 0.0 },
+                        uBlendMode:        { value: 0.0 },
+                        uGlazeDelay:       { value: state.glazeDelay },
+                        uWetEdgeIntensity: { value: state.wetEdge },
+                        uVisTrunkLight:    { value: 1.0 },
+                        uVisTrunkDark:     { value: 1.0 },
+                        uVisCanopy:        { value: 1.0 },
+                        uVisShadow:        { value: 1.0 },
+                        uVisInk:           { value: 1.0 },
+                        uOpTrunkLight:     { value: 0.95 },
+                        uOpTrunkDark:      { value: 0.72 },
+                        uOpCanopy:         { value: 0.95 },
+                        uOpShadow:         { value: 0.48 },
+                        uOpInk:            { value: 0.85 },
+                        uOcclusionMode:    { value: isTunnel ? 1.0 : 0.0 },
+                        uDebugFlow:        { value: 0.0 },
+                        uUseFog:           { value: isTunnel ? 1.0 : 0.0 },
+                        uFogNear:          { value: 16.0 },
+                        uFogFar:           { value: 44.0 }
+                    },
+                    transparent: false,
+                    depthWrite: isTunnel,
+                    depthTest: isTunnel,
+                    side: THREE.DoubleSide
+                });
+            }
+
+            // Single Studio Archway
+            const studioGroup = new THREE.Group();
+            const studioMat = createArchMaterial(false);
+            const studioMesh = new THREE.Mesh(new THREE.PlaneGeometry(14.2, 8.0), studioMat);
+            studioMesh.position.set(0, 0.35, 0);
+            studioGroup.add(studioMesh);
+            scene.add(studioGroup);
+
+            // 2.5D Forest Tunnel (12 Receding Archways)
+            const tunnelGroup = new THREE.Group();
+            tunnelGroup.visible = false;
+            const TUNNEL_COUNT = 12;
+            const TUNNEL_SPACING = 3.6;
+            const TUNNEL_DEPTH = TUNNEL_COUNT * TUNNEL_SPACING;
+            const tunnelArches = [];
+
+            for (let i = 0; i < TUNNEL_COUNT; i++) {
+                const mat = createArchMaterial(true);
+                const mesh = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 7.6), mat);
+                const zPos = -i * TUNNEL_SPACING - 2.0;
+                const flip = (i % 2 === 1) ? -1 : 1;
+                const scale = 0.96 + ((i * 37) % 10) * 0.012;
+                mesh.position.set(((i % 3) - 1) * 0.35, 0.15 + ((i * 19) % 5) * 0.06, zPos);
+                mesh.scale.set(flip * scale, scale, 1);
+                mesh.rotation.z = ((i % 2 === 0 ? 1 : -1) * 0.015);
+                tunnelGroup.add(mesh);
+                tunnelArches.push({ mesh, mat, baseZ: zPos });
+            }
+            scene.add(tunnelGroup);
+
+            function getAllArchMaterials() {
+                return [studioMat, ...tunnelArches.map(a => a.mat)];
+            }
+
+            // =====================================================================
+            // 6. UI BINDINGS, GANTT BAR & SMART 5-FILE DRAG-AND-DROP
+            // =====================================================================
+            const ui = {
+                btnModeStudio: document.getElementById('btnModeStudio'),
+                btnModeTunnel: document.getElementById('btnModeTunnel'),
+                btnTogglePanel: document.getElementById('btnTogglePanel'),
+                lblTogglePanel: document.getElementById('lblTogglePanel'),
+                controlPanel: document.getElementById('controlPanel'),
+                statusSubtitle: document.getElementById('statusSubtitle'),
+                multiDropzone: document.getElementById('multiDropzone'),
+                multiFileInput: document.getElementById('multiFileInput'),
+                btnResetAssets: document.getElementById('btnResetAssets'),
+                btnBlendGlaze: document.getElementById('btnBlendGlaze'),
+                btnBlendMultiply: document.getElementById('btnBlendMultiply'),
+                btnInkFirst: document.getElementById('btnInkFirst'),
+                btnInkLast: document.getElementById('btnInkLast'),
+                sliderGlazeDelay: document.getElementById('sliderGlazeDelay'),
+                lblGlazeDelay: document.getElementById('lblGlazeDelay'),
+                sliderWetEdge: document.getElementById('sliderWetEdge'),
+                lblWetEdge: document.getElementById('lblWetEdge'),
+                sliderPaperGrain: document.getElementById('sliderPaperGrain'),
+                lblPaperGrain: document.getElementById('lblPaperGrain'),
+                sliderPaintSpeed: document.getElementById('sliderPaintSpeed'),
+                lblPaintSpeed: document.getElementById('lblPaintSpeed'),
+                tunnelOptionsBlock: document.getElementById('tunnelOptionsBlock'),
+                chkAutoWalk: document.getElementById('chkAutoWalk'),
+                sliderWalkSpeed: document.getElementById('sliderWalkSpeed'),
+                lblWalkSpeed: document.getElementById('lblWalkSpeed'),
+                chkOcclusion: document.getElementById('chkOcclusion'),
+                chkDebugFlow: document.getElementById('chkDebugFlow'),
+                studioBottomBar: document.getElementById('studioBottomBar'),
+                tunnelBottomBar: document.getElementById('tunnelBottomBar'),
+                btnPlayPause: document.getElementById('btnPlayPause'),
+                iconPlay: document.getElementById('iconPlay'),
+                iconPause: document.getElementById('iconPause'),
+                btnReplayStudio: document.getElementById('btnReplayStudio'),
+                btnLoopStudio: document.getElementById('btnLoopStudio'),
+                timelineSlider: document.getElementById('timelineSlider'),
+                lblTimeline: document.getElementById('lblTimeline'),
+                ganttPlayhead: document.getElementById('ganttPlayhead'),
+                ganttTrunkLight: document.getElementById('ganttTrunkLight'),
+                ganttTrunkDark: document.getElementById('ganttTrunkDark'),
+                ganttCanopy: document.getElementById('ganttCanopy'),
+                ganttShadow: document.getElementById('ganttShadow'),
+                ganttInk: document.getElementById('ganttInk'),
+                btnWalkHold: document.getElementById('btnWalkHold'),
+                btnAutoBottom: document.getElementById('btnAutoBottom'),
+                btnReplayTunnel: document.getElementById('btnReplayTunnel')
+            };
+
+            const THUMB_IDS = {
+                trunkLight: ['thumbTrunkLight', 'tagTrunkLight'],
+                trunkDark: ['thumbTrunkDark', 'tagTrunkDark'],
+                canopy: ['thumbCanopy', 'tagCanopy'],
+                shadow: ['thumbShadow', 'tagShadow'],
+                ink: ['thumbInk', 'tagInk']
+            };
+
+            function refreshThumbnails() {
+                LAYER_KEYS.forEach((k) => {
+                    const imgEl = document.getElementById(THUMB_IDS[k][0]);
+                    if (imgEl && layerCanvases[k]) {
+                        imgEl.src = layerCanvases[k].toDataURL('image/jpeg', 0.7);
+                    }
+                });
+            }
+            refreshThumbnails();
+
+            function updateGanttChoreography() {
+                let sLight, eLight, sDark, eDark, sCanopy, eCanopy, sShadow, eShadow, sInk, eInk;
+                if (state.inkFirst) {
+                    sInk = 0.00; eInk = 0.24;
+                    sLight = 0.16; eLight = 0.48;
+                    sDark = Math.min(0.70, sLight + state.glazeDelay);
+                    eDark = Math.min(0.92, sDark + 0.34);
+                    sCanopy = 0.40; eCanopy = 0.80;
+                    sShadow = 0.58; eShadow = 0.98;
+                } else {
+                    sLight = 0.00; eLight = 0.34;
+                    sDark = Math.min(0.58, sLight + state.glazeDelay);
+                    eDark = Math.min(0.84, sDark + 0.36);
+                    sCanopy = 0.28; eCanopy = 0.72;
+                    sShadow = 0.48; eShadow = 0.88;
+                    sInk = 0.74; eInk = 1.00;
+                }
+
+                const setBar = (el, s, e) => {
+                    el.style.left = `${(s * 100).toFixed(1)}%`;
+                    el.style.width = `${Math.max(4, (e - s) * 100).toFixed(1)}%`;
+                };
+                setBar(ui.ganttTrunkLight, sLight, eLight);
+                setBar(ui.ganttTrunkDark, sDark, eDark);
+                setBar(ui.ganttCanopy, sCanopy, eCanopy);
+                setBar(ui.ganttShadow, sShadow, eShadow);
+                setBar(ui.ganttInk, sInk, eInk);
+            }
+            updateGanttChoreography();
+
+            function applyImageToLayer(layerKey, img, fileName) {
+                const c = document.createElement('canvas');
+                c.width = img.naturalWidth || img.width;
+                c.height = img.naturalHeight || img.height;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, c.width, c.height);
+                ctx.drawImage(img, 0, 0);
+
+                layerCanvases[layerKey] = c;
+                if (layerTextures[layerKey]) layerTextures[layerKey].dispose();
+                const tex = new THREE.CanvasTexture(c);
+                tex.minFilter = THREE.LinearFilter;
+                tex.magFilter = THREE.LinearFilter;
+                layerTextures[layerKey] = tex;
+
+                const uniformMap = {
+                    trunkLight: 'uTrunkLightTex',
+                    trunkDark: 'uTrunkDarkTex',
+                    canopy: 'uCanopyTex',
+                    shadow: 'uShadowTex',
+                    ink: 'uInkTex'
+                };
+
+                const mats = getAllArchMaterials();
+                mats.forEach((m) => {
+                    m.uniforms[uniformMap[layerKey]].value = tex;
+                });
+
+                // Recompute Geodesic BFS Flow Map automatically for Light Trunk or Ink
+                if (layerKey === 'trunkLight') {
+                    if (trunkFlowTexture) trunkFlowTexture.dispose();
+                    trunkFlowTexture = computeGeodesicFlowTexture(c, 1);
+                    mats.forEach((m) => { m.uniforms.uTrunkFlowTex.value = trunkFlowTexture; });
+                } else if (layerKey === 'ink') {
+                    if (inkFlowTexture) inkFlowTexture.dispose();
+                    inkFlowTexture = computeGeodesicFlowTexture(c, 2);
+                    mats.forEach((m) => { m.uniforms.uInkFlowTex.value = inkFlowTexture; });
+                }
+
+                document.getElementById(THUMB_IDS[layerKey][0]).src = c.toDataURL('image/jpeg', 0.7);
+                document.getElementById(THUMB_IDS[layerKey][1]).textContent = fileName;
+                state.customCount++;
+                ui.statusSubtitle.textContent = `Custom artwork loaded • ${fileName}`;
+            }
+
+            function loadFileIntoLayer(file, layerKey) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => applyImageToLayer(layerKey, img, file.name);
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function guessLayerKey(filename) {
+                const f = filename.toLowerCase();
+                if (f.includes('ink') || f.includes('contour') || f.includes('line')) return 'ink';
+                if (f.includes('canopy') || f.includes('bloom') || f.includes('leaf') || f.includes('foliage')) return 'canopy';
+                if (f.includes('moss') || f.includes('shadow') || f.includes('accent')) return 'shadow';
+                if (f.includes('dark') || f.includes('glaze') || f.includes('bark') || f.includes('2b')) return 'trunkDark';
+                if (f.includes('light') || f.includes('underwash') || f.includes('base') || f.includes('trunk') || f.includes('2a')) return 'trunkLight';
+                return null;
+            }
+
+            function handleMultiFiles(fileList) {
+                const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+                const unmatched = [];
+                const used = new Set();
+
+                files.forEach((file) => {
+                    const key = guessLayerKey(file.name);
+                    if (key && !used.has(key)) {
+                        used.add(key);
+                        loadFileIntoLayer(file, key);
+                    } else {
+                        unmatched.push(file);
+                    }
+                });
+
+                // Assign any remaining unmatched files to unused slots in order
+                const remainingKeys = LAYER_KEYS.filter(k => !used.has(k));
+                unmatched.forEach((file, i) => {
+                    if (remainingKeys[i]) loadFileIntoLayer(file, remainingKeys[i]);
+                });
+            }
+
+            // Drag & Drop Events
+            ['dragenter', 'dragover'].forEach((ev) => {
+                ui.multiDropzone.addEventListener(ev, (e) => {
+                    e.preventDefault();
+                    ui.multiDropzone.classList.add('drop-highlight');
+                });
+            });
+            ['dragleave', 'drop'].forEach((ev) => {
+                ui.multiDropzone.addEventListener(ev, (e) => {
+                    e.preventDefault();
+                    ui.multiDropzone.classList.remove('drop-highlight');
+                });
+            });
+            ui.multiDropzone.addEventListener('drop', (e) => {
+                if (e.dataTransfer && e.dataTransfer.files) handleMultiFiles(e.dataTransfer.files);
+            });
+            ui.multiFileInput.addEventListener('change', (e) => {
+                if (e.target.files) handleMultiFiles(e.target.files);
+                e.target.value = '';
+            });
+
+            // Individual Upload Slots
+            const uploadMap = [
+                ['uploadTrunkLight', 'trunkLight'],
+                ['uploadTrunkDark', 'trunkDark'],
+                ['uploadCanopy', 'canopy'],
+                ['uploadShadow', 'shadow'],
+                ['uploadInk', 'ink']
+            ];
+            uploadMap.forEach(([id, key]) => {
+                document.getElementById(id).addEventListener('change', (e) => {
+                    if (e.target.files && e.target.files[0]) loadFileIntoLayer(e.target.files[0], key);
+                    e.target.value = '';
+                });
+            });
+
+            // Reset to Default
+            ui.btnResetAssets.addEventListener('click', () => {
+                const fresh = generateFallbackLayers();
+                const mats = getAllArchMaterials();
+                const uniformMap = {
+                    trunkLight: 'uTrunkLightTex',
+                    trunkDark: 'uTrunkDarkTex',
+                    canopy: 'uCanopyTex',
+                    shadow: 'uShadowTex',
+                    ink: 'uInkTex'
+                };
+                LAYER_KEYS.forEach((k) => {
+                    layerCanvases[k] = fresh[k];
+                    if (layerTextures[k]) layerTextures[k].dispose();
+                    const tex = new THREE.CanvasTexture(fresh[k]);
+                    tex.minFilter = THREE.LinearFilter;
+                    tex.magFilter = THREE.LinearFilter;
+                    layerTextures[k] = tex;
+                    mats.forEach((m) => { m.uniforms[uniformMap[k]].value = tex; });
+                    document.getElementById(THUMB_IDS[k][1]).textContent = 'Default Procedural';
+                });
+                if (trunkFlowTexture) trunkFlowTexture.dispose();
+                if (inkFlowTexture) inkFlowTexture.dispose();
+                trunkFlowTexture = computeGeodesicFlowTexture(layerCanvases.trunkLight, 1);
+                inkFlowTexture = computeGeodesicFlowTexture(layerCanvases.ink, 2);
+                mats.forEach((m) => {
+                    m.uniforms.uTrunkFlowTex.value = trunkFlowTexture;
+                    m.uniforms.uInkFlowTex.value = inkFlowTexture;
+                });
+                refreshThumbnails();
+                ui.statusSubtitle.textContent = 'Procedural Storybook Fallback • Drop your 5 layers anytime';
+            });
+
+            // Visibility Checkboxes
+            [
+                ['visTrunkLight', 'uVisTrunkLight'],
+                ['visTrunkDark', 'uVisTrunkDark'],
+                ['visCanopy', 'uVisCanopy'],
+                ['visShadow', 'uVisShadow'],
+                ['visInk', 'uVisInk']
+            ].forEach(([id, uName]) => {
+                document.getElementById(id).addEventListener('change', (e) => {
+                    const v = e.target.checked ? 1.0 : 0.0;
+                    getAllArchMaterials().forEach((m) => { m.uniforms[uName].value = v; });
+                });
+            });
+
+            // Per-Layer Opacity Sliders
+            [
+                ['opTrunkLight', 'lblOpTrunkLight', 'uOpTrunkLight'],
+                ['opTrunkDark', 'lblOpTrunkDark', 'uOpTrunkDark'],
+                ['opCanopy', 'lblOpCanopy', 'uOpCanopy'],
+                ['opShadow', 'lblOpShadow', 'uOpShadow'],
+                ['opInk', 'lblOpInk', 'uOpInk']
+            ].forEach(([sliderId, lblId, uName]) => {
+                const slider = document.getElementById(sliderId);
+                const lbl = document.getElementById(lblId);
+                slider.addEventListener('input', (e) => {
+                    const v = parseFloat(e.target.value);
+                    lbl.textContent = `${Math.round(v * 100)}%`;
+                    getAllArchMaterials().forEach((m) => { m.uniforms[uName].value = v; });
+                });
+            });
+
+            // Collapsible Panel
+            ui.btnTogglePanel.addEventListener('click', () => {
+                const hidden = ui.controlPanel.classList.toggle('hidden');
+                ui.lblTogglePanel.textContent = hidden ? 'Show Controls' : 'Studio Controls';
+            });
+
+            // Mode Switcher
+            function setMode(mode) {
+                state.mode = mode;
+                const isStudio = mode === 'studio';
+                ui.btnModeStudio.classList.toggle('btn-active', isStudio);
+                ui.btnModeTunnel.classList.toggle('btn-active', !isStudio);
+                studioGroup.visible = isStudio;
+                tunnelGroup.visible = !isStudio;
+                ui.studioBottomBar.classList.toggle('hidden', !isStudio);
+                ui.tunnelBottomBar.classList.toggle('hidden', isStudio);
+                ui.tunnelBottomBar.classList.toggle('flex', !isStudio);
+                ui.tunnelOptionsBlock.classList.toggle('hidden', isStudio);
+                ui.tunnelOptionsBlock.classList.toggle('flex', !isStudio);
+                camera.position.set(0, 0, isStudio ? 11.5 : 4.2);
+                camera.lookAt(0, isStudio ? 0.35 : 0.15, -10);
+            }
+            ui.btnModeStudio.addEventListener('click', () => setMode('studio'));
+            ui.btnModeTunnel.addEventListener('click', () => setMode('tunnel'));
+
+            // Blend Mode Toggle
+            function setBlendMode(modeVal) {
+                state.blendMode = modeVal;
+                ui.btnBlendGlaze.classList.toggle('btn-active', modeVal < 0.5);
+                ui.btnBlendMultiply.classList.toggle('btn-active', modeVal >= 0.5);
+                getAllArchMaterials().forEach((m) => { m.uniforms.uBlendMode.value = modeVal; });
+            }
+            ui.btnBlendGlaze.addEventListener('click', () => setBlendMode(0.0));
+            ui.btnBlendMultiply.addEventListener('click', () => setBlendMode(1.0));
+
+            // Ink First / Ink Last
+            function setInkFirst(val) {
+                state.inkFirst = val;
+                ui.btnInkFirst.classList.toggle('btn-active', val);
+                ui.btnInkLast.classList.toggle('btn-active', !val);
+                getAllArchMaterials().forEach((m) => { m.uniforms.uInkFirst.value = val ? 1.0 : 0.0; });
+                updateGanttChoreography();
+            }
+            ui.btnInkFirst.addEventListener('click', () => setInkFirst(true));
+            ui.btnInkLast.addEventListener('click', () => setInkFirst(false));
+
+            // Sliders
+            ui.sliderGlazeDelay.addEventListener('input', (e) => {
+                state.glazeDelay = parseFloat(e.target.value);
+                ui.lblGlazeDelay.textContent = `+${Math.round(state.glazeDelay * 100)}%`;
+                getAllArchMaterials().forEach((m) => { m.uniforms.uGlazeDelay.value = state.glazeDelay; });
+                updateGanttChoreography();
+            });
+            ui.sliderWetEdge.addEventListener('input', (e) => {
+                state.wetEdge = parseFloat(e.target.value);
+                ui.lblWetEdge.textContent = `${Math.round(state.wetEdge * 100)}%`;
+                getAllArchMaterials().forEach((m) => { m.uniforms.uWetEdgeIntensity.value = state.wetEdge; });
+            });
+            ui.sliderPaperGrain.addEventListener('input', (e) => {
+                state.paperGrain = parseFloat(e.target.value);
+                ui.lblPaperGrain.textContent = `${state.paperGrain.toFixed(1)}x`;
+                bgMat.uniforms.uPaperGrain.value = state.paperGrain;
+                getAllArchMaterials().forEach((m) => { m.uniforms.uPaperGrain.value = state.paperGrain; });
+            });
+            ui.sliderPaintSpeed.addEventListener('input', (e) => {
+                state.paintSpeed = parseFloat(e.target.value);
+                ui.lblPaintSpeed.textContent = `${state.paintSpeed.toFixed(1)}x`;
+            });
+            ui.sliderWalkSpeed.addEventListener('input', (e) => {
+                state.walkSpeed = parseFloat(e.target.value);
+                ui.lblWalkSpeed.textContent = `${state.walkSpeed.toFixed(1)}x`;
+            });
+
+            ui.chkDebugFlow.addEventListener('change', (e) => {
+                state.debugFlow = e.target.checked;
+                const v = state.debugFlow ? 1.0 : 0.0;
+                getAllArchMaterials().forEach((m) => { m.uniforms.uDebugFlow.value = v; });
+            });
+
+            ui.chkOcclusion.addEventListener('change', (e) => {
+                state.occlusion = e.target.checked;
+                tunnelArches.forEach((ap) => {
+                    ap.mat.uniforms.uOcclusionMode.value = state.occlusion ? 1.0 : 0.0;
+                    ap.mat.depthWrite = state.occlusion;
+                    ap.mat.depthTest = state.occlusion;
+                    ap.mat.needsUpdate = true;
+                });
+            });
+
+            // Studio Playback Controls
+            function syncPlayPauseUI() {
+                ui.iconPause.classList.toggle('hidden', !state.playing);
+                ui.iconPlay.classList.toggle('hidden', state.playing);
+            }
+            ui.btnPlayPause.addEventListener('click', () => {
+                state.playing = !state.playing;
+                if (state.playing && state.timeline >= 0.999) state.timeline = 0.0;
+                syncPlayPauseUI();
+            });
+            ui.btnReplayStudio.addEventListener('click', () => {
+                state.timeline = 0.0;
+                state.playing = true;
+                syncPlayPauseUI();
+            });
+            ui.btnLoopStudio.addEventListener('click', () => {
+                state.loop = !state.loop;
+                ui.btnLoopStudio.classList.toggle('btn-active', state.loop);
+            });
+            ui.timelineSlider.addEventListener('input', (e) => {
+                state.timeline = parseFloat(e.target.value);
+                state.playing = false;
+                syncPlayPauseUI();
+            });
+
+            // Tunnel Controls
+            function setAutoWalk(val) {
+                state.autoWalk = val;
+                ui.chkAutoWalk.checked = val;
+                ui.btnAutoBottom.classList.toggle('btn-active', val);
+            }
+            ui.chkAutoWalk.addEventListener('change', (e) => setAutoWalk(e.target.checked));
+            ui.btnAutoBottom.addEventListener('click', () => setAutoWalk(!state.autoWalk));
+
+            ['mousedown', 'touchstart'].forEach((ev) => {
+                ui.btnWalkHold.addEventListener(ev, (e) => { e.preventDefault(); state.holdWalk = true; });
+            });
+            ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((ev) => {
+                ui.btnWalkHold.addEventListener(ev, () => { state.holdWalk = false; });
+            });
+            ui.btnReplayTunnel.addEventListener('click', () => {
+                tunnelArches.forEach((ap, i) => { ap.mesh.position.z = -i * TUNNEL_SPACING - 2.0; });
+            });
+
+            // Keyboard, Scroll & Mouse Parallax
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' && state.mode === 'studio') {
+                    e.preventDefault();
+                    state.playing = !state.playing;
+                    if (state.playing && state.timeline >= 0.999) state.timeline = 0.0;
+                    syncPlayPauseUI();
+                }
+                if (e.code === 'KeyW' || e.code === 'ArrowUp') state.keyWalk = true;
+            });
+            window.addEventListener('keyup', (e) => {
+                if (e.code === 'KeyW' || e.code === 'ArrowUp') state.keyWalk = false;
+            });
+            window.addEventListener('wheel', (e) => {
+                if (state.mode === 'tunnel') {
+                    const dz = e.deltaY * 0.008;
+                    tunnelArches.forEach((ap) => { ap.mesh.position.z += dz; });
+                }
+            }, { passive: true });
+            window.addEventListener('mousemove', (e) => {
+                state.mouseX = (e.clientX / window.innerWidth - 0.5) * 2.0;
+                state.mouseY = (e.clientY / window.innerHeight - 0.5) * 2.0;
+            });
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // =====================================================================
+            // 7. ANIMATION LOOP
+            // =====================================================================
+            let lastTime = performance.now();
+
+            function animate(now) {
+                requestAnimationFrame(animate);
+                const dt = Math.min(0.05, (now - lastTime) * 0.001);
+                lastTime = now;
+
+                if (state.mode === 'studio') {
+                    if (state.playing) {
+                        state.timeline += dt * 0.14 * state.paintSpeed;
+                        if (state.timeline >= 1.0) {
+                            if (state.loop) {
+                                state.timeline = 0.0;
+                            } else {
+                                state.timeline = 1.0;
+                                state.playing = false;
+                                syncPlayPauseUI();
+                            }
+                        }
+                    }
+                    studioMat.uniforms.uTimeProgress.value = state.timeline;
+                    ui.timelineSlider.value = state.timeline.toFixed(3);
+                    ui.lblTimeline.textContent = `${Math.round(state.timeline * 100)}%`;
+                    ui.ganttPlayhead.style.left = `${(state.timeline * 100).toFixed(2)}%`;
+
+                    // Subtle studio camera breathing
+                    camera.position.x += (state.mouseX * 0.25 - camera.position.x) * 0.05;
+                    camera.position.y += (-state.mouseY * 0.18 - camera.position.y) * 0.05;
+                    camera.lookAt(0, 0.35, 0);
+                } else {
+                    // 2.5D Forest Tunnel Walk
+                    const moving = state.autoWalk || state.holdWalk || state.keyWalk;
+                    const speed = moving ? (state.holdWalk || state.keyWalk ? 5.2 : 2.6) * state.walkSpeed : 0.0;
+
+                    tunnelArches.forEach((ap) => {
+                        ap.mesh.position.z += speed * dt;
+                        if (ap.mesh.position.z > camera.position.z + 1.2) {
+                            ap.mesh.position.z -= TUNNEL_DEPTH;
+                        } else if (ap.mesh.position.z < camera.position.z - TUNNEL_DEPTH) {
+                            ap.mesh.position.z += TUNNEL_DEPTH;
+                        }
+                        // Paint reveals progressively as each archway approaches the viewer
+                        const distToCam = camera.position.z - ap.mesh.position.z;
+                        const progress = Math.max(0.0, Math.min(1.0, 1.0 - (distToCam - 6.0) / 28.0));
+                        ap.mat.uniforms.uTimeProgress.value = progress;
+                    });
+
+                    camera.position.x += (state.mouseX * 0.75 - camera.position.x) * 0.06;
+                    camera.position.y += (-state.mouseY * 0.45 - camera.position.y) * 0.06;
+                    camera.lookAt(0, 0.15, -18);
+                }
+
+                renderer.render(scene, camera);
+            }
+
+            window.onload = function () {
+                lastTime = performance.now();
+                requestAnimationFrame(animate);
+            };
+        })();
+    </script>
+</body>
+</html>
