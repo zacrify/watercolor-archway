@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>5-Pass Watercolor Archway Studio & 2.5D Tunnel</title>
+    <title>5-Pass Watercolor Archway Studio & Pinned Horizon Tunnel</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Three.js r128 (Reliable Non-Module UMD Build) -->
@@ -135,20 +135,26 @@
         <div class="paper-glass pointer-events-auto rounded-2xl px-3.5 py-2 flex flex-wrap items-center gap-3">
             <div class="flex flex-col">
                 <h1 class="font-serif-title text-lg sm:text-xl font-bold leading-tight text-[#3a2a1e] tracking-tight">
-                    5-Pass Watercolor Archway Studio
+                    5-Pass Watercolor Archway &amp; Horizon Tunnel
                 </h1>
                 <span id="statusSubtitle" class="text-[10px] text-[#6e523c]/85">
-                    Procedural Storybook Fallback • Drop your 5 layers anytime
+                    Pinned Horizon + 5-Pass Tunnel • Drop your 5 layers + center.png anytime
                 </span>
             </div>
             <div class="flex items-center gap-1 p-1 rounded-xl bg-[#e8dfd0]/80 border border-[#6e523c]/15">
-                <button id="btnModeStudio" class="btn-soft btn-active px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer">
-                    Single Archway Studio
+                <button id="btnModeTunnel" class="btn-soft btn-active px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer">
+                    2.5D Tunnel
                 </button>
-                <button id="btnModeTunnel" class="btn-soft px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#3d3128] hover:bg-[#f8f4ec]/60 cursor-pointer">
-                    2.5D Forest Tunnel
+                <button id="btnModeStudio" class="btn-soft px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#3d3128] hover:bg-[#f8f4ec]/60 cursor-pointer">
+                    Single Studio
                 </button>
             </div>
+            <button id="btnReplayIntroTop" class="btn-soft px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-[#efe9dc] hover:bg-[#e6dccb] text-[#3d3128] border border-[#6e523c]/20 flex items-center gap-1 cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-[#5b7f52]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                <span>Replay Intro</span>
+            </button>
         </div>
     </div>
 
@@ -164,10 +170,10 @@
 
         <!-- Control Panel Body -->
         <div id="controlPanel" class="paper-glass pointer-events-auto w-full rounded-2xl p-3 flex flex-col gap-3 max-h-[calc(100vh-155px)] overflow-y-auto panel-scroll">
-            <!-- 1. Smart 5-File Drag & Drop -->
+            <!-- 1. Smart 6-File Drag & Drop -->
             <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e523c]/85">5-Pass Artwork</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e523c]/85">Horizon + 5-Pass Artwork</span>
                     <button id="btnResetAssets" class="text-[11px] font-medium text-[#96653f] hover:text-[#3d3128] underline cursor-pointer">
                         Reset to Default
                     </button>
@@ -177,13 +183,33 @@
                     <svg class="w-5 h-5 text-[#5b7f52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
                     </svg>
-                    <span class="text-xs font-medium text-[#3d3128]">Drop all 5 layer images here</span>
-                    <span class="text-[10px] text-[#6e523c]/80">Auto-matches filenames by keywords</span>
+                    <span class="text-xs font-medium text-[#3d3128]">Drop all 5 layers + center.png here</span>
+                    <span class="text-[10px] text-[#6e523c]/80">Auto-matches center/horizon &amp; 5 pass keywords</span>
                     <input id="multiFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden">
                 </label>
 
-                <!-- 5 Individual Layer Cards -->
+                <!-- 6 Individual Layer Cards (Pinned Horizon + 5 Passes) -->
                 <div class="flex flex-col gap-1.5">
+                    <!-- 0: Pinned Horizon (center.png) -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#e7ede4]/85 border border-[#5b7f52]/25">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbHorizon" alt="0 Pinned Horizon" class="w-10 h-6 object-cover rounded-md bg-white border border-[#5b7f52]/30 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">0. Pinned Horizon (center.png)</span>
+                                    <span id="tagHorizon" class="text-[9px] text-[#4e6b46] truncate">Default Misty Horizon</span>
+                                </div>
+                                <input id="uploadHorizon" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visHorizon" type="checkbox" checked title="Show Horizon" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#4e6b46]/85">Opacity</span>
+                            <input id="opHorizon" type="range" min="0" max="1" step="0.01" value="0.95" class="wc-slider flex-1">
+                            <span id="lblOpHorizon" class="text-[10px] font-medium text-[#4e6b46] w-7 text-right tabular-nums">95%</span>
+                        </div>
+                    </div>
+
                     <!-- 2A: Light Trunk Underwash -->
                     <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#efe9dc]/80 border border-[#6e523c]/15">
                         <div class="flex items-center gap-1.5">
@@ -357,9 +383,55 @@
 
             <div class="h-px bg-[#6e523c]/15"></div>
 
-            <!-- 3. Tunnel Controls (Visible in 2.5D Tunnel Mode) -->
-            <div id="tunnelOptionsBlock" class="hidden flex-col gap-2.5">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e523c]/85">2.5D Tunnel Controls</span>
+            <!-- 3. Tunnel & Horizon Controls (Visible in 2.5D Tunnel Mode) -->
+            <div id="tunnelOptionsBlock" class="flex flex-col gap-2.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e523c]/85">Pinned Horizon &amp; Tunnel</span>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Distance Mist</span>
+                        <span id="lblDistanceMist" class="font-medium tabular-nums">65%</span>
+                    </div>
+                    <input id="sliderDistanceMist" type="range" min="0.0" max="1.0" step="0.01" value="0.65" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Seam Hue Harmony</span>
+                        <span id="lblSeamBlend" class="font-medium tabular-nums">82%</span>
+                    </div>
+                    <input id="sliderSeamBlend" type="range" min="0.0" max="1.0" step="0.01" value="0.82" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Horizon Spawn Fade</span>
+                        <span id="lblSpawnFade" class="font-medium tabular-nums">78%</span>
+                    </div>
+                    <input id="sliderSpawnFade" type="range" min="0.0" max="1.0" step="0.01" value="0.78" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Horizon Scale</span>
+                        <span id="lblHorizonScale" class="font-medium tabular-nums">1.38x</span>
+                    </div>
+                    <input id="sliderHorizonScale" type="range" min="0.5" max="2.6" step="0.02" value="1.38" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Horizon Y-Offset</span>
+                        <span id="lblHorizonY" class="font-medium tabular-nums">5.8</span>
+                    </div>
+                    <input id="sliderHorizonY" type="range" min="-6.0" max="14.0" step="0.2" value="5.8" class="wc-slider w-full">
+                </div>
+
+                <label class="flex items-center justify-between gap-2 cursor-pointer text-xs">
+                    <span class="font-medium">Watercolor Forest Floor</span>
+                    <input id="chkShowGround" type="checkbox" checked class="accent-[#5b7f52] w-4 h-4 cursor-pointer">
+                </label>
+
                 <label class="flex items-center justify-between gap-2 cursor-pointer text-xs">
                     <span class="font-medium">Auto-Walk Forward</span>
                     <input id="chkAutoWalk" type="checkbox" checked class="accent-[#5b7f52] w-4 h-4 cursor-pointer">
@@ -395,7 +467,7 @@
     </div>
 
     <!-- Bottom Floating Studio Timeline Bar with Live 5-Track Gantt Choreography -->
-    <div id="studioBottomBar" class="fixed bottom-3 left-0 right-0 flex justify-center px-3 z-20 pointer-events-none">
+    <div id="studioBottomBar" class="hidden fixed bottom-3 left-0 right-0 flex justify-center px-3 z-20 pointer-events-none">
         <div class="paper-glass pointer-events-auto rounded-2xl px-3.5 py-2.5 w-full max-w-2xl flex flex-col gap-2">
             <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
                 <button id="btnPlayPause" class="btn-soft btn-active w-8 h-8 rounded-full flex items-center justify-center shrink-0 cursor-pointer" title="Play / Pause (Space)">
@@ -461,7 +533,7 @@
     </div>
 
     <!-- Bottom Floating Tunnel Walk Bar (2.5D Forest Tunnel Mode) -->
-    <div id="tunnelBottomBar" class="hidden fixed bottom-4 left-0 right-0 justify-center px-3 z-20 pointer-events-none">
+    <div id="tunnelBottomBar" class="flex fixed bottom-4 left-0 right-0 justify-center px-3 z-20 pointer-events-none">
         <div class="paper-glass pointer-events-auto rounded-full px-2.5 py-2 flex items-center gap-2">
             <button id="btnWalkHold" class="btn-soft flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-[#3d3128] bg-[#efe9dc]/85 hover:bg-[#e6dccb] border border-[#6e523c]/20 cursor-pointer">
                 <svg class="w-4 h-4 text-[#5b7f52]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -488,12 +560,13 @@
             // 1. CONSTANTS & STATE
             // =====================================================================
             const PAPER_COLOR = new THREE.Color('#F8F4EC');
+            const MIST_COLOR = new THREE.Color('#E9ECE4');
             const LAYER_KEYS = ['trunkLight', 'trunkDark', 'canopy', 'shadow', 'ink'];
             const BFS_W = 256;
             const BFS_H = 144;
 
             const state = {
-                mode: 'studio', // 'studio' | 'tunnel'
+                mode: 'tunnel', // 'tunnel' | 'studio'
                 playing: true,
                 loop: true,
                 timeline: 0.0,
@@ -509,6 +582,18 @@
                 occlusion: true,
                 holdWalk: false,
                 keyWalk: false,
+                dragWalking: false,
+                dragLastY: 0,
+                walkOffset: 0.0,
+                showGround: true,
+                distanceMist: 0.65,
+                seamBlend: 0.82,
+                spawnFade: 0.78,
+                horizonVisible: true,
+                horizonOpacity: 0.95,
+                horizonScale: 1.38,
+                horizonY: 5.8,
+                horizonBloom: 0.0,
                 mouseX: 0,
                 mouseY: 0,
                 customCount: 0
@@ -516,9 +601,14 @@
 
             const layerTextures = {};
             const layerCanvases = {};
+            let horizonCanvas = null;
+            let horizonTexture = null;
             let trunkFlowTexture = null;
             let inkFlowTexture = null;
 
+            // =====================================================================
+            // 2. PROCEDURAL STORYBOOK ARCHWAY FALLBACK GENERATOR (1024 x 576)
+            //    Generates 5 aligned watercolor passes + Pinned Horizon on #FFFFFF
             // =====================================================================
             // 2. PROCEDURAL STORYBOOK ARCHWAY FALLBACK GENERATOR (1024 x 576)
             //    Generates 5 aligned watercolor passes on pure #FFFFFF backgrounds
@@ -702,6 +792,75 @@
                     shadow: cShadow.c,
                     ink: cInk.c
                 };
+            }
+
+            // High-quality procedural fallback matching center.png (misty pale sage-gray & taupe vanishing tunnel)
+            function generateFallbackHorizon() {
+                const W = 1024, H = 576;
+                const { c, ctx } = createCanvas(W, H);
+                const cx = W * 0.5;
+                const baseY = H * 0.76;
+
+                // Soft misty sage-olive canopy wash arching over the vanishing point
+                const mistBlobs = [
+                    [cx - 95, baseY - 75, 58, 38, '#b9c8ab', 0.55, 1.2],
+                    [cx - 45, baseY - 102, 62, 40, '#c8d4a8', 0.52, 2.5],
+                    [cx + 15, baseY - 110, 68, 42, '#b9caa6', 0.58, 3.8],
+                    [cx + 75, baseY - 92, 58, 38, '#aebfa4', 0.56, 4.9],
+                    [cx + 108, baseY - 58, 42, 34, '#9fb39f', 0.50, 5.7],
+                    [cx - 10, baseY - 68, 72, 46, '#d3ded1', 0.65, 6.4]
+                ];
+                mistBlobs.forEach(([x, y, rx, ry, col, a, s]) => {
+                    drawWatercolorBlob(ctx, x, y, rx, ry, col, a, s);
+                });
+
+                // Receding pairs of pale taupe / sage-gray arching trunks
+                const pairs = [
+                    { dx: 112, h: 122, w: 15, col: '#9a8b78', a: 0.82 },
+                    { dx: 84,  h: 102, w: 12, col: '#9c9385', a: 0.72 },
+                    { dx: 62,  h: 84,  w: 9,  col: '#a3a296', a: 0.60 },
+                    { dx: 44,  h: 66,  w: 7,  col: '#b1b5aa', a: 0.48 },
+                    { dx: 30,  h: 50,  w: 5,  col: '#c2cac0', a: 0.36 }
+                ];
+
+                pairs.forEach((p, idx) => {
+                    for (const side of [-1, 1]) {
+                        const x0 = cx + side * p.dx;
+                        const pts = [
+                            [x0, baseY],
+                            [x0 - side * (p.dx * 0.06), baseY - p.h * 0.48],
+                            [x0 - side * (p.dx * 0.35), baseY - p.h * 0.85],
+                            [x0 - side * (p.dx * 0.92), baseY - p.h * 1.06]
+                        ];
+                        drawTaperedBranch(ctx, pts, p.w, Math.max(1.5, p.w * 0.18), p.col, p.a, 0, 0);
+
+                        // Delicate faint pencil/ink contour on outer two pairs
+                        if (idx < 2) {
+                            ctx.save();
+                            ctx.strokeStyle = 'rgba(84, 72, 60, 0.32)';
+                            ctx.lineWidth = 1.0;
+                            ctx.beginPath();
+                            ctx.moveTo(pts[0][0] + side * p.w * 0.4, pts[0][1]);
+                            ctx.quadraticCurveTo(pts[1][0] + side * p.w * 0.3, pts[1][1], pts[2][0], pts[2][1]);
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+                    }
+                });
+
+                // Bright sunlit off-white clearing at the very center of the tunnel
+                ctx.save();
+                const grad = ctx.createRadialGradient(cx, baseY - 22, 6, cx, baseY - 24, 38);
+                grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+                grad.addColorStop(0.65, 'rgba(255, 255, 255, 0.75)');
+                grad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(cx, baseY - 24, 38, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                return c;
             }
 
             // =====================================================================
@@ -892,6 +1051,132 @@
                 }
             `;
 
+            const HORIZON_VERTEX_SHADER = `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `;
+
+            const HORIZON_FRAGMENT_SHADER = `
+                precision highp float;
+                uniform sampler2D uHorizonTex;
+                uniform vec3 uPaperColor;
+                uniform float uPaperGrain;
+                uniform float uBloomProgress;
+                uniform float uOpacity;
+                uniform float uWetEdgeIntensity;
+                uniform float uSeamBlend;
+                varying vec2 vUv;
+
+                ${NOISE_AND_PAPER_GLSL}
+
+                vec3 cleanWhiteH(vec3 rgb) {
+                    float lum = dot(rgb, vec3(0.299, 0.587, 0.114));
+                    float maxC = max(rgb.r, max(rgb.g, rgb.b));
+                    float minC = min(rgb.r, min(rgb.g, rgb.b));
+                    float sat = maxC - minC;
+                    float clean = smoothstep(0.92, 0.985, lum) * (1.0 - smoothstep(0.03, 0.12, sat));
+                    return mix(rgb, vec3(1.0), clean);
+                }
+
+                void main() {
+                    vec3 paperCol = sampleScreenPaper(gl_FragCoord.xy, uPaperColor, uPaperGrain);
+                    vec3 texCol = cleanWhiteH(texture2D(uHorizonTex, vUv).rgb);
+
+                    // Radial wet-on-wet watercolor bloom expanding from the vanishing point center
+                    vec2 center = vec2(0.5, 0.34);
+                    vec2 diff = (vUv - center) * vec2(1.78, 1.0);
+                    float n = fbm(vUv * vec2(10.0, 6.0));
+                    float dist = length(diff) + (n - 0.5) * 0.12;
+                    float radius = uBloomProgress * 1.15;
+                    float mask = smoothstep(radius + 0.08, radius - 0.05, dist) * uOpacity;
+
+                    float rim = smoothstep(0.055, 0.0, abs(dist - radius))
+                              * smoothstep(0.02, 0.15, uBloomProgress)
+                              * (1.0 - smoothstep(0.86, 1.0, uBloomProgress))
+                              * uWetEdgeIntensity * 0.09;
+
+                    // 2. Subtle Radial Warm-Up on center.png's outer trunks to meet the passage trees halfway
+                    float distFromOpening = length(vec2((vUv.x - 0.5) * 1.78, (vUv.y - 0.34) * 0.72));
+                    float outerMask = smoothstep(0.085, 0.23, distFromOpening);
+                    float hLuma = dot(texCol, vec3(0.299, 0.587, 0.114));
+                    float pigmentMask = 1.0 - smoothstep(0.62, 0.92, hLuma);
+                    float trunkBias = mix(1.0, 0.55, smoothstep(0.36, 0.52, vUv.y));
+                    float warmAmt = outerMask * pigmentMask * trunkBias * uSeamBlend * 0.72;
+                    vec3 warmTaupe = vec3(hLuma) * vec3(1.07, 0.99, 0.86);
+                    vec3 bridgedCol = mix(
+                        texCol,
+                        clamp(mix(texCol * vec3(1.06, 0.99, 0.89), warmTaupe, 0.45), 0.0, 1.0),
+                        warmAmt
+                    );
+
+                    vec3 pigmented = bridgedCol * (1.0 - rim);
+                    vec3 outCol = mix(paperCol, paperCol * pigmented, mask);
+                    gl_FragColor = vec4(outCol, 1.0);
+                }
+            `;
+
+            const GROUND_VERTEX_SHADER = `
+                varying vec2 vUv;
+                varying float vWorldZ;
+                varying float vFogDepth;
+                void main() {
+                    vUv = uv;
+                    vec4 worldPos = modelMatrix * vec4(position, 1.0);
+                    vWorldZ = worldPos.z;
+                    vec4 mvPosition = viewMatrix * worldPos;
+                    vFogDepth = -mvPosition.z;
+                    gl_Position = projectionMatrix * mvPosition;
+                }
+            `;
+
+            const GROUND_FRAGMENT_SHADER = `
+                precision highp float;
+                uniform vec3 uPaperColor;
+                uniform vec3 uMistColor;
+                uniform float uPaperGrain;
+                uniform float uWalkOffset;
+                uniform float uDistanceMist;
+                varying vec2 vUv;
+                varying float vWorldZ;
+                varying float vFogDepth;
+
+                ${NOISE_AND_PAPER_GLSL}
+
+                void main() {
+                    vec3 paperCol = sampleScreenPaper(gl_FragCoord.xy, uPaperColor, uPaperGrain);
+                    float zCoord = vWorldZ - uWalkOffset;
+                    float n1 = fbm(vec2(vUv.x * 8.0, zCoord * 0.14));
+                    float n2 = pNoise(vec2(vUv.x * 18.0, zCoord * 0.35));
+
+                    // Gentle winding dirt path leading into the pinned horizon opening
+                    float curve = sin(zCoord * 0.11) * 0.045 + cos(zCoord * 0.05) * 0.025;
+                    float distFromCenter = abs((vUv.x - 0.5) - curve);
+
+                    float pathMask = smoothstep(0.115 + (n1 - 0.5) * 0.035, 0.035, distFromCenter);
+                    float grassMask = smoothstep(0.42, 0.09, distFromCenter) * (1.0 - pathMask * 0.78);
+
+                    vec3 warmOchre = vec3(0.93, 0.85, 0.71);
+                    vec3 softGrass = mix(vec3(0.84, 0.89, 0.67), vec3(0.70, 0.80, 0.61), n2);
+
+                    vec3 col = paperCol;
+                    col = mix(col, paperCol * softGrass, grassMask * 0.62);
+                    col = mix(col, paperCol * warmOchre, pathMask * 0.72);
+
+                    // Fade smoothly into the distant horizon so center.png's clearing stays clean
+                    float farFade = smoothstep(22.0, 42.0, vFogDepth);
+                    float nearFade = smoothstep(0.5, 4.5, vFogDepth);
+                    float edgeFade = smoothstep(0.49, 0.36, abs(vUv.x - 0.5));
+                    float alpha = (1.0 - farFade) * nearFade * edgeFade;
+
+                    col = mix(col, mix(uMistColor, paperCol, 0.55), farFade * uDistanceMist);
+                    if (alpha < 0.01) discard;
+                    gl_FragColor = vec4(col, alpha);
+                }
+            `;
+
             const ARCH_VERTEX_SHADER = `
                 varying vec2 vUv;
                 varying float vFogDepth;
@@ -938,6 +1223,10 @@
                 uniform float uUseFog;
                 uniform float uFogNear;
                 uniform float uFogFar;
+                uniform vec3 uMistColor;
+                uniform float uDistanceMist;
+                uniform float uSeamBlend;
+                uniform float uSpawnAlpha;
 
                 varying vec2 vUv;
                 varying float vFogDepth;
@@ -1129,16 +1418,43 @@
                         base = paperCol * (mLight * mDark * mCanopy * mShadow * mInk);
                     }
 
-                    // Distance fog in 2.5D Tunnel Mode
+                    // 1. Aerial Perspective Hue-Shift (shifts distant warm browns into center.png's cool sage-olive)
                     if (uUseFog > 0.5) {
-                        float fogFactor = smoothstep(uFogNear, uFogFar, vFogDepth);
-                        base = mix(base, paperCol, fogFactor);
+                        float mistFactor = smoothstep(uFogNear, uFogFar, vFogDepth);
+                        float luma = dot(base, vec3(0.299, 0.587, 0.114));
+                        float warmth = clamp((base.r - base.g) * 4.5, 0.0, 1.0);
+
+                        // Luminance-matched cool sage-olive palette preserving outer-trunk contrast
+                        vec3 sageShadow = vec3(0.40, 0.44, 0.36);
+                        vec3 sageMid    = vec3(0.62, 0.67, 0.56);
+                        vec3 sageLight  = mix(vec3(0.84, 0.88, 0.80), paperCol, smoothstep(0.88, 0.96, luma));
+                        vec3 sageRamp = luma < 0.56
+                            ? mix(sageShadow, sageMid, smoothstep(0.18, 0.56, luma))
+                            : mix(sageMid, sageLight, smoothstep(0.56, 0.92, luma));
+
+                        // Gently deepen overly bright ochre/light-brown bark in the far distance
+                        vec3 bridgeTone = mix(sageRamp, sageRamp * vec3(0.80, 0.84, 0.77), warmth * 0.65);
+
+                        float pigmentPresence = smoothstep(0.02, 0.18, totalDensity);
+                        float shiftAmt = mistFactor * uSeamBlend * pigmentPresence;
+                        vec3 hueShifted = mix(base, bridgeTone, shiftAmt * (0.72 + warmth * 0.22));
+
+                        // Restrained distant atmospheric veil so silhouettes stay grounded
+                        vec3 mistTarget = mix(uMistColor, paperCol, 0.42);
+                        float veilFactor = smoothstep(uFogNear + 7.0, uFogFar + 2.0, vFogDepth);
+                        base = mix(hueShifted, mistTarget, veilFactor * uDistanceMist * 0.34);
                     }
 
-                    if (uOcclusionMode > 0.5 && totalDensity < 0.025) {
-                        discard;
+                    // 3. Soft Emergence Fade at the Spawn Line (melts new archways smoothly out of the mist)
+                    if (uOcclusionMode > 0.5) {
+                        // Soft-edged opaque cutout: eliminates 1px white halos while keeping interiors 100% opaque
+                        float edgeAlpha = smoothstep(0.025, 0.16, totalDensity) * uSpawnAlpha;
+                        if (edgeAlpha < 0.01) discard;
+                        gl_FragColor = vec4(base, edgeAlpha);
+                    } else {
+                        if (uSpawnAlpha < 0.01) discard;
+                        gl_FragColor = vec4(base, uSpawnAlpha);
                     }
-                    gl_FragColor = vec4(base, 1.0);
                 }
             `;
 
@@ -1153,7 +1469,7 @@
 
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
-            camera.position.set(0, 0, 11.5);
+            camera.position.set(0, 0, 4.2);
 
             // Background Procedural Paper Quad
             const bgMat = new THREE.ShaderMaterial({
@@ -1182,6 +1498,12 @@
             });
             trunkFlowTexture = computeGeodesicFlowTexture(layerCanvases.trunkLight, 1);
             inkFlowTexture = computeGeodesicFlowTexture(layerCanvases.ink, 2);
+
+            // Initialize Pinned Horizon Texture (Fallback + Auto-Attempt center.png)
+            horizonCanvas = generateFallbackHorizon();
+            horizonTexture = new THREE.CanvasTexture(horizonCanvas);
+            horizonTexture.minFilter = THREE.LinearFilter;
+            horizonTexture.magFilter = THREE.LinearFilter;
 
             function createArchMaterial(isTunnel) {
                 return new THREE.ShaderMaterial({
@@ -1215,36 +1537,87 @@
                         uOcclusionMode:    { value: isTunnel ? 1.0 : 0.0 },
                         uDebugFlow:        { value: 0.0 },
                         uUseFog:           { value: isTunnel ? 1.0 : 0.0 },
-                        uFogNear:          { value: 16.0 },
-                        uFogFar:           { value: 44.0 }
+                        uFogNear:          { value: 13.0 },
+                        uFogFar:           { value: 41.0 },
+                        uMistColor:        { value: MIST_COLOR },
+                        uDistanceMist:     { value: state.distanceMist },
+                        uSeamBlend:        { value: state.seamBlend },
+                        uSpawnAlpha:       { value: 1.0 }
                     },
-                    transparent: false,
-                    depthWrite: isTunnel,
-                    depthTest: isTunnel,
+                    transparent: isTunnel,
+                    depthWrite: false,
+                    depthTest: false,
                     side: THREE.DoubleSide
                 });
             }
 
             // Single Studio Archway
             const studioGroup = new THREE.Group();
+            studioGroup.visible = false;
             const studioMat = createArchMaterial(false);
             const studioMesh = new THREE.Mesh(new THREE.PlaneGeometry(14.2, 8.0), studioMat);
             studioMesh.position.set(0, 0.35, 0);
             studioGroup.add(studioMesh);
             scene.add(studioGroup);
 
-            // 2.5D Forest Tunnel (12 Receding Archways)
+            // 2.5D Forest Tunnel (Pinned Vanishing-Point Horizon + 12 Receding Archways)
             const tunnelGroup = new THREE.Group();
-            tunnelGroup.visible = false;
+            tunnelGroup.visible = true;
+
+            const horizonMat = new THREE.ShaderMaterial({
+                vertexShader: HORIZON_VERTEX_SHADER,
+                fragmentShader: HORIZON_FRAGMENT_SHADER,
+                uniforms: {
+                    uHorizonTex:       { value: horizonTexture },
+                    uPaperColor:       { value: PAPER_COLOR },
+                    uPaperGrain:       { value: state.paperGrain },
+                    uBloomProgress:    { value: 0.0 },
+                    uOpacity:          { value: state.horizonOpacity },
+                    uWetEdgeIntensity: { value: state.wetEdge },
+                    uSeamBlend:        { value: state.seamBlend }
+                },
+                transparent: false,
+                depthWrite: false,
+                depthTest: false
+            });
+            const horizonMesh = new THREE.Mesh(new THREE.PlaneGeometry(46.0, 25.875), horizonMat);
+            horizonMesh.position.set(0, state.horizonY, -42.0);
+            horizonMesh.scale.set(state.horizonScale, state.horizonScale, 1);
+            horizonMesh.renderOrder = -5;
+            tunnelGroup.add(horizonMesh);
+
+            // Soft Watercolor Forest Floor & Winding Path
+            const groundMat = new THREE.ShaderMaterial({
+                vertexShader: GROUND_VERTEX_SHADER,
+                fragmentShader: GROUND_FRAGMENT_SHADER,
+                uniforms: {
+                    uPaperColor:   { value: PAPER_COLOR },
+                    uMistColor:    { value: MIST_COLOR },
+                    uPaperGrain:   { value: state.paperGrain },
+                    uWalkOffset:   { value: 0.0 },
+                    uDistanceMist: { value: state.distanceMist }
+                },
+                transparent: true,
+                depthWrite: false,
+                depthTest: false
+            });
+            const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(34.0, 48.0), groundMat);
+            groundMesh.rotation.x = -Math.PI / 2;
+            groundMesh.position.set(0, -3.15, -19.0);
+            groundMesh.renderOrder = -4;
+            tunnelGroup.add(groundMesh);
+
             const TUNNEL_COUNT = 12;
-            const TUNNEL_SPACING = 3.6;
-            const TUNNEL_DEPTH = TUNNEL_COUNT * TUNNEL_SPACING;
+            const TUNNEL_NEAR_Z = 2.0;
+            const TUNNEL_FAR_Z = -38.0;
+            const TUNNEL_DEPTH = TUNNEL_NEAR_Z - TUNNEL_FAR_Z;
+            const TUNNEL_SPACING = TUNNEL_DEPTH / TUNNEL_COUNT;
             const tunnelArches = [];
 
             for (let i = 0; i < TUNNEL_COUNT; i++) {
                 const mat = createArchMaterial(true);
                 const mesh = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 7.6), mat);
-                const zPos = -i * TUNNEL_SPACING - 2.0;
+                const zPos = TUNNEL_FAR_Z + i * TUNNEL_SPACING;
                 const flip = (i % 2 === 1) ? -1 : 1;
                 const scale = 0.96 + ((i * 37) % 10) * 0.012;
                 mesh.position.set(((i % 3) - 1) * 0.35, 0.15 + ((i * 19) % 5) * 0.06, zPos);
@@ -1265,6 +1638,7 @@
             const ui = {
                 btnModeStudio: document.getElementById('btnModeStudio'),
                 btnModeTunnel: document.getElementById('btnModeTunnel'),
+                btnReplayIntroTop: document.getElementById('btnReplayIntroTop'),
                 btnTogglePanel: document.getElementById('btnTogglePanel'),
                 lblTogglePanel: document.getElementById('lblTogglePanel'),
                 controlPanel: document.getElementById('controlPanel'),
@@ -1272,6 +1646,23 @@
                 multiDropzone: document.getElementById('multiDropzone'),
                 multiFileInput: document.getElementById('multiFileInput'),
                 btnResetAssets: document.getElementById('btnResetAssets'),
+                thumbHorizon: document.getElementById('thumbHorizon'),
+                tagHorizon: document.getElementById('tagHorizon'),
+                uploadHorizon: document.getElementById('uploadHorizon'),
+                visHorizon: document.getElementById('visHorizon'),
+                opHorizon: document.getElementById('opHorizon'),
+                lblOpHorizon: document.getElementById('lblOpHorizon'),
+                sliderDistanceMist: document.getElementById('sliderDistanceMist'),
+                lblDistanceMist: document.getElementById('lblDistanceMist'),
+                sliderSeamBlend: document.getElementById('sliderSeamBlend'),
+                lblSeamBlend: document.getElementById('lblSeamBlend'),
+                sliderSpawnFade: document.getElementById('sliderSpawnFade'),
+                lblSpawnFade: document.getElementById('lblSpawnFade'),
+                sliderHorizonScale: document.getElementById('sliderHorizonScale'),
+                lblHorizonScale: document.getElementById('lblHorizonScale'),
+                sliderHorizonY: document.getElementById('sliderHorizonY'),
+                lblHorizonY: document.getElementById('lblHorizonY'),
+                chkShowGround: document.getElementById('chkShowGround'),
                 btnBlendGlaze: document.getElementById('btnBlendGlaze'),
                 btnBlendMultiply: document.getElementById('btnBlendMultiply'),
                 btnInkFirst: document.getElementById('btnInkFirst'),
@@ -1319,6 +1710,9 @@
             };
 
             function refreshThumbnails() {
+                if (ui.thumbHorizon && horizonCanvas) {
+                    ui.thumbHorizon.src = horizonCanvas.toDataURL('image/jpeg', 0.7);
+                }
                 LAYER_KEYS.forEach((k) => {
                     const imgEl = document.getElementById(THUMB_IDS[k][0]);
                     if (imgEl && layerCanvases[k]) {
@@ -1327,6 +1721,35 @@
                 });
             }
             refreshThumbnails();
+
+            function applyHorizonImage(img, fileName) {
+                const c = document.createElement('canvas');
+                c.width = img.naturalWidth || img.width;
+                c.height = img.naturalHeight || img.height;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, c.width, c.height);
+                ctx.drawImage(img, 0, 0);
+
+                horizonCanvas = c;
+                if (horizonTexture) horizonTexture.dispose();
+                horizonTexture = new THREE.CanvasTexture(c);
+                horizonTexture.minFilter = THREE.LinearFilter;
+                horizonTexture.magFilter = THREE.LinearFilter;
+                horizonMat.uniforms.uHorizonTex.value = horizonTexture;
+
+                ui.thumbHorizon.src = c.toDataURL('image/jpeg', 0.7);
+                ui.tagHorizon.textContent = fileName;
+                ui.statusSubtitle.textContent = `Pinned Horizon loaded • ${fileName}`;
+            }
+
+            // Auto-attempt to load center.png if served alongside this HTML file
+            (function tryAutoLoadCenter() {
+                const probe = new Image();
+                probe.onload = () => applyHorizonImage(probe, 'center.png');
+                probe.onerror = () => {};
+                probe.src = 'center.png';
+            })();
 
             function updateGanttChoreography() {
                 let sLight, eLight, sDark, eDark, sCanopy, eCanopy, sShadow, eShadow, sInk, eInk;
@@ -1408,7 +1831,10 @@
                 const reader = new FileReader();
                 reader.onload = (ev) => {
                     const img = new Image();
-                    img.onload = () => applyImageToLayer(layerKey, img, file.name);
+                    img.onload = () => {
+                        if (layerKey === 'horizon') applyHorizonImage(img, file.name);
+                        else applyImageToLayer(layerKey, img, file.name);
+                    };
                     img.src = ev.target.result;
                 };
                 reader.readAsDataURL(file);
@@ -1416,6 +1842,7 @@
 
             function guessLayerKey(filename) {
                 const f = filename.toLowerCase();
+                if (f.includes('center') || f.includes('horizon') || f.includes('vanishing')) return 'horizon';
                 if (f.includes('ink') || f.includes('contour') || f.includes('line')) return 'ink';
                 if (f.includes('canopy') || f.includes('bloom') || f.includes('leaf') || f.includes('foliage')) return 'canopy';
                 if (f.includes('moss') || f.includes('shadow') || f.includes('accent')) return 'shadow';
@@ -1440,7 +1867,8 @@
                 });
 
                 // Assign any remaining unmatched files to unused slots in order
-                const remainingKeys = LAYER_KEYS.filter(k => !used.has(k));
+                const allKeys = ['horizon', ...LAYER_KEYS];
+                const remainingKeys = allKeys.filter(k => !used.has(k));
                 unmatched.forEach((file, i) => {
                     if (remainingKeys[i]) loadFileIntoLayer(file, remainingKeys[i]);
                 });
@@ -1468,6 +1896,20 @@
             });
 
             // Individual Upload Slots
+            ui.uploadHorizon.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) loadFileIntoLayer(e.target.files[0], 'horizon');
+                e.target.value = '';
+            });
+            ui.visHorizon.addEventListener('change', (e) => {
+                state.horizonVisible = e.target.checked;
+                horizonMesh.visible = state.horizonVisible;
+            });
+            ui.opHorizon.addEventListener('input', (e) => {
+                state.horizonOpacity = parseFloat(e.target.value);
+                ui.lblOpHorizon.textContent = `${Math.round(state.horizonOpacity * 100)}%`;
+                horizonMat.uniforms.uOpacity.value = state.horizonOpacity;
+            });
+
             const uploadMap = [
                 ['uploadTrunkLight', 'trunkLight'],
                 ['uploadTrunkDark', 'trunkDark'],
@@ -1511,8 +1953,17 @@
                     m.uniforms.uTrunkFlowTex.value = trunkFlowTexture;
                     m.uniforms.uInkFlowTex.value = inkFlowTexture;
                 });
+
+                horizonCanvas = generateFallbackHorizon();
+                if (horizonTexture) horizonTexture.dispose();
+                horizonTexture = new THREE.CanvasTexture(horizonCanvas);
+                horizonTexture.minFilter = THREE.LinearFilter;
+                horizonTexture.magFilter = THREE.LinearFilter;
+                horizonMat.uniforms.uHorizonTex.value = horizonTexture;
+                ui.tagHorizon.textContent = 'Default Misty Horizon';
+
                 refreshThumbnails();
-                ui.statusSubtitle.textContent = 'Procedural Storybook Fallback • Drop your 5 layers anytime';
+                ui.statusSubtitle.textContent = 'Pinned Horizon + 5-Pass Tunnel • Drop your 5 layers + center.png anytime';
             });
 
             // Visibility Checkboxes
@@ -1602,13 +2053,46 @@
             ui.sliderWetEdge.addEventListener('input', (e) => {
                 state.wetEdge = parseFloat(e.target.value);
                 ui.lblWetEdge.textContent = `${Math.round(state.wetEdge * 100)}%`;
+                horizonMat.uniforms.uWetEdgeIntensity.value = state.wetEdge;
                 getAllArchMaterials().forEach((m) => { m.uniforms.uWetEdgeIntensity.value = state.wetEdge; });
             });
             ui.sliderPaperGrain.addEventListener('input', (e) => {
                 state.paperGrain = parseFloat(e.target.value);
                 ui.lblPaperGrain.textContent = `${state.paperGrain.toFixed(1)}x`;
                 bgMat.uniforms.uPaperGrain.value = state.paperGrain;
+                horizonMat.uniforms.uPaperGrain.value = state.paperGrain;
+                groundMat.uniforms.uPaperGrain.value = state.paperGrain;
                 getAllArchMaterials().forEach((m) => { m.uniforms.uPaperGrain.value = state.paperGrain; });
+            });
+            ui.sliderDistanceMist.addEventListener('input', (e) => {
+                state.distanceMist = parseFloat(e.target.value);
+                ui.lblDistanceMist.textContent = `${Math.round(state.distanceMist * 100)}%`;
+                groundMat.uniforms.uDistanceMist.value = state.distanceMist;
+                getAllArchMaterials().forEach((m) => { m.uniforms.uDistanceMist.value = state.distanceMist; });
+            });
+            ui.sliderSeamBlend.addEventListener('input', (e) => {
+                state.seamBlend = parseFloat(e.target.value);
+                ui.lblSeamBlend.textContent = `${Math.round(state.seamBlend * 100)}%`;
+                horizonMat.uniforms.uSeamBlend.value = state.seamBlend;
+                getAllArchMaterials().forEach((m) => { m.uniforms.uSeamBlend.value = state.seamBlend; });
+            });
+            ui.sliderSpawnFade.addEventListener('input', (e) => {
+                state.spawnFade = parseFloat(e.target.value);
+                ui.lblSpawnFade.textContent = `${Math.round(state.spawnFade * 100)}%`;
+            });
+            ui.sliderHorizonScale.addEventListener('input', (e) => {
+                state.horizonScale = parseFloat(e.target.value);
+                ui.lblHorizonScale.textContent = `${state.horizonScale.toFixed(2)}x`;
+                horizonMesh.scale.set(state.horizonScale, state.horizonScale, 1);
+            });
+            ui.sliderHorizonY.addEventListener('input', (e) => {
+                state.horizonY = parseFloat(e.target.value);
+                ui.lblHorizonY.textContent = state.horizonY.toFixed(1);
+                horizonMesh.position.y = state.horizonY;
+            });
+            ui.chkShowGround.addEventListener('change', (e) => {
+                state.showGround = e.target.checked;
+                groundMesh.visible = state.showGround;
             });
             ui.sliderPaintSpeed.addEventListener('input', (e) => {
                 state.paintSpeed = parseFloat(e.target.value);
@@ -1629,8 +2113,6 @@
                 state.occlusion = e.target.checked;
                 tunnelArches.forEach((ap) => {
                     ap.mat.uniforms.uOcclusionMode.value = state.occlusion ? 1.0 : 0.0;
-                    ap.mat.depthWrite = state.occlusion;
-                    ap.mat.depthTest = state.occlusion;
                     ap.mat.needsUpdate = true;
                 });
             });
@@ -1660,7 +2142,7 @@
                 syncPlayPauseUI();
             });
 
-            // Tunnel Controls
+            // Tunnel Walk & Auto-Walk Controls
             function setAutoWalk(val) {
                 state.autoWalk = val;
                 ui.chkAutoWalk.checked = val;
@@ -1675,9 +2157,41 @@
             ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((ev) => {
                 ui.btnWalkHold.addEventListener(ev, () => { state.holdWalk = false; });
             });
-            ui.btnReplayTunnel.addEventListener('click', () => {
-                tunnelArches.forEach((ap, i) => { ap.mesh.position.z = -i * TUNNEL_SPACING - 2.0; });
+
+            function replayTunnelIntro() {
+                state.horizonBloom = 0.0;
+                tunnelArches.forEach((ap, i) => {
+                    ap.mesh.position.z = TUNNEL_FAR_Z + i * TUNNEL_SPACING;
+                });
+            }
+
+            ui.btnReplayTunnel.addEventListener('click', replayTunnelIntro);
+            ui.btnReplayIntroTop.addEventListener('click', () => {
+                if (state.mode === 'studio') {
+                    state.timeline = 0.0;
+                    state.playing = true;
+                    syncPlayPauseUI();
+                } else {
+                    replayTunnelIntro();
+                }
             });
+
+            // Drag-to-walk on canvas in Tunnel mode
+            renderer.domElement.addEventListener('pointerdown', (e) => {
+                if (state.mode === 'tunnel') {
+                    state.dragWalking = true;
+                    state.dragLastY = e.clientY;
+                }
+            });
+            window.addEventListener('pointermove', (e) => {
+                if (state.dragWalking && state.mode === 'tunnel') {
+                    const dy = e.clientY - state.dragLastY;
+                    state.dragLastY = e.clientY;
+                    state.walkOffset += dy * 0.04;
+                    tunnelArches.forEach((ap) => { ap.mesh.position.z += dy * 0.04; });
+                }
+            });
+            window.addEventListener('pointerup', () => { state.dragWalking = false; });
 
             // Keyboard, Scroll & Mouse Parallax
             window.addEventListener('keydown', (e) => {
@@ -1695,6 +2209,7 @@
             window.addEventListener('wheel', (e) => {
                 if (state.mode === 'tunnel') {
                     const dz = e.deltaY * 0.008;
+                    state.walkOffset += dz;
                     tunnelArches.forEach((ap) => { ap.mesh.position.z += dz; });
                 }
             }, { passive: true });
@@ -1741,21 +2256,41 @@
                     camera.position.y += (-state.mouseY * 0.18 - camera.position.y) * 0.05;
                     camera.lookAt(0, 0.35, 0);
                 } else {
-                    // 2.5D Forest Tunnel Walk
+                    // 2.5D Forest Tunnel Walk + Pinned Horizon Intro Bloom
+                    if (state.horizonBloom < 1.0) {
+                        state.horizonBloom = Math.min(1.0, state.horizonBloom + dt * 0.42 * state.paintSpeed);
+                    }
+                    horizonMat.uniforms.uBloomProgress.value = state.horizonBloom;
+
+                    // Subtle parallax on pinned horizon so it stays anchored at the vanishing point
+                    horizonMesh.position.x = -state.mouseX * 0.35;
+                    horizonMesh.position.y = state.horizonY + state.mouseY * 0.20;
+
                     const moving = state.autoWalk || state.holdWalk || state.keyWalk;
-                    const speed = moving ? (state.holdWalk || state.keyWalk ? 5.2 : 2.6) * state.walkSpeed : 0.0;
+                    const speed = moving ? (state.holdWalk || state.keyWalk ? 5.2 : 2.3) * state.walkSpeed : 0.0;
+                    state.walkOffset += speed * dt;
+                    groundMat.uniforms.uWalkOffset.value = state.walkOffset;
 
                     tunnelArches.forEach((ap) => {
                         ap.mesh.position.z += speed * dt;
-                        if (ap.mesh.position.z > camera.position.z + 1.2) {
+                        if (ap.mesh.position.z > TUNNEL_NEAR_Z) {
                             ap.mesh.position.z -= TUNNEL_DEPTH;
-                        } else if (ap.mesh.position.z < camera.position.z - TUNNEL_DEPTH) {
+                        } else if (ap.mesh.position.z < TUNNEL_FAR_Z) {
                             ap.mesh.position.z += TUNNEL_DEPTH;
                         }
-                        // Paint reveals progressively as each archway approaches the viewer
-                        const distToCam = camera.position.z - ap.mesh.position.z;
-                        const progress = Math.max(0.0, Math.min(1.0, 1.0 - (distToCam - 6.0) / 28.0));
+
+                        // Back-to-front Z-sorted renderOrder so soft-edged cutouts blend cleanly
+                        ap.mesh.renderOrder = Math.round((ap.mesh.position.z - TUNNEL_FAR_Z) * 10);
+
+                        // Distance-Driven Staggered 5-Pass LOD + Soft Emergence Fade at Spawn Line:
+                        const normDist = (ap.mesh.position.z - TUNNEL_FAR_Z) / TUNNEL_DEPTH;
+                        const progress = Math.max(0.0, Math.min(1.0, normDist * 0.90 + 0.16));
                         ap.mat.uniforms.uTimeProgress.value = progress;
+
+                        const fadeSpan = Math.max(0.01, state.spawnFade * 0.30);
+                        const ft = Math.max(0.0, Math.min(1.0, normDist / fadeSpan));
+                        const spawnAlpha = state.spawnFade <= 0.001 ? 1.0 : (ft * ft * (3.0 - 2.0 * ft));
+                        ap.mat.uniforms.uSpawnAlpha.value = spawnAlpha;
                     });
 
                     camera.position.x += (state.mouseX * 0.75 - camera.position.x) * 0.06;
