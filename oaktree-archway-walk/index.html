@@ -138,7 +138,7 @@
                     5-Pass Watercolor Archway &amp; Horizon Tunnel
                 </h1>
                 <span id="statusSubtitle" class="text-[10px] text-[#6e523c]/85">
-                    Top-Down Pathway + Grounded Tufts • Drop 5 layers + center + pathway + tufts
+                    Woodland Tunnel + Swirling Oak Leaves • Drop 5 layers + center + pathway + tufts + trees
                 </span>
             </div>
             <div class="flex items-center gap-1 p-1 rounded-xl bg-[#e8dfd0]/80 border border-[#6e523c]/15">
@@ -170,7 +170,7 @@
 
         <!-- Control Panel Body -->
         <div id="controlPanel" class="paper-glass pointer-events-auto w-full rounded-2xl p-3 flex flex-col gap-3 max-h-[calc(100vh-155px)] overflow-y-auto panel-scroll">
-            <!-- 1. Smart 6-File Drag & Drop -->
+            <!-- 1. Smart Multi-File Drag & Drop -->
             <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-semibold uppercase tracking-wider text-[#6e523c]/85">Horizon + 5-Pass Artwork</span>
@@ -183,12 +183,12 @@
                     <svg class="w-5 h-5 text-[#5b7f52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
                     </svg>
-                    <span class="text-xs font-medium text-[#3d3128]">Drop 5 layers + center + pathway + tufts</span>
-                    <span class="text-[10px] text-[#6e523c]/80">Auto-matches horizon, pathway tile, grass tufts &amp; 5 passes</span>
+                    <span class="text-xs font-medium text-[#3d3128]">Drop layers + horizon + pathway + tufts + trees</span>
+                    <span class="text-[10px] text-[#6e523c]/80">Auto-matches horizon, pathway, tufts, forest, oak leaves &amp; 5 passes</span>
                     <input id="multiFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden">
                 </label>
 
-                <!-- 8 Individual Layer Cards (Horizon + Top-Down Pathway + Grass Tufts + 5 Passes) -->
+                <!-- 10 Individual Layer Cards -->
                 <div class="flex flex-col gap-1.5">
                     <!-- 0: Pinned Vanishing-Point Horizon (center.png) -->
                     <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#e7ede6]/90 border border-[#5b7f52]/30">
@@ -247,6 +247,46 @@
                             <span class="text-[9px] uppercase tracking-wide text-[#4b683b]/85">Opacity</span>
                             <input id="opTufts" type="range" min="0" max="1" step="0.01" value="0.96" class="wc-slider flex-1">
                             <span id="lblOpTufts" class="text-[10px] font-medium text-[#4b683b] w-7 text-right tabular-nums">96%</span>
+                        </div>
+                    </div>
+
+                    <!-- 0D: Outer Forest Trees Sprite Sheet -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#e3ece5]/90 border border-[#527358]/30">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbForest" alt="0D Outer Forest Trees" class="w-10 h-6 object-contain rounded-md bg-white border border-[#527358]/35 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">0D. Outer Forest Trees</span>
+                                    <span id="tagForest" class="text-[9px] text-[#3d5c43] truncate">Default Procedural (4)</span>
+                                </div>
+                                <input id="uploadForest" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visForest" type="checkbox" checked title="Show Outer Forest Trees" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#3d5c43]/85">Opacity</span>
+                            <input id="opForest" type="range" min="0" max="1" step="0.01" value="0.88" class="wc-slider flex-1">
+                            <span id="lblOpForest" class="text-[10px] font-medium text-[#3d5c43] w-7 text-right tabular-nums">88%</span>
+                        </div>
+                    </div>
+
+                    <!-- 0E: Swirling Oak Leaves (3-Stage Distance LOD) -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#eef1df]/90 border border-[#7c8c4c]/30">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbLeaf" alt="0E Swirling Oak Leaves" class="w-10 h-6 object-contain rounded-md bg-white border border-[#7c8c4c]/35 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">0E. Swirling Oak Leaves</span>
+                                    <span id="tagLeaf" class="text-[9px] text-[#55642e] truncate">Procedural Oak LOD (4)</span>
+                                </div>
+                                <input id="uploadLeaf" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visLeaf" type="checkbox" checked title="Show Swirling Oak Leaves" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#55642e]/85">Opacity</span>
+                            <input id="opLeaf" type="range" min="0" max="1" step="0.01" value="0.96" class="wc-slider flex-1">
+                            <span id="lblOpLeaf" class="text-[10px] font-medium text-[#55642e] w-7 text-right tabular-nums">96%</span>
                         </div>
                     </div>
 
@@ -549,6 +589,62 @@
                     <input id="sliderTuftY" type="range" min="-0.50" max="0.50" step="0.01" value="0.00" class="wc-slider w-full">
                 </div>
 
+                <div class="h-px bg-[#6e523c]/12 my-0.5"></div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#4b683b]/90">Outer Woods &amp; Treeline Haze</span>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Forest Density</span>
+                        <span id="lblForestDensity" class="font-medium tabular-nums">75%</span>
+                    </div>
+                    <input id="sliderForestDensity" type="range" min="0.0" max="1.0" step="0.05" value="0.75" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Forest Depth Haze</span>
+                        <span id="lblForestHaze" class="font-medium tabular-nums">68%</span>
+                    </div>
+                    <input id="sliderForestHaze" type="range" min="0.0" max="1.0" step="0.02" value="0.68" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Outer Tree Scale</span>
+                        <span id="lblForestScale" class="font-medium tabular-nums">1.15x</span>
+                    </div>
+                    <input id="sliderForestScale" type="range" min="0.60" max="1.80" step="0.05" value="1.15" class="wc-slider w-full">
+                </div>
+
+                <div class="h-px bg-[#6e523c]/12 my-0.5"></div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#55642e]/90">Swirling Oak Leaves (Distance LOD)</span>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Leaf Density</span>
+                        <span id="lblLeafDensity" class="font-medium tabular-nums">72%</span>
+                    </div>
+                    <input id="sliderLeafDensity" type="range" min="0.0" max="1.0" step="0.04" value="0.72" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Swirl Wind Speed</span>
+                        <span id="lblLeafWind" class="font-medium tabular-nums">1.0x</span>
+                    </div>
+                    <input id="sliderLeafWind" type="range" min="0.2" max="2.5" step="0.1" value="1.0" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Oak Leaf Size</span>
+                        <span id="lblLeafSize" class="font-medium tabular-nums">1.05x</span>
+                    </div>
+                    <input id="sliderLeafSize" type="range" min="0.50" max="1.80" step="0.05" value="1.05" class="wc-slider w-full">
+                </div>
+
+                <div class="h-px bg-[#6e523c]/12 my-0.5"></div>
+
                 <label class="flex items-center justify-between gap-2 cursor-pointer text-xs">
                     <span class="font-medium">Auto-Walk Forward</span>
                     <input id="chkAutoWalk" type="checkbox" class="accent-[#5b7f52] w-4 h-4 cursor-pointer">
@@ -702,7 +798,7 @@
                 wetEdge: 0.65,
                 paperGrain: 1.0,
                 debugFlow: false,
-                autoWalk: false, // COOLING FIX: was true (scene moved forever)
+                autoWalk: false, // COOLING FIX: calm idle until user walks or enables Auto-Walk
                 walkSpeed: 1.0,
                 occlusion: true,
                 holdWalk: false,
@@ -720,6 +816,16 @@
                 tuftYOffset: 0.00,
                 tuftInFront: false,
                 tuftInset: 0.48,
+                forestVisible: true,
+                forestOpacity: 0.88,
+                forestDensity: 0.75,
+                forestHaze: 0.68,
+                forestScale: 1.15,
+                leavesVisible: true,
+                leavesOpacity: 0.96,
+                leafDensity: 0.72,
+                leafWind: 1.0,
+                leafSize: 1.05,
                 contactShadow: 0.58,
                 distanceMist: 0.65,
                 seamBlend: 0.82,
@@ -742,7 +848,9 @@
             let horizonTexture = null;
             let pathwayCanvas = null;
             let pathwayTexture = null;
-            let tuftSprites = []; // [{ canvas, tex, aspect }]
+            let tuftSprites = []; // [{ canvas, tex, aspect, soilAnchorV }]
+            let forestSprites = []; // [{ canvas, tex, aspect, soilAnchorV }]
+            let leafAtlas = null; // { farTex, washTex, inkTex, previewCanvas }
             let archMetrics = { rootV: 0.11, leftRootV: 0.11, rightRootV: 0.11, leftRootU: 0.14, rightRootU: 0.86 };
             let horizonMetrics = { rootV: 0.24, centerU: 0.50, leftU: 0.38, rightU: 0.62 };
             let trunkFlowTexture = null;
@@ -758,16 +866,359 @@
                 return { c, ctx };
             }
 
+            // =====================================================================
+            // 2. PROCEDURAL WATERCOLOR ASSETS (PATHWAY, TUFTS, FOREST, OAK LEAVES)
+            // =====================================================================
+
+            // Builds a smooth closed organic oak-leaf silhouette (distinct rounded lobes + sinuses)
+            function traceOakLeafPath(ctx, cx, cy, len, halfW, variant) {
+                const bend = variant.bend || 0;
+                const lobePairs = variant.lobePairs || 4;
+                // Sample right side from base (t=0) to tip (t=1), then left side from tip back to base
+                const pts = [];
+                const samplesPerSide = 56;
+
+                function radiusAt(t, side) {
+                    // Tapered base -> wide upper-mid body -> rounded terminal tip
+                    const env = Math.pow(Math.sin(t * Math.PI), 0.72) * (0.55 + 0.65 * Math.pow(t, 0.55));
+                    // Rounded oak lobes separated by deep smooth sinuses
+                    const phaseOffset = side > 0 ? 0.0 : (variant.asym || 0.28);
+                    const wave = Math.sin((t * lobePairs - 0.18) * Math.PI * 2 + phaseOffset);
+                    // Suppress lobes right near the stem base & smoothly blend into terminal rounded lobe
+                    const lobeEnv = Math.min(1, t * 4.2) * (1.0 - Math.max(0, (t - 0.84) / 0.16) * 0.75);
+                    const lobeMod = 0.68 + 0.36 * (wave * 0.5 + 0.5) * lobeEnv;
+                    // Extra flare on upper-middle oak lobes
+                    const shoulder = 1.0 + 0.18 * Math.exp(-Math.pow((t - 0.62) / 0.24, 2));
+                    return halfW * env * lobeMod * shoulder;
+                }
+
+                // Right perimeter: stem base -> tip
+                for (let i = 0; i <= samplesPerSide; i++) {
+                    const t = i / samplesPerSide;
+                    const y = cy + len * 0.48 - t * len;
+                    const spineX = cx + Math.sin(t * Math.PI) * bend;
+                    const r = radiusAt(t, 1);
+                    pts.push([spineX + r, y]);
+                }
+                // Left perimeter: tip -> stem base
+                for (let i = samplesPerSide - 1; i >= 1; i--) {
+                    const t = i / samplesPerSide;
+                    const y = cy + len * 0.48 - t * len;
+                    const spineX = cx + Math.sin(t * Math.PI) * bend;
+                    const r = radiusAt(t, -1);
+                    pts.push([spineX - r, y]);
+                }
+
+                ctx.beginPath();
+                ctx.moveTo(pts[0][0], pts[0][1]);
+                for (let i = 1; i < pts.length; i++) {
+                    const prev = pts[i - 1];
+                    const cur = pts[i];
+                    ctx.quadraticCurveTo(prev[0], prev[1], (prev[0] + cur[0]) * 0.5, (prev[1] + cur[1]) * 0.5);
+                }
+                ctx.closePath();
+
+                return {
+                    radiusAt,
+                    spineXAt: (t) => cx + Math.sin(t * Math.PI) * bend,
+                    yAt: (t) => cy + len * 0.48 - t * len
+                };
+            }
+
+            // Generates 3 aligned 512x512 2x2 atlases for 4 distinct oak leaves:
+            //  - farCanvas:  soft misty wet-on-wet watercolor pigment blotch (distant state)
+            //  - washCanvas: crisp lobed watercolor oak leaf wash with drying rim (mid state)
+            //  - inkCanvas:  delicate warm sepia contour, stem, midrib & branching veins (close-up state)
+            function generateProceduralOakLeafAtlases() {
+                const S = 512;
+                const CELL = S / 2;
+
+                const farCanvas = document.createElement('canvas');
+                farCanvas.width = S; farCanvas.height = S;
+                const fctx = farCanvas.getContext('2d');
+
+                const washCanvas = document.createElement('canvas');
+                washCanvas.width = S; washCanvas.height = S;
+                const wctx = washCanvas.getContext('2d');
+
+                const inkCanvas = document.createElement('canvas');
+                inkCanvas.width = S; inkCanvas.height = S;
+                const ictx = inkCanvas.getContext('2d');
+
+                const variants = [
+                    // 0: Sunlit Yellow-Green Oak Leaf
+                    { colA: '#cdd87b', colB: '#89ad63', colTip: '#d8ba6c', rim: '#688749', bend:  8, asym: 0.25, lobePairs: 4, len: 176, halfW: 66 },
+                    // 1: Fresh Sap Green Oak Leaf
+                    { colA: '#92b66c', colB: '#5c8451', colTip: '#b8cb76', rim: '#426444', bend: -9, asym: 0.34, lobePairs: 4, len: 180, halfW: 62 },
+                    // 2: Warm Golden-Ochre Autumn-Touched Oak Leaf
+                    { colA: '#dcc773', colB: '#c29053', colTip: '#a3ad63', rim: '#8f6338', bend:  6, asym: 0.18, lobePairs: 3.6, len: 172, halfW: 68 },
+                    // 3: Soft Sage-Teal Canopy Oak Leaf
+                    { colA: '#a7bf89', colB: '#6a8e6c', colTip: '#ccd684', rim: '#486958', bend: -6, asym: 0.30, lobePairs: 4, len: 174, halfW: 60 }
+                ];
+
+                variants.forEach((v, idx) => {
+                    const col = idx % 2;
+                    const row = Math.floor(idx / 2);
+                    const cx = col * CELL + CELL * 0.5;
+                    const cy = row * CELL + CELL * 0.5;
+
+                    // 1. FAR STATE: Soft dreamy wet-on-wet pigment blotch (no visible lobes yet)
+                    const g1 = fctx.createRadialGradient(cx, cy - 6, 8, cx, cy, 74);
+                    g1.addColorStop(0.0, v.colA);
+                    g1.addColorStop(0.48, v.colB + 'cc');
+                    g1.addColorStop(0.78, v.colA + '55');
+                    g1.addColorStop(1.0, v.colA + '00');
+                    fctx.fillStyle = g1;
+                    fctx.beginPath();
+                    fctx.ellipse(cx, cy - 4, 62, 76, v.bend * 0.015, 0, Math.PI * 2);
+                    fctx.fill();
+
+                    const g2 = fctx.createRadialGradient(cx + 12, cy - 18, 4, cx + 10, cy - 16, 48);
+                    g2.addColorStop(0.0, v.colTip + 'cc');
+                    g2.addColorStop(1.0, v.colTip + '00');
+                    fctx.fillStyle = g2;
+                    fctx.beginPath();
+                    fctx.arc(cx + 10, cy - 16, 48, 0, Math.PI * 2);
+                    fctx.fill();
+
+                    // 2. MID STATE: Crisp lobed watercolor oak leaf wash
+                    wctx.save();
+                    const geom = traceOakLeafPath(wctx, cx, cy - 4, v.len, v.halfW, v);
+                    const grad = wctx.createLinearGradient(cx, cy + v.len * 0.45, cx, cy - v.len * 0.5);
+                    grad.addColorStop(0.0, v.colB);
+                    grad.addColorStop(0.52, v.colA);
+                    grad.addColorStop(1.0, v.colTip);
+                    wctx.fillStyle = grad;
+                    wctx.fill();
+
+                    // Layered wet-on-wet inner pigment blooms clipped to oak silhouette
+                    wctx.clip();
+                    drawWatercolorBlob(wctx, cx - 18, cy - 18, 46, 54, v.colB, 0.34, idx * 3.1 + 1.2);
+                    drawWatercolorBlob(wctx, cx + 22, cy - 36, 42, 46, v.colTip, 0.42, idx * 4.3 + 2.7);
+                    drawWatercolorBlob(wctx, cx + 6,  cy + 28, 38, 44, v.rim, 0.24, idx * 2.5 + 5.1);
+                    drawWatercolorBlob(wctx, cx - 10, cy - 58, 34, 32, '#e8e5a2', 0.26, idx * 5.2 + 0.8);
+                    wctx.restore();
+
+                    // Subtle watercolor pigment-pooling drying edge around oak lobes
+                    wctx.save();
+                    traceOakLeafPath(wctx, cx, cy - 4, v.len, v.halfW, v);
+                    wctx.strokeStyle = v.rim;
+                    wctx.globalAlpha = 0.46;
+                    wctx.lineWidth = 2.4;
+                    wctx.stroke();
+                    wctx.restore();
+
+                    // Painted tiny woody petiole stem at base of oak leaf
+                    wctx.save();
+                    wctx.strokeStyle = '#7d5a3b';
+                    wctx.lineWidth = 3.2;
+                    wctx.lineCap = 'round';
+                    wctx.beginPath();
+                    wctx.moveTo(geom.spineXAt(0.02), geom.yAt(0.02));
+                    wctx.quadraticCurveTo(cx - v.bend * 0.3, geom.yAt(0.0) + 12, cx - v.bend * 0.6, geom.yAt(0.0) + 22);
+                    wctx.stroke();
+                    wctx.restore();
+
+                    // 3. CLOSE-UP STATE: Crisp warm sepia pen-and-ink contour, stem & branching oak veins
+                    ictx.save();
+                    ictx.strokeStyle = '#2b211a';
+                    ictx.lineCap = 'round';
+                    ictx.lineJoin = 'round';
+
+                    // Delicate slightly broken hand-inked outer oak leaf outline
+                    traceOakLeafPath(ictx, cx, cy - 4, v.len, v.halfW, v);
+                    ictx.globalAlpha = 0.86;
+                    ictx.lineWidth = 1.85;
+                    ictx.stroke();
+
+                    // Petiole stem & tapering central midrib
+                    ictx.globalAlpha = 0.88;
+                    for (let i = 0; i < 24; i++) {
+                        const t0 = i / 24;
+                        const t1 = (i + 1) / 24;
+                        ictx.lineWidth = 2.4 * (1.0 - t0 * 0.72);
+                        ictx.beginPath();
+                        ictx.moveTo(geom.spineXAt(t0), geom.yAt(t0));
+                        ictx.lineTo(geom.spineXAt(t1), geom.yAt(t1));
+                        ictx.stroke();
+                    }
+                    // Ink stem tail
+                    ictx.lineWidth = 2.1;
+                    ictx.beginPath();
+                    ictx.moveTo(geom.spineXAt(0.0), geom.yAt(0.0));
+                    ictx.quadraticCurveTo(cx - v.bend * 0.3, geom.yAt(0.0) + 12, cx - v.bend * 0.6, geom.yAt(0.0) + 22);
+                    ictx.stroke();
+
+                    // Branching lateral veins curving directly into each oak lobe + fine veinlets
+                    ictx.globalAlpha = 0.72;
+                    const veinTs = [0.22, 0.42, 0.62, 0.79];
+                    veinTs.forEach((vt, vi) => {
+                        for (const side of [-1, 1]) {
+                            const startT = Math.max(0.08, vt - (side < 0 ? 0.04 : 0.0));
+                            const endT = Math.min(0.92, startT + 0.14);
+                            const sx = geom.spineXAt(startT);
+                            const sy = geom.yAt(startT);
+                            const reach = geom.radiusAt(endT, side) * 0.84;
+                            const ex = geom.spineXAt(endT) + side * reach;
+                            const ey = geom.yAt(endT);
+                            const mx = (sx + ex) * 0.5 + side * 4;
+                            const my = (sy + ey) * 0.5 + 5;
+
+                            ictx.lineWidth = Math.max(0.85, 1.45 - vi * 0.16);
+                            ictx.beginPath();
+                            ictx.moveTo(sx, sy);
+                            ictx.quadraticCurveTo(mx, my, ex, ey);
+                            ictx.stroke();
+
+                            // Tiny delicate secondary twig veinlet near lobe shoulder
+                            if (vi < 3) {
+                                ictx.lineWidth = 0.75;
+                                ictx.beginPath();
+                                ictx.moveTo(mx, my);
+                                ictx.lineTo(mx + side * (reach * 0.28), my - 10);
+                                ictx.stroke();
+                            }
+                        }
+                    });
+                    ictx.restore();
+                });
+
+                // Build preview thumbnail compositing wash + crisp ink from cell 0
+                const previewCanvas = document.createElement('canvas');
+                previewCanvas.width = CELL; previewCanvas.height = CELL;
+                const pctx = previewCanvas.getContext('2d');
+                pctx.fillStyle = '#FFFFFF';
+                pctx.fillRect(0, 0, CELL, CELL);
+                pctx.drawImage(washCanvas, 0, 0, CELL, CELL, 0, 0, CELL, CELL);
+                pctx.drawImage(inkCanvas, 0, 0, CELL, CELL, 0, 0, CELL, CELL);
+
+                const makeTex = (cv) => {
+                    const t = new THREE.CanvasTexture(cv);
+                    t.minFilter = THREE.LinearMipmapLinearFilter;
+                    t.magFilter = THREE.LinearFilter;
+                    t.anisotropy = maxAniso;
+                    t.needsUpdate = true;
+                    return t;
+                };
+
+                return {
+                    farTex: makeTex(farCanvas),
+                    washTex: makeTex(washCanvas),
+                    inkTex: makeTex(inkCanvas),
+                    previewCanvas
+                };
+            }
+
+            // Builds the same 3-stage LOD atlases from a user-uploaded leaf image (or 2x2 leaf sheet)
+            function buildLeafAtlasFromCustomImage(img) {
+                const S = 512;
+                const CELL = S / 2;
+
+                const src = document.createElement('canvas');
+                src.width = img.naturalWidth || img.width;
+                src.height = img.naturalHeight || img.height;
+                const sctx = src.getContext('2d');
+                sctx.clearRect(0, 0, src.width, src.height);
+                sctx.drawImage(img, 0, 0);
+
+                // Key out white background if opaque
+                const sData = sctx.getImageData(0, 0, Math.min(64, src.width), Math.min(64, src.height)).data;
+                let hasAlpha = false;
+                for (let i = 3; i < sData.length; i += 16) {
+                    if (sData[i] < 200) { hasAlpha = true; break; }
+                }
+                const keyed = hasAlpha ? src : keyOutWhiteCanvas(src);
+                const trimmed = trimAndMeasureTuftCanvas(keyed).canvas;
+
+                const washCanvas = document.createElement('canvas');
+                washCanvas.width = S; washCanvas.height = S;
+                const wctx = washCanvas.getContext('2d');
+
+                const farCanvas = document.createElement('canvas');
+                farCanvas.width = S; farCanvas.height = S;
+                const fctx = farCanvas.getContext('2d');
+
+                const inkCanvas = document.createElement('canvas');
+                inkCanvas.width = S; inkCanvas.height = S;
+                const ictx = inkCanvas.getContext('2d');
+
+                // Place 4 subtly rotated/tinted variants into the 2x2 atlas with safe margin padding
+                for (let i = 0; i < 4; i++) {
+                    const col = i % 2;
+                    const row = Math.floor(i / 2);
+                    const cx = col * CELL + CELL * 0.5;
+                    const cy = row * CELL + CELL * 0.5;
+                    const fit = Math.min((CELL * 0.72) / trimmed.width, (CELL * 0.72) / trimmed.height);
+                    const dw = trimmed.width * fit;
+                    const dh = trimmed.height * fit;
+
+                    wctx.save();
+                    wctx.translate(cx, cy);
+                    wctx.rotate((i - 1.5) * 0.08);
+                    wctx.scale(i % 2 === 1 ? -1 : 1, 1);
+                    wctx.drawImage(trimmed, -dw * 0.5, -dh * 0.5, dw, dh);
+                    wctx.restore();
+
+                    // Far blotch: downsample heavily to 18x18 then draw softly back up (cross-browser blur!)
+                    const tiny = document.createElement('canvas');
+                    tiny.width = 18; tiny.height = 18;
+                    const tctx = tiny.getContext('2d');
+                    tctx.drawImage(trimmed, 2, 2, 14, 14);
+                    fctx.save();
+                    fctx.globalAlpha = 0.85;
+                    fctx.drawImage(tiny, cx - dw * 0.58, cy - dh * 0.58, dw * 1.16, dh * 1.16);
+                    fctx.restore();
+                }
+
+                // Extract crisp dark ink / vein pixels from washCanvas into inkCanvas for close-up sharpening
+                const wImg = wctx.getImageData(0, 0, S, S);
+                const iImg = ictx.createImageData(S, S);
+                const wd = wImg.data;
+                const id = iImg.data;
+                for (let p = 0; p < wd.length; p += 4) {
+                    const a = wd[p + 3];
+                    if (a < 20) continue;
+                    const lum = (0.299 * wd[p] + 0.587 * wd[p + 1] + 0.114 * wd[p + 2]) / 255;
+                    if (lum < 0.45) {
+                        const strength = Math.min(1.0, (0.45 - lum) / 0.30);
+                        id[p] = 43; id[p + 1] = 33; id[p + 2] = 26;
+                        id[p + 3] = Math.round(strength * a);
+                    }
+                }
+                ictx.putImageData(iImg, 0, 0);
+
+                const previewCanvas = document.createElement('canvas');
+                previewCanvas.width = CELL; previewCanvas.height = CELL;
+                const pctx = previewCanvas.getContext('2d');
+                pctx.fillStyle = '#FFFFFF';
+                pctx.fillRect(0, 0, CELL, CELL);
+                pctx.drawImage(washCanvas, 0, 0, CELL, CELL, 0, 0, CELL, CELL);
+
+                const makeTex = (cv) => {
+                    const t = new THREE.CanvasTexture(cv);
+                    t.minFilter = THREE.LinearMipmapLinearFilter;
+                    t.magFilter = THREE.LinearFilter;
+                    t.anisotropy = maxAniso;
+                    t.needsUpdate = true;
+                    return t;
+                };
+
+                return {
+                    farTex: makeTex(farCanvas),
+                    washTex: makeTex(washCanvas),
+                    inkTex: makeTex(inkCanvas),
+                    previewCanvas
+                };
+            }
+
             // Procedural 1024x1024 seamless top-down dirt pathway & wide lush meadow fallback
             function generateFallbackPathway() {
                 const S = 1024;
                 const { c, ctx } = createCanvas(S, S);
 
-                // Warm lush yellow-green meadow base across entire square tile
                 ctx.fillStyle = '#d9de9e';
                 ctx.fillRect(0, 0, S, S);
 
-                // Layered horizontal meadow washes (periodic vertically so top & bottom tile cleanly)
                 const grassBlobs = [
                     [0.09, 0.14, 0.16, 0.10, '#a2b77b', 0.68, 1.1],
                     [0.14, 0.38, 0.15, 0.09, '#8fa675', 0.62, 2.3],
@@ -784,7 +1235,6 @@
                     drawWatercolorBlob(ctx, fx * S, (fy - 1) * S, frx * S, fry * S, col, a, s);
                 });
 
-                // Winding organic ochre dirt strip down the middle (exact periodic edges at y=0 and y=S)
                 const leftEdge = (v) => 0.25 + 0.028 * Math.sin(v * Math.PI * 2 + 0.4) + 0.015 * Math.cos(v * Math.PI * 4);
                 const rightEdge = (v) => 0.75 + 0.026 * Math.sin(v * Math.PI * 2 + 2.1) + 0.014 * Math.cos(v * Math.PI * 4 + 1.0);
 
@@ -807,7 +1257,6 @@
                 ctx.fill();
                 ctx.clip();
 
-                // Soft ochre & warm tan watercolor puddles inside dirt lane
                 const puddles = [
                     [0.37, 0.22, 0.13, 0.07, '#d6ab79', 0.56, 1.8],
                     [0.64, 0.45, 0.14, 0.08, '#cca06e', 0.52, 3.2],
@@ -823,7 +1272,6 @@
                 });
                 ctx.restore();
 
-                // Crisp ink border grass tufts & small outlined dirt pebbles
                 ctx.save();
                 ctx.strokeStyle = 'rgba(56, 46, 36, 0.68)';
                 ctx.lineWidth = 2.0;
@@ -834,7 +1282,6 @@
                     const lx = leftEdge(v) * S;
                     const rx = rightEdge(v) * S;
 
-                    // Small ink tuft markers hugging both dirt edges
                     for (const [bx, dir] of [[lx, -1], [rx, 1]]) {
                         if (i % 2 === 0) {
                             drawWatercolorBlob(ctx, bx + dir * 24, y, 40, 22, '#7d9763', 0.42, i * 1.9);
@@ -848,7 +1295,6 @@
                         }
                     }
 
-                    // Crisp small pebbles along path shoulders
                     const px = (i % 2 === 0 ? lx + 38 + (i % 3) * 26 : rx - 40 - (i % 3) * 24);
                     const prx = 7 + (i % 3) * 3;
                     const pry = 4.5 + (i % 2) * 2;
@@ -881,19 +1327,16 @@
                     const baseY = sp.h - 24;
                     const cx = sp.w * 0.5;
 
-                    // Seeded PRNG
                     let s = sp.seed;
                     const rand = () => {
                         s = (s * 16807) % 2147483647;
                         return (s - 1) / 2147483646;
                     };
 
-                    // Soft moss & soil wash anchoring the tuft base
                     drawWatercolorBlob(ctx, cx, baseY + 2, sp.w * 0.36, 18, '#a4b26f', 0.68, sp.seed);
                     drawWatercolorBlob(ctx, cx - 18, baseY - 2, sp.w * 0.22, 14, '#79925c', 0.55, sp.seed + 3);
                     drawWatercolorBlob(ctx, cx + 16, baseY + 4, sp.w * 0.20, 12, '#cbb082', 0.45, sp.seed + 7);
 
-                    // Painted & ink-outlined grass blades fanning upward
                     for (let i = 0; i < sp.blades; i++) {
                         const t = (i / (sp.blades - 1)) - 0.5;
                         const bx = cx + t * (sp.w * 0.54) + (rand() - 0.5) * 14;
@@ -905,7 +1348,6 @@
                         const tipX = bx + lean;
                         const tipY = baseY - h;
 
-                        // Tapered watercolor grass blade wash
                         ctx.fillStyle = i % 3 === 0 ? '#718c54' : (i % 2 === 0 ? '#9eb269' : '#859f5d');
                         ctx.beginPath();
                         ctx.moveTo(bx - halfBase, baseY + 2);
@@ -914,7 +1356,6 @@
                         ctx.closePath();
                         ctx.fill();
 
-                        // Delicate sepia ink contour edge
                         ctx.strokeStyle = 'rgba(48, 38, 28, 0.78)';
                         ctx.lineWidth = 1.25;
                         ctx.lineCap = 'round';
@@ -923,7 +1364,6 @@
                         ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
                         ctx.stroke();
 
-                        // Occasional delicate seed stalk on taller central blades
                         if (i === 2 || i === sp.blades - 3) {
                             const sTipX = tipX + (i === 2 ? -6 : 6);
                             const sTipY = tipY - 14;
@@ -946,7 +1386,6 @@
                         }
                     }
 
-                    // Small watercolor pebbles & ink outlines anchoring the root line
                     for (let j = 0; j < sp.stones; j++) {
                         const px = cx + ((j / Math.max(1, sp.stones - 1)) - 0.5) * (sp.w * 0.46) + (rand() - 0.5) * 14;
                         const py = baseY + 2 + (rand() - 0.5) * 5;
@@ -963,6 +1402,310 @@
 
                     return c;
                 });
+            }
+
+            // Generates 4 lightweight soft watercolor woodland trees for outer flanks
+            function generateFallbackForestTrees() {
+                const specs = [
+                    { w: 280, h: 420, lean: -14, fork: false, seed: 17 },
+                    { w: 300, h: 440, lean:   6, fork: false, seed: 41 },
+                    { w: 300, h: 410, lean:  10, fork: true,  seed: 67 },
+                    { w: 285, h: 430, lean:  -8, fork: false, seed: 89 }
+                ];
+
+                return specs.map((sp) => {
+                    const c = document.createElement('canvas');
+                    c.width = sp.w;
+                    c.height = sp.h;
+                    const ctx = c.getContext('2d');
+                    const cx = sp.w * 0.5;
+                    const baseY = sp.h - 24;
+
+                    let s = sp.seed;
+                    const rand = () => {
+                        s = (s * 16807) % 2147483647;
+                        return (s - 1) / 2147483646;
+                    };
+
+                    const crownBlobs = [
+                        [cx + sp.lean * 0.6 - 52, baseY - 210, 56, 48, '#a5b790', 0.62, sp.seed + 1],
+                        [cx + sp.lean * 0.8 + 46, baseY - 220, 58, 46, '#9eb38d', 0.60, sp.seed + 2],
+                        [cx + sp.lean * 0.7 - 12, baseY - 275, 68, 56, '#b8c796', 0.66, sp.seed + 3],
+                        [cx + sp.lean * 0.9 + 24, baseY - 305, 58, 48, '#c5d19d', 0.58, sp.seed + 4],
+                        [cx + sp.lean * 0.5 - 38, baseY - 295, 52, 46, '#90a783', 0.54, sp.seed + 5],
+                        [cx + sp.lean * 0.8 + 4,  baseY - 345, 48, 40, '#c0cd98', 0.54, sp.seed + 6],
+                        [cx + sp.lean * 0.4 + 62, baseY - 175, 38, 30, '#96ab86', 0.52, sp.seed + 7],
+                        [cx + sp.lean * 0.4 - 64, baseY - 165, 36, 28, '#8fa582', 0.50, sp.seed + 8]
+                    ];
+                    crownBlobs.forEach(([x, y, rx, ry, col, a, sd]) => {
+                        drawWatercolorBlob(ctx, x, y, rx, ry, col, a, sd);
+                    });
+
+                    drawRoots(ctx, cx, baseY - 4, '#9b8770', 0.84, 0.58);
+                    const trunkPts = [
+                        [cx, baseY + 2],
+                        [cx + sp.lean * 0.3, baseY - 95],
+                        [cx + sp.lean * 0.7, baseY - 195],
+                        [cx + sp.lean * 0.9, baseY - 295]
+                    ];
+                    drawTaperedBranch(ctx, trunkPts, 24, 5, '#9d8870', 0.88, 0, 0);
+                    drawTaperedBranch(ctx, trunkPts, 10, 3, '#7e6b56', 0.52, 4, 0);
+
+                    const sideBranches = sp.fork
+                        ? [
+                            [[cx + sp.lean * 0.35, baseY - 115], [cx - 32, baseY - 210], [cx - 64, baseY - 275]],
+                            [[cx + sp.lean * 0.35, baseY - 115], [cx + 38, baseY - 205], [cx + 68, baseY - 280]],
+                            [[cx - 32, baseY - 210], [cx - 72, baseY - 215]],
+                            [[cx + 38, baseY - 205], [cx + 76, baseY - 220]]
+                        ]
+                        : [
+                            [[cx + sp.lean * 0.5, baseY - 160], [cx - 42, baseY - 225], [cx - 72, baseY - 255]],
+                            [[cx + sp.lean * 0.65, baseY - 185], [cx + 46, baseY - 235], [cx + 76, baseY - 260]],
+                            [[cx + sp.lean * 0.8, baseY - 235], [cx - 28, baseY - 305]],
+                            [[cx + sp.lean * 0.82, baseY - 245], [cx + 36, baseY - 315]]
+                        ];
+                    sideBranches.forEach((pts) => {
+                        drawTaperedBranch(ctx, pts, 9, 2.2, '#917d66', 0.82, 0, 0);
+                    });
+
+                    for (let i = 0; i < 4; i++) {
+                        drawWatercolorBlob(
+                            ctx,
+                            cx + (rand() - 0.5) * 90,
+                            baseY - 190 - rand() * 125,
+                            30 + rand() * 22,
+                            24 + rand() * 18,
+                            i % 2 === 0 ? '#a9bc8f' : '#8da583',
+                            0.46,
+                            sp.seed + 20 + i
+                        );
+                    }
+
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(84, 70, 56, 0.36)';
+                    ctx.lineWidth = 1.15;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(cx - 12, baseY);
+                    ctx.quadraticCurveTo(cx + sp.lean * 0.3 - 8, baseY - 95, cx + sp.lean * 0.7 - 4, baseY - 190);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(cx + 12, baseY);
+                    ctx.quadraticCurveTo(cx + sp.lean * 0.3 + 8, baseY - 95, cx + sp.lean * 0.7 + 4, baseY - 190);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    return c;
+                });
+            }
+
+            // Keys out white background cleanly for soft watercolor woodland trees
+            function keyOutForestTreeCanvas(srcCanvas) {
+                const maxH = 512;
+                const scale = Math.min(1.0, maxH / Math.max(1, srcCanvas.height));
+                const w = Math.max(8, Math.round(srcCanvas.width * scale));
+                const h = Math.max(8, Math.round(srcCanvas.height * scale));
+
+                const out = document.createElement('canvas');
+                out.width = w;
+                out.height = h;
+                const ctx = out.getContext('2d');
+                ctx.drawImage(srcCanvas, 0, 0, w, h);
+                const img = ctx.getImageData(0, 0, w, h);
+                const d = img.data;
+
+                for (let i = 0; i < d.length; i += 4) {
+                    const r = d[i], g = d[i + 1], b = d[i + 2];
+                    const aIn = d[i + 3] / 255;
+                    if (aIn < 0.02) {
+                        d[i + 3] = 0;
+                        continue;
+                    }
+                    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                    const minC = Math.min(r, g, b) / 255;
+                    const maxC = Math.max(r, g, b) / 255;
+                    const sat = maxC - minC;
+                    const darkness = 1.0 - minC;
+                    const coverage = darkness + sat * 0.55;
+
+                    let a;
+                    if (lum < 0.58) {
+                        a = 1.0;
+                    } else {
+                        const t = Math.max(0.0, Math.min(1.0, (coverage - 0.045) / 0.22));
+                        a = t * t * (3.0 - 2.0 * t);
+                    }
+
+                    if (a <= 0.02) {
+                        d[i + 3] = 0;
+                    } else {
+                        const denom = Math.max(0.38, a);
+                        let rr = (r - 255 * (1.0 - a)) / denom;
+                        let gg = (g - 255 * (1.0 - a)) / denom;
+                        let bb = (b - 255 * (1.0 - a)) / denom;
+                        if (a < 0.80) {
+                            const rimMix = (0.80 - a) * 0.25;
+                            rr = rr * (1.0 - rimMix) + 148 * rimMix;
+                            gg = gg * (1.0 - rimMix) + 160 * rimMix;
+                            bb = bb * (1.0 - rimMix) + 132 * rimMix;
+                        }
+                        d[i]     = Math.max(0, Math.min(255, Math.round(rr)));
+                        d[i + 1] = Math.max(0, Math.min(255, Math.round(gg)));
+                        d[i + 2] = Math.max(0, Math.min(255, Math.round(bb)));
+                        d[i + 3] = Math.round(a * aIn * 255);
+                    }
+                }
+                ctx.putImageData(img, 0, 0);
+                return out;
+            }
+
+            // Splits a horizontally merged tree pair at its lowest vertical-column ink density valley
+            function splitMergedForestTrees(keyedCanvas, depth) {
+                const w = keyedCanvas.width;
+                const h = keyedCanvas.height;
+                if ((depth || 0) >= 2 || (w / Math.max(1, h)) <= 1.28) return [keyedCanvas];
+
+                const ctx = keyedCanvas.getContext('2d');
+                const d = ctx.getImageData(0, 0, w, h).data;
+                const colCounts = new Int32Array(w);
+                for (let x = 0; x < w; x++) {
+                    let count = 0;
+                    for (let y = 0; y < h; y++) {
+                        if (d[(y * w + x) * 4 + 3] > 45) count++;
+                    }
+                    colCounts[x] = count;
+                }
+
+                const xStart = Math.floor(w * 0.28);
+                const xEnd = Math.ceil(w * 0.72);
+                let splitX = Math.floor(w * 0.5);
+                let minVal = Infinity;
+                for (let x = xStart; x < xEnd; x++) {
+                    if (colCounts[x] < minVal) {
+                        minVal = colCounts[x];
+                        splitX = x;
+                    }
+                }
+
+                const makeSub = (sx, sw) => {
+                    const sub = document.createElement('canvas');
+                    sub.width = Math.max(8, sw);
+                    sub.height = h;
+                    sub.getContext('2d').drawImage(keyedCanvas, sx, 0, sw, h, 0, 0, sw, h);
+                    return sub;
+                };
+                return [
+                    ...splitMergedForestTrees(makeSub(0, splitX), (depth || 0) + 1),
+                    ...splitMergedForestTrees(makeSub(splitX, w - splitX), (depth || 0) + 1)
+                ];
+            }
+
+            // Auto-slices a white-background horizontal sheet of woodland trees into trimmed RGBA sprites
+            function sliceForestTreeSheet(sourceCanvas) {
+                try {
+                    const GW = 180;
+                    const GH = Math.max(80, Math.round((sourceCanvas.height / Math.max(1, sourceCanvas.width)) * GW));
+                    const scan = createCanvas(GW, GH);
+                    scan.ctx.drawImage(sourceCanvas, 0, 0, GW, GH);
+                    const sData = scan.ctx.getImageData(0, 0, GW, GH).data;
+
+                    let hasAlpha = false;
+                    for (let i = 3; i < sData.length; i += 16) {
+                        if (sData[i] < 200) { hasAlpha = true; break; }
+                    }
+
+                    const occ = new Uint8Array(GW * GH);
+                    for (let y = 0; y < GH; y++) {
+                        for (let x = 0; x < GW; x++) {
+                            const idx = (y * GW + x) * 4;
+                            const a = sData[idx + 3];
+                            const lum = 0.299 * sData[idx] + 0.587 * sData[idx + 1] + 0.114 * sData[idx + 2];
+                            if ((hasAlpha && a > 28) || (!hasAlpha && lum < 241)) {
+                                occ[y * GW + x] = 1;
+                            }
+                        }
+                    }
+
+                    const dil = new Uint8Array(GW * GH);
+                    for (let y = 0; y < GH; y++) {
+                        for (let x = 0; x < GW; x++) {
+                            if (!occ[y * GW + x]) continue;
+                            for (let dy = -2; dy <= 2; dy++) {
+                                const ny = y + dy;
+                                if (ny < 0 || ny >= GH) continue;
+                                for (let dx = -1; dx <= 1; dx++) {
+                                    const nx = x + dx;
+                                    if (nx >= 0 && nx < GW) dil[ny * GW + nx] = 1;
+                                }
+                            }
+                        }
+                    }
+
+                    const visited = new Uint8Array(GW * GH);
+                    const q = new Int32Array(GW * GH);
+                    const boxes = [];
+
+                    for (let y = 0; y < GH; y++) {
+                        for (let x = 0; x < GW; x++) {
+                            const start = y * GW + x;
+                            if (!dil[start] || visited[start]) continue;
+                            let head = 0, tail = 0;
+                            q[tail++] = start;
+                            visited[start] = 1;
+                            let mnX = x, mxX = x, mnY = y, mxY = y, area = 0;
+                            while (head < tail) {
+                                const cur = q[head++];
+                                const cx = cur % GW;
+                                const cy = (cur / GW) | 0;
+                                if (occ[cur]) area++;
+                                if (cx < mnX) mnX = cx;
+                                if (cx > mxX) mxX = cx;
+                                if (cy < mnY) mnY = cy;
+                                if (cy > mxY) mxY = cy;
+
+                                if (cx > 0 && dil[cur - 1] && !visited[cur - 1]) { visited[cur - 1] = 1; q[tail++] = cur - 1; }
+                                if (cx < GW - 1 && dil[cur + 1] && !visited[cur + 1]) { visited[cur + 1] = 1; q[tail++] = cur + 1; }
+                                if (cy > 0 && dil[cur - GW] && !visited[cur - GW]) { visited[cur - GW] = 1; q[tail++] = cur - GW; }
+                                if (cy < GH - 1 && dil[cur + GW] && !visited[cur + GW]) { visited[cur + GW] = 1; q[tail++] = cur + GW; }
+                            }
+                            if (area >= 48 && (mxX - mnX) >= 10 && (mxY - mnY) >= 18) {
+                                boxes.push({ mnX, mxX, mnY, mxY, area });
+                            }
+                        }
+                    }
+
+                    if (boxes.length === 0) {
+                        const keyed = hasAlpha ? sourceCanvas : keyOutForestTreeCanvas(sourceCanvas);
+                        return [trimAndMeasureTuftCanvas(keyed)];
+                    }
+
+                    boxes.sort((a, b) => (a.mnX - b.mnX));
+                    const sx = sourceCanvas.width / GW;
+                    const sy = sourceCanvas.height / GH;
+
+                    const results = [];
+                    boxes.slice(0, 6).forEach((b) => {
+                        const pad = 4;
+                        const x0 = Math.max(0, Math.floor(b.mnX * sx) - pad);
+                        const y0 = Math.max(0, Math.floor(b.mnY * sy) - pad);
+                        const x1 = Math.min(sourceCanvas.width, Math.ceil((b.mxX + 1) * sx) + pad);
+                        const y1 = Math.min(sourceCanvas.height, Math.ceil((b.mxY + 1) * sy) + pad);
+                        const cw = Math.max(8, x1 - x0);
+                        const ch = Math.max(8, y1 - y0);
+
+                        const crop = document.createElement('canvas');
+                        crop.width = cw;
+                        crop.height = ch;
+                        crop.getContext('2d').drawImage(sourceCanvas, x0, y0, cw, ch, 0, 0, cw, ch);
+                        const keyed = hasAlpha ? crop : keyOutForestTreeCanvas(crop);
+                        splitMergedForestTrees(keyed, 0).forEach((part) => {
+                            results.push(trimAndMeasureTuftCanvas(part));
+                        });
+                    });
+                    return results.length > 0 ? results : generateFallbackForestTrees().map(trimAndMeasureTuftCanvas);
+                } catch (err) {
+                    return generateFallbackForestTrees().map(trimAndMeasureTuftCanvas);
+                }
             }
 
             // Removes pure white background into clean alpha while preserving crisp edges over dark bark
@@ -993,7 +1736,6 @@
 
                     let a;
                     if (lum < 0.48) {
-                        // Lock dark sepia ink spines and deep blade shadows fully opaque
                         a = 1.0;
                     } else {
                         const t = Math.max(0.0, Math.min(1.0, (coverage - 0.06) / 0.24));
@@ -1003,12 +1745,10 @@
                     if (a <= 0.02) {
                         d[i + 3] = 0;
                     } else {
-                        // Gentle de-multiply clamped at 0.32 to stop glowing white/neon rims over brown bark
                         const denom = Math.max(0.32, a);
                         let rr = (r - 255 * (1.0 - a)) / denom;
                         let gg = (g - 255 * (1.0 - a)) / denom;
                         let bb = (b - 255 * (1.0 - a)) / denom;
-                        // Nudge semi-transparent edge fringe slightly toward muted olive so edges don't look milky
                         if (a < 0.85) {
                             const rimMix = (0.85 - a) * 0.32;
                             rr = rr * (1.0 - rimMix) + 108 * rimMix;
@@ -1058,7 +1798,6 @@
                     return { canvas: srcCanvas, soilAnchorV: 0.0 };
                 }
 
-                // Stop bottom crop at the lowest painted base row while ignoring isolated stray specks
                 const spanW = Math.max(1, maxX - minX + 1);
                 const minBaseCoverage = Math.max(3, Math.floor(spanW * 0.015));
                 let solidBottomY = maxY;
@@ -1081,7 +1820,6 @@
                 trimmed.height = ch;
                 trimmed.getContext('2d').drawImage(srcCanvas, x0, y0, cw, ch, 0, 0, cw, ch);
 
-                // Find true soil baseline where horizontal wash/pebble coverage is substantial
                 let peakRow = 1;
                 for (let y = y0; y <= y1; y++) {
                     if (rowCounts[y] > peakRow) peakRow = rowCounts[y];
@@ -1094,7 +1832,6 @@
                         break;
                     }
                 }
-                // Cap soil anchor so front pebbles nestle into the dirt rather than disappearing
                 const rawAnchorV = (y1 - soilRow) / Math.max(1, ch);
                 const soilAnchorV = Math.max(0.0, Math.min(0.14, rawAnchorV));
 
@@ -1148,7 +1885,6 @@
                     scan.ctx.drawImage(sourceCanvas, 0, 0, GW, GH);
                     const sData = scan.ctx.getImageData(0, 0, GW, GH).data;
 
-                    // Detect if image already has transparent background
                     let hasAlpha = false;
                     for (let i = 3; i < sData.length; i += 16) {
                         if (sData[i] < 200) { hasAlpha = true; break; }
@@ -1166,7 +1902,6 @@
                         }
                     }
 
-                    // Moderate dilation bridges pebbles & seed stems without merging distant clumps
                     const dil = new Uint8Array(GW * GH);
                     for (let y = 0; y < GH; y++) {
                         for (let x = 0; x < GW; x++) {
@@ -1182,7 +1917,6 @@
                         }
                     }
 
-                    // 4-connected BFS islands
                     const visited = new Uint8Array(GW * GH);
                     const q = new Int32Array(GW * GH);
                     const boxes = [];
@@ -1274,7 +2008,6 @@
                     }
                     if (maxY < 0) return { rootV: 0.10, footU: xStart < SW * 0.5 ? 0.14 : 0.86 };
 
-                    // Find centroid X within bottom band of that trunk foot
                     const yMin = Math.max(0, maxY - 10);
                     let sumX = 0, sumW = 0;
                     for (let y = yMin; y <= maxY; y++) {
@@ -1303,7 +2036,7 @@
                 };
             }
 
-            // Measures lowest painted trunk baseline & arch span on center.png so clearing path & roots lock automatically
+            // Measures lowest painted trunk baseline & arch span on center.png
             function measureHorizonMetrics(sourceCanvas) {
                 const SW = 256, SH = 144;
                 const scan = createCanvas(SW, SH);
@@ -1327,7 +2060,6 @@
                     return { rootV: 0.24, centerU: 0.50, leftU: 0.38, rightU: 0.62 };
                 }
 
-                // Scan lower trunk band right above baseline to locate outer left/right trunks & true opening center
                 let minX = SW, maxX = -1;
                 const y0 = Math.max(0, rootRow - 12);
                 for (let y = y0; y <= rootRow; y++) {
@@ -1349,13 +2081,11 @@
 
             // Shared organic branch skeleton for both trunks so all 5 passes align perfectly
             const BRANCH_PATHS = [
-                // Left Trunk Main & Forks
                 { pts: [[135, 515], [140, 420], [160, 320], [215, 225], [260, 125], [275, 55]], wStart: 54, wEnd: 7 },
                 { pts: [[160, 320], [115, 255], [75, 190], [45, 145]], wStart: 28, wEnd: 5 },
                 { pts: [[148, 365], [95, 310], [50, 270]], wStart: 20, wEnd: 4 },
                 { pts: [[180, 290], [250, 235], [305, 155], [355, 85], [415, 55]], wStart: 26, wEnd: 5 },
                 { pts: [[215, 225], [295, 130], [380, 75], [445, 62]], wStart: 18, wEnd: 4 },
-                // Right Trunk Main & Arching Branches
                 { pts: [[865, 515], [855, 420], [840, 325], [810, 230], [770, 130], [745, 55]], wStart: 62, wEnd: 8 },
                 { pts: [[840, 345], [745, 260], [670, 155], [575, 95], [475, 65], [390, 45]], wStart: 34, wEnd: 5 },
                 { pts: [[855, 295], [890, 195], [905, 95]], wStart: 30, wEnd: 8 },
@@ -1429,7 +2159,6 @@
             function generateFallbackLayers() {
                 const W = 1024, H = 576;
 
-                // 2A: Light Trunk Underwash (Warm Golden Tan / Ochre)
                 const cLight = createCanvas(W, H);
                 drawRoots(cLight.ctx, 135, 505, '#dfb987', 0.85, 1.0);
                 drawRoots(cLight.ctx, 865, 505, '#dfb987', 0.85, 1.1);
@@ -1438,7 +2167,6 @@
                     drawTaperedBranch(cLight.ctx, b.pts, b.wStart * 0.6, b.wEnd * 0.6, '#d39d66', 0.45, -3, 2);
                 });
 
-                // 2B: Dark Trunk Glaze (Burnt Sienna Bark Strokes)
                 const cDark = createCanvas(W, H);
                 drawRoots(cDark.ctx, 135, 508, '#935935', 0.65, 0.85);
                 drawRoots(cDark.ctx, 865, 508, '#935935', 0.65, 0.95);
@@ -1448,7 +2176,6 @@
                     drawTaperedBranch(cDark.ctx, b.pts, b.wStart * 0.22, b.wEnd * 0.3, '#6e3d20', 0.60, side * 11, 5);
                 });
 
-                // 3: Canopy Blooms (Sunlit Yellow-Green, Sage, Soft Teal)
                 const cCanopy = createCanvas(W, H);
                 const canopySpots = [
                     [82, 235, 62, 52, '#7fa495', 0.65, 1.1],
@@ -1469,25 +2196,19 @@
                     drawWatercolorBlob(cCanopy.ctx, x + 12, y - 8, rx * 0.65, ry * 0.65, col, a * 0.55, s + 2.1);
                 });
 
-                // 4: Moss & Deep Shadows (Olive Moss + Deep Umber + Teal Shadow Pockets)
                 const cShadow = createCanvas(W, H);
-                // Olive moss along inner right arch
                 drawTaperedBranch(cShadow.ctx, [[838, 345], [755, 265], [685, 175]], 18, 8, '#738c3a', 0.82, -8, -4);
                 drawTaperedBranch(cShadow.ctx, [[165, 315], [220, 235]], 12, 5, '#6e8738', 0.72, 6, -3);
-                // Deep umber crevices
                 drawTaperedBranch(cShadow.ctx, [[135, 510], [140, 415], [156, 330]], 16, 6, '#5c3822', 0.75, -14, 4);
                 drawTaperedBranch(cShadow.ctx, [[865, 510], [855, 410], [842, 330]], 18, 7, '#5c3822', 0.75, 14, 4);
-                // Cool teal shadow pockets in foliage
                 drawWatercolorBlob(cShadow.ctx, 76, 228, 36, 28, '#2f5f63', 0.72, 2.2);
                 drawWatercolorBlob(cShadow.ctx, 818, 96, 44, 32, '#285a62', 0.75, 4.4);
                 drawWatercolorBlob(cShadow.ctx, 590, 76, 28, 20, '#366564', 0.65, 6.8);
 
-                // 1: Pen-and-Ink Contours
                 const cInk = createCanvas(W, H);
                 cInk.ctx.strokeStyle = '#2b211a';
                 cInk.ctx.lineCap = 'round';
                 BRANCH_PATHS.forEach((b) => {
-                    // Left & right contour edges of each branch
                     for (let side of [-1, 1]) {
                         cInk.ctx.beginPath();
                         for (let i = 0; i < b.pts.length; i++) {
@@ -1501,7 +2222,6 @@
                         cInk.ctx.lineWidth = 1.6;
                         cInk.ctx.stroke();
                     }
-                    // Subtle inner bark hatch lines
                     cInk.ctx.beginPath();
                     cInk.ctx.moveTo(b.pts[0][0] - 4, b.pts[0][1] - 10);
                     cInk.ctx.lineTo(b.pts[1][0] - 3, b.pts[1][1] + 5);
@@ -1518,14 +2238,12 @@
                 };
             }
 
-            // High-quality procedural fallback matching center.png (misty pale sage-gray & taupe vanishing tunnel)
             function generateFallbackHorizon() {
                 const W = 1024, H = 576;
                 const { c, ctx } = createCanvas(W, H);
                 const cx = W * 0.5;
                 const baseY = H * 0.76;
 
-                // Soft misty sage-olive canopy wash arching over the vanishing point
                 const mistBlobs = [
                     [cx - 95, baseY - 75, 58, 38, '#b9c8ab', 0.55, 1.2],
                     [cx - 45, baseY - 102, 62, 40, '#c8d4a8', 0.52, 2.5],
@@ -1538,7 +2256,6 @@
                     drawWatercolorBlob(ctx, x, y, rx, ry, col, a, s);
                 });
 
-                // Receding pairs of pale taupe / sage-gray arching trunks
                 const pairs = [
                     { dx: 112, h: 122, w: 15, col: '#9a8b78', a: 0.82 },
                     { dx: 84,  h: 102, w: 12, col: '#9c9385', a: 0.72 },
@@ -1558,7 +2275,6 @@
                         ];
                         drawTaperedBranch(ctx, pts, p.w, Math.max(1.5, p.w * 0.18), p.col, p.a, 0, 0);
 
-                        // Delicate faint pencil/ink contour on outer two pairs
                         if (idx < 2) {
                             ctx.save();
                             ctx.strokeStyle = 'rgba(84, 72, 60, 0.32)';
@@ -1572,7 +2288,6 @@
                     }
                 });
 
-                // Bright sunlit off-white clearing at the very center of the tunnel
                 ctx.save();
                 const grad = ctx.createRadialGradient(cx, baseY - 22, 6, cx, baseY - 24, 38);
                 grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
@@ -1615,7 +2330,6 @@
                     }
                 }
 
-                // Optional dilation bridge (especially helpful for broken pen-and-ink contours)
                 let mask = painted;
                 if (dilateRadius > 0) {
                     mask = new Uint8Array(N);
@@ -1640,7 +2354,6 @@
                 const queue = new Int32Array(N);
                 let head = 0, tail = 0;
 
-                // Seed from bottom root band of the painted region
                 const rootThresholdY = Math.max(0, maxY - 12);
                 for (let y = rootThresholdY; y <= maxY; y++) {
                     for (let x = 0; x < BFS_W; x++) {
@@ -1652,7 +2365,6 @@
                     }
                 }
 
-                // 8-connected BFS traversal
                 const dirs = [
                     [-1, 0, 1.0], [1, 0, 1.0], [0, -1, 1.0], [0, 1, 1.0],
                     [-1, -1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [1, 1, 1.414]
@@ -1679,7 +2391,6 @@
                     }
                 }
 
-                // Pack into RGBA DataTexture (flip Y for WebGL UV space)
                 const texData = new Uint8Array(N * 4);
                 for (let y = 0; y < BFS_H; y++) {
                     const glY = BFS_H - 1 - y;
@@ -1689,11 +2400,10 @@
                         if (dist[srcIdx] >= 0) {
                             const norm = Math.min(1.0, dist[srcIdx] / maxDist);
                             texData[dstIdx] = Math.round(norm * 255);
-                            texData[dstIdx + 1] = 255; // reached
+                            texData[dstIdx + 1] = 255;
                             texData[dstIdx + 2] = 0;
                             texData[dstIdx + 3] = 255;
                         } else {
-                            // Unreached pixels fall back smoothly to vertical height
                             const fallbackNorm = Math.max(0, Math.min(1, 1.0 - (y / BFS_H)));
                             texData[dstIdx] = Math.round(fallbackNorm * 255);
                             texData[dstIdx + 1] = 0;
@@ -1804,6 +2514,7 @@
                 uniform float uShowGroundPath;
                 uniform float uPathOpacity;
                 uniform float uContactShadow;
+                uniform float uForestHaze;
                 varying vec2 vUv;
 
                 ${NOISE_AND_PAPER_GLSL}
@@ -1821,7 +2532,6 @@
                     vec3 paperCol = sampleScreenPaper(gl_FragCoord.xy, uPaperColor, uPaperGrain);
                     vec3 texCol = cleanWhiteH(texture2D(uHorizonTex, vUv).rgb);
 
-                    // Radial wet-on-wet watercolor bloom expanding from the vanishing point center
                     vec2 center = vec2(uHorizonCenterU, uHorizonRootV + 0.08);
                     vec2 diff = (vUv - center) * vec2(1.78, 1.0);
                     float n = fbm(vUv * vec2(10.0, 6.0));
@@ -1834,7 +2544,6 @@
                               * (1.0 - smoothstep(0.86, 1.0, uBloomProgress))
                               * uWetEdgeIntensity * 0.09;
 
-                    // 2. Subtle Radial Warm-Up on center.png's outer trunks to meet the passage trees halfway
                     float distFromOpening = length(vec2((vUv.x - uHorizonCenterU) * 1.78, (vUv.y - (uHorizonRootV + 0.08)) * 0.72));
                     float outerMask = smoothstep(0.085, 0.23, distFromOpening);
                     float hLuma = dot(texCol, vec3(0.299, 0.587, 0.114));
@@ -1851,8 +2560,6 @@
                         warmAmt
                     );
 
-                    // 3. Clearing Path Continuation: stain ONLY center.png's empty white ground floor
-                    //    so the scrolling top-down pathway flows continuously into the glowing arch opening!
                     float clearStrength = uClearingBlend * uShowGroundPath * uPathOpacity;
                     if (clearStrength > 0.005) {
                         float worldSpanX = 56.8 * uHorizonScale;
@@ -1860,11 +2567,9 @@
                         float centerWorldX = (uHorizonCenterU - 0.5) * worldSpanX + uHorizonOffsetX;
                         float depthT = clamp((vUv.y - uHorizonRootV) / max(0.015, uClearingDepth), 0.0, 1.0);
 
-                        // Smoothly curve from world X=0 at root line into center.png's arch midpoint
                         float archCenterX = mix(0.0, centerWorldX, depthT);
                         float dx = abs(worldX - archCenterX);
 
-                        // Subtle organic brush wobble that scales down in perspective
                         float edgeWobble = fbm(vec2(vUv.x * 18.0 + 1.3, vUv.y * 30.0)) - 0.5;
                         float baseHalfDirtW = 0.25 * uPathWorldW;
                         float persp = pow(max(0.0001, 1.0 - depthT), 1.35);
@@ -1872,21 +2577,17 @@
                         float softEdge = 0.55 * mix(0.32, 1.0, persp);
                         float dirtMask = 1.0 - smoothstep(dirtHalfW - softEdge * 0.75, dirtHalfW + softEdge, dx);
 
-                        // Soft hazy sage meadow under the outer trunks tapering cleanly to warm paper horizon
                         float outerArchHalfW = max(baseHalfDirtW * 1.40, ((uHorizonRightU - uHorizonLeftU) * 0.5) * worldSpanX);
                         float meadowHalfW = outerArchHalfW * mix(1.42, 0.80, depthT) + 3.6 + edgeWobble * 2.0;
                         float innerArchFlank = 1.0 - smoothstep(outerArchHalfW * 0.82, meadowHalfW, dx);
                         float upperClearingFade = 1.0 - smoothstep(uHorizonRootV + uClearingDepth * 0.68, uHorizonRootV + uClearingDepth * 1.15, vUv.y);
-                        // Gentle feathered meadow kiss right along rootV across outer flanks (no flat table edge)
                         float wideLowGrass = 1.0 - smoothstep(uHorizonRootV - 0.008, uHorizonRootV + 0.022 + edgeWobble * 0.015, vUv.y);
                         float meadowCov = clamp(max(wideLowGrass, innerArchFlank * upperClearingFade), 0.0, 1.0);
 
-                        // Watercolor puddle modulation matching groundMesh bridge palette 1:1
                         float pathTex = fbm(vec2((worldX - archCenterX) * 0.55, depthT * 9.5 + 2.4));
                         vec3 bridgeDirtRGB   = mix(vec3(0.900, 0.892, 0.842), vec3(0.942, 0.936, 0.900), pathTex);
                         vec3 bridgeMeadowRGB = mix(vec3(0.790, 0.838, 0.772), vec3(0.835, 0.878, 0.818), pathTex);
 
-                        // Gently brighten path & shoulders into sunlit paper ivory at the glowing arch doorway
                         float clearingGlow = smoothstep(0.18, 0.95, depthT);
                         vec3 clearingDirtCol   = mix(bridgeDirtRGB,   vec3(1.0), clearingGlow * 0.92);
                         vec3 clearingMeadowCol = mix(bridgeMeadowRGB, vec3(1.0), smoothstep(0.05, 0.72, depthT) * 0.86);
@@ -1894,17 +2595,43 @@
                         vec3 groundRGB = mix(vec3(1.0), clearingMeadowCol, meadowCov);
                         groundRGB = mix(groundRGB, clearingDirtCol, dirtMask * upperClearingFade);
 
-                        // Apply strictly onto unpainted white paper so center.png's trunks & canopy stay crisp on top
                         float whitePaperMask = smoothstep(0.80, 0.94, hLuma) * (1.0 - smoothstep(0.06, 0.16, hSat));
                         bridgedCol = mix(bridgedCol, groundRGB, whitePaperMask * clearStrength);
 
-                        // Soft watercolor root-contact shadow directly beneath center.png's trunks
                         float trunkAboveLum = dot(cleanWhiteH(texture2D(uHorizonTex, vUv + vec2(0.0, 0.014)).rgb), vec3(0.299, 0.587, 0.114));
                         float rootShadowMask = smoothstep(0.88, 0.62, trunkAboveLum)
                                              * smoothstep(uHorizonRootV - 0.022, uHorizonRootV + 0.002, vUv.y)
                                              * (1.0 - smoothstep(uHorizonRootV + 0.005, uHorizonRootV + 0.036, vUv.y))
                                              * whitePaperMask * clearStrength * uContactShadow;
                         bridgedCol *= (1.0 - rootShadowMask * vec3(0.22, 0.19, 0.25));
+                    }
+
+                    if (uForestHaze > 0.005) {
+                        float tSpanX = 56.8 * uHorizonScale;
+                        float tWorldX = (vUv.x - 0.5) * tSpanX + uHorizonOffsetX;
+                        float tCenterWorldX = (uHorizonCenterU - 0.5) * tSpanX + uHorizonOffsetX;
+                        float tDx = abs(tWorldX - tCenterWorldX);
+                        float tOuterHalfW = max(4.2, ((uHorizonRightU - uHorizonLeftU) * 0.5) * tSpanX);
+                        float flankMask = smoothstep(tOuterHalfW * 0.52, tOuterHalfW * 1.15, tDx);
+
+                        float aboveRoot = vUv.y - uHorizonRootV;
+                        float canopyWave = fbm(vec2(vUv.x * 16.0 + 3.2, 2.7)) * 0.12
+                                         + fbm(vec2(vUv.x * 34.0 + 9.1, 6.4)) * 0.055;
+                        float treeHeight = 0.14 + canopyWave + flankMask * 0.06;
+                        float canopyTop = 1.0 - smoothstep(treeHeight - 0.06, treeHeight + 0.045, aboveRoot);
+                        float canopyBot = smoothstep(-0.015, 0.020, aboveRoot);
+                        float crownMottle = fbm(vec2(vUv.x * 26.0, vUv.y * 18.0));
+
+                        float trunkBands = smoothstep(0.56, 0.86, sin(vUv.x * 92.0 + crownMottle * 3.5) * 0.5 + 0.5);
+                        float trunkZone = (1.0 - smoothstep(0.05, 0.14, aboveRoot)) * canopyBot;
+                        float trunkHint = trunkBands * trunkZone * 0.34;
+
+                        vec3 farCanopyCol = mix(vec3(0.84, 0.88, 0.82), vec3(0.92, 0.94, 0.90), crownMottle);
+                        vec3 farWoodCol = mix(farCanopyCol, vec3(0.76, 0.79, 0.73), trunkHint);
+                        float treelineAlpha = flankMask * canopyTop * canopyBot * uForestHaze * 0.78;
+
+                        float tWhiteMask = smoothstep(0.82, 0.95, hLuma) * (1.0 - smoothstep(0.05, 0.15, hSat));
+                        bridgedCol = mix(bridgedCol, farWoodCol, treelineAlpha * tWhiteMask);
                     }
 
                     vec3 pigmented = bridgedCol * (1.0 - rim);
@@ -1960,13 +2687,10 @@
 
                 void main() {
                     vec3 paperCol = sampleScreenPaper(gl_FragCoord.xy, uPaperColor, uPaperGrain);
-                    // Exact 1:1 world-space scroll locked to receding archway trunks
                     float zCoord = vWorldZ - uWalkOffset;
                     float pathV = -zCoord / max(4.0, uPathTileLen);
                     float rawU = (vWorldX / max(4.0, uPathWorldW)) + 0.5;
 
-                    // Mirror-repeat ONLY the outer green meadow margins beyond [0, 1]
-                    // with triangle mirroring so lush meadow continues seamlessly under outer trunks
                     float sampleU = rawU;
                     if (rawU < 0.0) {
                         float m = mod(abs(rawU), 0.34);
@@ -1977,35 +2701,27 @@
                     }
 
                     vec3 pathRGB = cleanWhiteG(texture2D(uPathTex, vec2(sampleU, pathV)).rgb);
-
-                    // Multiply crisp top-down watercolor dirt & meadow onto screen-locked cold-press paper
                     vec3 col = paperCol * pathRGB;
 
-                    // Soft wet-wash intro sweep radiating forward from the horizon line (z = -42.0)
                     float n = fbm(vec2(vWorldX * 0.25, zCoord * 0.14));
                     float farNorm = clamp((vWorldZ + 42.0) / 42.0, 0.0, 1.0);
                     float sweep = farNorm + (n - 0.5) * 0.10;
                     float introMask = smoothstep(uBloomProgress * 1.25 + 0.08, uBloomProgress * 1.25 - 0.06, sweep);
 
-                    // Lock seam transition directly to horizonMesh world Z (-42.0) so camera parallax never opens a gap
                     float farCool = smoothstep(-21.0, -41.0, vWorldZ);
                     float isDirt = 1.0 - smoothstep(0.21, 0.30, abs(rawU - 0.5) + (n - 0.5) * 0.04);
-                    // Exact RGB bridge colors matching HORIZON_FRAGMENT_SHADER at vUv.y = uHorizonRootV
                     vec3 targetDirt   = paperCol * vec3(0.920, 0.914, 0.870);
                     vec3 targetMeadow = paperCol * vec3(0.812, 0.859, 0.795);
                     vec3 horizonTarget = mix(targetMeadow, targetDirt, isDirt);
 
-                    // Keep soft watercolor tonal variation (puddles/tufts) while aligning hue & value to center.png
                     float pathLuma = dot(col, vec3(0.299, 0.587, 0.114));
                     float tonalDetail = clamp(0.93 + (pathLuma - 0.76) * 0.32, 0.86, 1.06);
                     vec3 bridgeCol = mix(horizonTarget * tonalDetail, horizonTarget, smoothstep(-34.0, -41.2, vWorldZ));
                     col = mix(col, bridgeCol, farCool * mix(0.35, 1.0, uSeamBlend));
 
-                    // Restrained atmospheric mist veil along the approach to the clearing
                     float veil = smoothstep(-32.0, -42.2, vWorldZ);
                     col = mix(col, mix(uMistColor, paperCol, 0.48), veil * uDistanceMist * 0.24);
 
-                    // Organic wavy feather right across z = -42.0 where horizonMesh's matching clearing path takes over
                     float horizonKiss = 1.0 - smoothstep(-40.2, -42.6, vWorldZ + (n - 0.5) * 1.6);
                     float nearFade = smoothstep(0.25, 2.2, vFogDepth);
                     float alpha = horizonKiss * nearFade * introMask * uOpacity;
@@ -2014,7 +2730,6 @@
                 }
             `;
 
-            // Soft damp watercolor root contact shadow pooling on the ground beneath each trunk foot
             const SHADOW_VERTEX_SHADER = `
                 varying vec2 vUv;
                 varying float vFogDepth;
@@ -2051,7 +2766,6 @@
                 }
             `;
 
-            // Overlapping foreground watercolor grass-tuft & pebble sprites planted directly in front of trunk roots
             const TUFT_VERTEX_SHADER = `
                 uniform float uTime;
                 uniform float uSeed;
@@ -2061,7 +2775,6 @@
                 void main() {
                     vUv = uv;
                     vec3 pos = position;
-                    // Gentle storybook breeze sway on blade tips only (soil base & pebbles stay 100% frozen on ground)
                     float flex = max(0.0, (uv.y - uSoilAnchorV) / max(0.1, 1.0 - uSoilAnchorV));
                     float sway = sin(uTime * 1.45 + uSeed) * 0.048 * (flex * flex);
                     pos.x += sway;
@@ -2087,13 +2800,11 @@
 
                 void main() {
                     vec4 tex = texture2D(uTuftTex, vUv);
-                    // Crisp edge cutoff stops pale translucent fringes from glowing over dark brown bark
                     float crispAlpha = smoothstep(0.06, 0.28, tex.a);
                     float a = crispAlpha * uOpacity * uSpawnAlpha * uBloomProgress;
                     if (a < 0.03) discard;
 
                     vec3 col = tex.rgb;
-                    // Ground-contact AO darkening directly at the tuft soil & root base seam
                     float aoHeight = max(0.0, vUv.y - uSoilAnchorV);
                     float aoMask = 1.0 - smoothstep(0.0, 0.26, aoHeight);
                     vec3 aoTint = mix(vec3(1.0), vec3(0.70, 0.66, 0.54), aoMask * (0.34 + uContactShadow * 0.50));
@@ -2106,6 +2817,149 @@
                     col = mix(col, uMistColor, mistFactor * uDistanceMist * 0.28);
 
                     gl_FragColor = vec4(col, a);
+                }
+            `;
+
+            const FOREST_VERTEX_SHADER = `
+                uniform float uTime;
+                uniform float uSeed;
+                uniform float uSoilAnchorV;
+                varying vec2 vUv;
+                varying float vFogDepth;
+                void main() {
+                    vUv = uv;
+                    vec3 pos = position;
+                    float flex = max(0.0, (uv.y - uSoilAnchorV) / max(0.1, 1.0 - uSoilAnchorV));
+                    pos.x += sin(uTime * 0.85 + uSeed) * 0.055 * (flex * flex);
+                    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                    vFogDepth = -mvPosition.z;
+                    gl_Position = projectionMatrix * mvPosition;
+                }
+            `;
+
+            const FOREST_FRAGMENT_SHADER = `
+                precision highp float;
+                uniform sampler2D uTreeTex;
+                uniform vec3 uPaperColor;
+                uniform vec3 uMistColor;
+                uniform float uOpacity;
+                uniform float uSpawnAlpha;
+                uniform float uBloomProgress;
+                uniform float uForestHaze;
+                uniform float uDistanceMist;
+                uniform float uSeamBlend;
+                uniform float uLateralDepth;
+                uniform float uSoilAnchorV;
+                uniform float uContactShadow;
+                varying vec2 vUv;
+                varying float vFogDepth;
+
+                void main() {
+                    vec4 tex = texture2D(uTreeTex, vUv);
+                    float softAlpha = smoothstep(0.04, 0.24, tex.a);
+                    float a = softAlpha * uOpacity * uSpawnAlpha * uBloomProgress;
+                    if (a < 0.02) discard;
+
+                    vec3 col = tex.rgb;
+                    float aoHeight = max(0.0, vUv.y - uSoilAnchorV);
+                    float aoMask = 1.0 - smoothstep(0.0, 0.10, aoHeight);
+                    col *= mix(vec3(1.0), vec3(0.78, 0.76, 0.68), aoMask * (0.25 + uContactShadow * 0.40));
+
+                    float zMist = smoothstep(9.0, 41.0, vFogDepth);
+                    float hazeMix = clamp(zMist * 0.72 + uLateralDepth * 0.36, 0.0, 1.0) * uForestHaze;
+                    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+                    vec3 coolSage = mix(vec3(0.55, 0.60, 0.52), vec3(0.86, 0.90, 0.84), smoothstep(0.24, 0.90, luma));
+                    col = mix(col, coolSage, hazeMix * (0.48 + uSeamBlend * 0.34));
+
+                    vec3 mistTarget = mix(uMistColor, uPaperColor, 0.42);
+                    col = mix(col, mistTarget, zMist * (0.28 + uDistanceMist * 0.32) + uLateralDepth * uForestHaze * 0.24);
+
+                    gl_FragColor = vec4(col, a);
+                }
+            `;
+
+            // 3-Stage Distance-LOD Swirling Oak Leaf Shader:
+            //   Far -> soft wet watercolor pigment blotch
+            //   Mid -> crisp lobed oak leaf silhouette wash
+            //   Close -> sharp warm sepia pen-and-ink contour + branching veins
+            const LEAF_VERTEX_SHADER = `
+                uniform float uTime;
+                uniform float uSeed;
+                varying vec2 vUv;
+                varying float vFogDepth;
+                void main() {
+                    vUv = uv;
+                    vec3 pos = position;
+                    // Subtle organic papery cup/flutter bend across the leaf blade
+                    float bend = sin(uTime * 3.2 + uSeed + uv.y * 3.14159) * 0.065;
+                    pos.z += bend * (0.5 - abs(uv.x - 0.5));
+                    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                    vFogDepth = -mvPosition.z;
+                    gl_Position = projectionMatrix * mvPosition;
+                }
+            `;
+
+            const LEAF_FRAGMENT_SHADER = `
+                precision highp float;
+                uniform sampler2D uLeafFarTex;
+                uniform sampler2D uLeafWashTex;
+                uniform sampler2D uLeafInkTex;
+                uniform vec2 uCellOffset;
+                uniform vec3 uPaperColor;
+                uniform vec3 uMistColor;
+                uniform float uOpacity;
+                uniform float uBloomProgress;
+                uniform float uDistanceMist;
+                uniform float uSeamBlend;
+                varying vec2 vUv;
+                varying float vFogDepth;
+
+                void main() {
+                    // Safe inset prevents neighbor-cell bleeding across the 2x2 atlas
+                    vec2 atlasUv = clamp(vUv, 0.015, 0.985) * 0.5 + uCellOffset;
+
+                    vec4 farSample  = texture2D(uLeafFarTex,  atlasUv);
+                    vec4 washSample = texture2D(uLeafWashTex, atlasUv);
+                    vec4 inkSample  = texture2D(uLeafInkTex,  atlasUv);
+
+                    // Stage 1 -> Stage 2: Soft watercolor blotch sharpens into distinct lobed oak silhouette
+                    float shapeMorph = smoothstep(28.0, 11.5, vFogDepth);
+                    // Stage 2 -> Stage 3: Crisp warm sepia ink outline & branching oak veins emerge up close
+                    float inkReveal  = smoothstep(14.5, 4.2, vFogDepth);
+
+                    float farA  = farSample.a * 0.78;
+                    float washA = smoothstep(0.05, 0.25, washSample.a);
+                    float baseA = mix(farA, washA, shapeMorph);
+
+                    // Unpremultiply safely between blotch and lobed wash
+                    vec3 farCol  = farSample.rgb;
+                    vec3 washCol = washSample.rgb;
+                    vec3 col = mix(farCol, washCol, shapeMorph);
+
+                    // Slightly paler, cooler sage underside when the oak leaf tumbles over in 3D
+                    if (!gl_FrontFacing) {
+                        col = mix(col, col * vec3(0.95, 1.03, 0.96) + vec3(0.07, 0.08, 0.05), 0.42);
+                    }
+
+                    // Overlay warm sepia pen-and-ink contours, midrib & lateral veins up close
+                    float inkAlpha = inkSample.a * inkReveal;
+                    vec3 sepiaInk = vec3(0.1686, 0.1294, 0.1020);
+                    col = mix(col, sepiaInk, inkAlpha * 0.92);
+
+                    // Harmonize far leaves with center.png's cool sage-ivory mist
+                    float mistFactor = smoothstep(14.0, 39.0, vFogDepth);
+                    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+                    vec3 coolSage = mix(vec3(0.60, 0.66, 0.56), uPaperColor, smoothstep(0.45, 0.94, luma));
+                    col = mix(col, coolSage, mistFactor * uSeamBlend * 0.62);
+                    col = mix(col, mix(uMistColor, uPaperColor, 0.45), mistFactor * uDistanceMist * 0.45);
+
+                    // Smooth spawn fade far away & gentle near-lens dissolve so leaves never clip harshly
+                    float farFade  = 1.0 - smoothstep(33.5, 41.0, vFogDepth);
+                    float nearFade = smoothstep(0.85, 2.25, vFogDepth);
+                    float finalA = max(baseA, inkAlpha * 0.85) * farFade * nearFade * uOpacity * uBloomProgress;
+                    if (finalA < 0.02) discard;
+
+                    gl_FragColor = vec4(col, finalA);
                 }
             `;
 
@@ -2169,7 +3023,6 @@
                     return clamp((t - startT) / max(0.0001, endT - startT), 0.0, 1.0);
                 }
 
-                // Clean JPEG near-white backgrounds cleanly
                 vec3 cleanWhite(vec3 rgb) {
                     float lum = dot(rgb, vec3(0.299, 0.587, 0.114));
                     float maxC = max(rgb.r, max(rgb.g, rgb.b));
@@ -2191,7 +3044,6 @@
                     vec2 trunkFlowSample = texture2D(uTrunkFlowTex, vUv).rg;
                     vec2 inkFlowSample   = texture2D(uInkFlowTex, vUv).rg;
 
-                    // Debug View: Geodesic BFS Wavefront
                     if (uDebugFlow > 0.5) {
                         float d = trunkFlowSample.r;
                         float reached = trunkFlowSample.g;
@@ -2207,12 +3059,10 @@
                         return;
                     }
 
-                    // Procedural capillary, granulation & directional fibrous bark-grain noise
                     float capNoise  = fbm(vUv * vec2(12.0, 7.0));
                     float granNoise = pNoise(vUv * vec2(26.0, 15.0) + vec2(4.2, 8.1));
                     float barkFiber = fbm(vec2(vUv.x * 38.0 + capNoise * 1.4, vUv.y * 6.0));
 
-                    // Choreography Timing Windows
                     float sLight, eLight, sDark, eDark, sCanopy, eCanopy, sShadow, eShadow, sInk, eInk;
                     if (uInkFirst > 0.5) {
                         sInk    = 0.00; eInk    = 0.24;
@@ -2236,7 +3086,6 @@
                     float pShadow = phase(uTimeProgress, sShadow, eShadow);
                     float pInk    = phase(uTimeProgress, sInk, eInk);
 
-                    // PASS 2A: Light Trunk Underwash
                     float lightFlow = clamp(trunkFlowSample.r + (capNoise - 0.5) * 0.12, 0.0, 1.0);
                     float lightThresh = pLight * 1.15 - 0.05;
                     float lightMask = smoothstep(lightThresh + 0.075, lightThresh - 0.04, lightFlow) * uVisTrunkLight * uOpTrunkLight;
@@ -2245,7 +3094,6 @@
                                       * (1.0 - smoothstep(0.88, 1.0, pLight))
                                       * uWetEdgeIntensity * uVisTrunkLight;
 
-                    // PASS 2B: Dark Trunk Glaze (Directional Fibrous Bark Grain)
                     float darkFlow = clamp(trunkFlowSample.r + (barkFiber - 0.5) * 0.20 + (capNoise - 0.5) * 0.06, 0.0, 1.0);
                     float darkThresh = pDark * 1.18 - 0.06;
                     float darkMask = smoothstep(darkThresh + 0.045, darkThresh - 0.025, darkFlow) * uVisTrunkDark * uOpTrunkDark;
@@ -2254,7 +3102,6 @@
                                      * (1.0 - smoothstep(0.86, 1.0, pDark))
                                      * uWetEdgeIntensity * uVisTrunkDark;
 
-                    // PASS 3: Canopy Blooms (8 Staggered Wet Drop Centers)
                     vec2 blooms[8];
                     blooms[0] = vec2(0.08, 0.59);
                     blooms[1] = vec2(0.15, 0.76);
@@ -2285,7 +3132,6 @@
                     }
                     canopyMask *= uOpCanopy;
 
-                    // PASS 4: Moss & Deep Shadows (Capillary Seepage)
                     float shadowVal = capNoise * 0.62 + granNoise * 0.38;
                     float shadowThresh = pShadow * 1.24 - 0.10;
                     float shadowMask = smoothstep(shadowThresh + 0.12, shadowThresh - 0.06, shadowVal) * uVisShadow * uOpShadow;
@@ -2294,18 +3140,15 @@
                                        * (1.0 - smoothstep(0.86, 1.0, pShadow))
                                        * uWetEdgeIntensity * uVisShadow;
 
-                    // PASS 1: Pen-and-Ink Contours (Geodesic Ink BFS Reveal)
                     float inkFlow = clamp(inkFlowSample.r + (capNoise - 0.5) * 0.045, 0.0, 1.0);
                     float inkThresh = pInk * 1.08 - 0.03;
                     float inkMask = smoothstep(inkThresh + 0.022, inkThresh - 0.012, inkFlow) * uVisInk * uOpInk;
 
-                    // Subtle wet-edge pigment pooling darkening
                     vec3 lightCol  = lightRGB  * (1.0 - lightWetRim  * 0.10);
                     vec3 darkCol   = darkRGB   * (1.0 - darkWetRim   * 0.11);
                     vec3 canopyCol = canopyRGB * (1.0 - canopyRim    * 0.09);
                     vec3 shadowCol = shadowRGB * (1.0 - shadowWetRim * 0.10);
 
-                    // Total paint density for clean paper-cutout occlusion in Tunnel mode
                     float dLight  = (1.0 - min(lightRGB.r,  min(lightRGB.g,  lightRGB.b)))  * lightMask;
                     float dDark   = (1.0 - min(darkRGB.r,   min(darkRGB.g,   darkRGB.b)))   * darkMask;
                     float dCanopy = (1.0 - min(canopyRGB.r, min(canopyRGB.g, canopyRGB.b))) * canopyMask;
@@ -2316,15 +3159,12 @@
                     vec3 base = paperCol;
 
                     if (uBlendMode < 0.5) {
-                        // LUMINOUS GLAZE MODE (Anti-Crush)
                         base = mix(base, base * lightCol, lightMask);
                         base = mix(base, base * canopyCol, canopyMask);
 
-                        // Dark Trunk Glaze: Darken-weighted blend
                         vec3 darkGlaze = mix(min(base, darkCol), base * darkCol, 0.28);
                         base = mix(base, darkGlaze, darkMask);
 
-                        // Moss & Shadows: Pigment-aware olive moss glaze vs umber/teal darken
                         float shadowPaint = 1.0 - min(shadowRGB.r, min(shadowRGB.g, shadowRGB.b));
                         float isMoss = step(shadowRGB.r * 0.96, shadowRGB.g) * step(shadowRGB.b, shadowRGB.g);
                         vec3 mossBlended = mix(base, shadowCol * (0.94 + paperCol * 0.08), clamp(shadowPaint * 1.35, 0.0, 1.0));
@@ -2332,16 +3172,13 @@
                         vec3 pass4Result = mix(shadowBlended, mossBlended, isMoss);
                         base = mix(base, pass4Result, shadowMask);
 
-                        // Gentle shadow-floor lift before Ink
                         vec3 shadowFloor = vec3(0.24, 0.20, 0.16);
                         base = max(base, mix(base, shadowFloor, 0.45));
 
-                        // Warm sepia Pen-and-Ink Contours (#2B211A)
                         vec3 sepiaInk = vec3(0.1686, 0.1294, 0.1020);
                         float inkStrength = clamp((1.0 - dot(inkRGB, vec3(0.299, 0.587, 0.114))) * 1.18, 0.0, 1.0);
                         base = mix(base, sepiaInk, inkStrength * inkMask);
                     } else {
-                        // PURE MULTIPLY MODE
                         vec3 mLight  = mix(vec3(1.0), lightCol,  lightMask);
                         vec3 mDark   = mix(vec3(1.0), darkCol,   darkMask);
                         vec3 mCanopy = mix(vec3(1.0), canopyCol, canopyMask);
@@ -2350,13 +3187,11 @@
                         base = paperCol * (mLight * mDark * mCanopy * mShadow * mInk);
                     }
 
-                    // 1. Aerial Perspective Hue-Shift (shifts distant warm browns into center.png's cool sage-olive)
                     if (uUseFog > 0.5) {
                         float mistFactor = smoothstep(uFogNear, uFogFar, vFogDepth);
                         float luma = dot(base, vec3(0.299, 0.587, 0.114));
                         float warmth = clamp((base.r - base.g) * 4.5, 0.0, 1.0);
 
-                        // Luminance-matched cool sage-olive palette preserving outer-trunk contrast
                         vec3 sageShadow = vec3(0.40, 0.44, 0.36);
                         vec3 sageMid    = vec3(0.62, 0.67, 0.56);
                         vec3 sageLight  = mix(vec3(0.84, 0.88, 0.80), paperCol, smoothstep(0.88, 0.96, luma));
@@ -2364,21 +3199,17 @@
                             ? mix(sageShadow, sageMid, smoothstep(0.18, 0.56, luma))
                             : mix(sageMid, sageLight, smoothstep(0.56, 0.92, luma));
 
-                        // Gently deepen overly bright ochre/light-brown bark in the far distance
                         vec3 bridgeTone = mix(sageRamp, sageRamp * vec3(0.80, 0.84, 0.77), warmth * 0.65);
 
                         float pigmentPresence = smoothstep(0.02, 0.18, totalDensity);
                         float shiftAmt = mistFactor * uSeamBlend * pigmentPresence;
                         vec3 hueShifted = mix(base, bridgeTone, shiftAmt * (0.72 + warmth * 0.22));
 
-                        // Restrained distant atmospheric veil so silhouettes stay grounded
                         vec3 mistTarget = mix(uMistColor, paperCol, 0.42);
                         base = mix(hueShifted, mistTarget, mistFactor * mistFactor * uDistanceMist * 0.46);
                     }
 
-                    // 3. Soft Emergence Fade at the Spawn Line (tight & mist-blended so roots never hover as a gray curtain)
                     if (uOcclusionMode > 0.5) {
-                        // Soft-edged opaque cutout: eliminates 1px white halos while keeping interiors 100% opaque
                         float edgeAlpha = smoothstep(0.025, 0.16, totalDensity) * uSpawnAlpha;
                         if (edgeAlpha < 0.01) discard;
                         gl_FragColor = vec4(base, edgeAlpha);
@@ -2393,9 +3224,8 @@
             // 5. THREE.JS SCENE SETUP
             // =====================================================================
             const container = document.getElementById('webgl-container');
-            // COOLING FIX: low-power GPU mode, no antialias (was high-performance + antialias)
+            // COOLING FIX: low-power GPU mode, no antialias, 1x pixel ratio
             const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'low-power' });
-            // COOLING FIX: 1x pixels (was up to 2x = 4 times more pixels on Retina)
             renderer.setPixelRatio(1);
             renderer.setSize(window.innerWidth, window.innerHeight);
             container.appendChild(renderer.domElement);
@@ -2408,7 +3238,6 @@
             const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
             camera.position.set(0, 0, 4.2);
 
-            // Background Procedural Paper Quad
             const bgMat = new THREE.ShaderMaterial({
                 vertexShader: BG_VERTEX_SHADER,
                 fragmentShader: BG_FRAGMENT_SHADER,
@@ -2424,7 +3253,6 @@
             bgMesh.frustumCulled = false;
             scene.add(bgMesh);
 
-            // Initialize Fallback Textures & BFS Flow Maps
             const defaults = generateFallbackLayers();
             LAYER_KEYS.forEach((k) => {
                 layerCanvases[k] = defaults[k];
@@ -2437,7 +3265,6 @@
             inkFlowTexture = computeGeodesicFlowTexture(layerCanvases.ink, 2);
             archMetrics = measureRootMetrics(layerCanvases.trunkLight);
 
-            // Initialize Pinned Horizon Texture (Fallback + Auto-Attempt center.png)
             horizonCanvas = generateFallbackHorizon();
             horizonMetrics = measureHorizonMetrics(horizonCanvas);
             horizonTexture = new THREE.CanvasTexture(horizonCanvas);
@@ -2454,7 +3281,6 @@
                 return tex;
             }
 
-            // Prepares crisp top-down pathway tile (up to 1024px) & softens vertical wrap seam only if needed
             function prepareSeamlessTopDownTile(srcCanvas) {
                 const maxDim = 1024;
                 const scale = Math.min(1.0, maxDim / Math.max(srcCanvas.width, srcCanvas.height));
@@ -2482,7 +3308,6 @@
                     }
                     const avgDiff = diffSum / Math.max(1, samples * 3);
 
-                    // Only blend seam if top & bottom edges do not already tile smoothly
                     if (avgDiff > 10.0) {
                         const shifted = document.createElement('canvas');
                         shifted.width = w;
@@ -2514,17 +3339,13 @@
                         sctx.putImageData(sImg, 0, bandY0);
                         return shifted;
                     }
-                } catch (err) {
-                    // Return unshifted canvas if pixel inspection is blocked
-                }
+                } catch (err) {}
                 return out;
             }
 
-            // Initialize Seamless Top-Down Pathway Texture
             pathwayCanvas = prepareSeamlessTopDownTile(generateFallbackPathway());
             pathwayTexture = configurePathwayTexture(new THREE.CanvasTexture(pathwayCanvas));
 
-            // Initialize 5 Crisp Procedural Grass-Tuft Sprites (trimmed to exact soil baseline)
             function buildTuftSprites(items) {
                 tuftSprites.forEach((t) => { if (t.tex) t.tex.dispose(); });
                 tuftSprites = items.map((item) => {
@@ -2544,6 +3365,29 @@
                 });
             }
             buildTuftSprites(generateFallbackTufts());
+
+            function buildForestSprites(items) {
+                forestSprites.forEach((t) => { if (t.tex) t.tex.dispose(); });
+                forestSprites = items.map((item) => {
+                    const entry = (item && item.canvas) ? item : trimAndMeasureTuftCanvas(item);
+                    const cv = entry.canvas;
+                    const tex = new THREE.CanvasTexture(cv);
+                    tex.minFilter = THREE.LinearMipmapLinearFilter;
+                    tex.magFilter = THREE.LinearFilter;
+                    tex.anisotropy = maxAniso;
+                    tex.needsUpdate = true;
+                    return {
+                        canvas: cv,
+                        tex,
+                        aspect: Math.max(0.45, cv.width / Math.max(1, cv.height)),
+                        soilAnchorV: entry.soilAnchorV || 0.0
+                    };
+                });
+            }
+            buildForestSprites(generateFallbackForestTrees());
+
+            // Initialize 3-stage procedural Oak Leaf LOD atlases
+            leafAtlas = generateProceduralOakLeafAtlases();
 
             function createArchMaterial(isTunnel) {
                 return new THREE.ShaderMaterial({
@@ -2591,7 +3435,6 @@
                 });
             }
 
-            // Single Studio Archway
             const studioGroup = new THREE.Group();
             studioGroup.visible = false;
             const studioMat = createArchMaterial(false);
@@ -2600,7 +3443,6 @@
             studioGroup.add(studioMesh);
             scene.add(studioGroup);
 
-            // 2.5D Forest Tunnel (Pinned Vanishing-Point Horizon + 12 Receding Archways)
             const tunnelGroup = new THREE.Group();
             tunnelGroup.visible = true;
 
@@ -2626,7 +3468,8 @@
                     uClearingDepth:    { value: state.clearingDepth },
                     uShowGroundPath:   { value: state.showGround ? 1.0 : 0.0 },
                     uPathOpacity:      { value: state.pathwayOpacity },
-                    uContactShadow:    { value: state.contactShadow }
+                    uContactShadow:    { value: state.contactShadow },
+                    uForestHaze:       { value: state.forestHaze }
                 },
                 transparent: false,
                 depthWrite: false,
@@ -2648,6 +3491,7 @@
                 horizonMat.uniforms.uShowGroundPath.value = state.showGround ? 1.0 : 0.0;
                 horizonMat.uniforms.uPathOpacity.value = state.pathwayOpacity;
                 horizonMat.uniforms.uContactShadow.value = state.contactShadow;
+                horizonMat.uniforms.uForestHaze.value = state.forestHaze;
             }
             horizonMesh.position.set(0, getHorizonBaseY() + state.horizonY, -42.0);
             horizonMesh.scale.set(state.horizonScale, state.horizonScale, 1);
@@ -2655,7 +3499,6 @@
             horizonMesh.renderOrder = -6;
             tunnelGroup.add(horizonMesh);
 
-            // Wide Seamless Watercolor Forest Floor & Scrolling Top-Down Pathway (runs right under center.png!)
             const groundMat = new THREE.ShaderMaterial({
                 vertexShader: GROUND_VERTEX_SHADER,
                 fragmentShader: GROUND_FRAGMENT_SHADER,
@@ -2743,11 +3586,9 @@
                 const posX = ((i % 3) - 1) * 0.28;
                 mesh.position.set(posX, 0.0, zPos);
                 mesh.scale.set(flip * scale, scale, 1);
-                // Zero Z-rotation tilt so BOTH left & right roots stay physically locked on GROUND_Y!
                 mesh.rotation.z = 0;
                 tunnelGroup.add(mesh);
 
-                // Grounded root contact shadows (1 left foot + 1 right foot behind trunk)
                 const shadowMat = makeShadowMaterial(1.0);
                 const shadowL = new THREE.Mesh(shadowGeo, shadowMat);
                 shadowL.rotation.x = -Math.PI / 2;
@@ -2756,7 +3597,6 @@
                 tunnelGroup.add(shadowL);
                 tunnelGroup.add(shadowR);
 
-                // Dedicated tuft-base contact shadow sitting directly on GROUND_Y over root seam
                 const tuftShadowMat = makeShadowMaterial(0.68);
                 const tuftShadowL = new THREE.Mesh(tuftShadowGeo, tuftShadowMat);
                 tuftShadowL.rotation.x = -Math.PI / 2;
@@ -2767,7 +3607,6 @@
                 tunnelGroup.add(tuftShadowL);
                 tunnelGroup.add(tuftShadowR);
 
-                // Overlapping foreground grass tufts directly hugging each trunk root edge
                 const tIdxL = (i * 2) % tuftSprites.length;
                 const tIdxR = (i * 2 + 1) % tuftSprites.length;
                 const spInitL = tuftSprites[tIdxL];
@@ -2790,20 +3629,16 @@
                 });
             }
 
-            // Computes exact world Y for every arch and pins shadows + foreground tufts to each individual foot baseline
             function syncTunnelGrounding() {
                 tunnelArches.forEach((ap, i) => {
                     const localRootY = (archMetrics.rootV - 0.5) * ARCH_H * ap.scale;
-                    // Seat roots just 0.05 units into the soft grass margin so zero hovering occurs
                     ap.mesh.position.y = GROUND_Y - localRootY - 0.05;
 
-                    // Account for horizontal flipping of alternating archways
                     const rawLeftX  = (archMetrics.leftRootU - 0.5) * ARCH_W * ap.scale;
                     const rawRightX = (archMetrics.rightRootU - 0.5) * ARCH_W * ap.scale;
                     const xA = ap.mesh.position.x + rawLeftX * ap.flip;
                     const xB = ap.mesh.position.x + rawRightX * ap.flip;
 
-                    // Exact world Y of each individual painted trunk foot (handles asymmetric source art)
                     const footYA = ap.mesh.position.y + (archMetrics.leftRootV - 0.5) * ARCH_H * ap.scale;
                     const footYB = ap.mesh.position.y + (archMetrics.rightRootV - 0.5) * ARCH_H * ap.scale;
                     const soilBaseYA = Math.min(GROUND_Y, footYA) - 0.05 + state.tuftYOffset;
@@ -2819,11 +3654,9 @@
                     const spR = tuftSprites[ap.tIdxR % tuftSprites.length];
                     const hL = (1.02 + (i % 3) * 0.11) * state.tuftScale * ap.scale;
                     const hR = (0.98 + ((i + 1) % 3) * 0.11) * state.tuftScale * ap.scale;
-                    // Clamp extreme wide sprite-sheet strips slightly so tufts stay proportional around trunks
                     const wL = hL * Math.min(1.85, spL.aspect);
                     const wR = hR * Math.min(1.85, spR.aspect);
 
-                    // Frame the inner root shoulder beside the dirt path instead of covering the bark center
                     const inset = state.tuftInset * ap.scale;
                     const tuftXA = xA + (xA < 0 ? inset : -inset);
                     const tuftXB = xB + (xB < 0 ? inset : -inset);
@@ -2831,7 +3664,6 @@
                     const shadowDelta = state.tuftInFront ? 0.025 : -0.025;
                     const tuftZA = ap.mesh.position.z + zDelta;
 
-                    // Align UV v = soilAnchorV exactly to soilBaseY so empty padding can never lift a tuft
                     ap.tuftL.scale.set(ap.flip * wL, hL, 1);
                     ap.tuftR.scale.set(-ap.flip * wR, hR, 1);
                     ap.tuftL.position.set(tuftXA, soilBaseYA + (0.5 - spL.soilAnchorV) * hL, tuftZA);
@@ -2841,7 +3673,6 @@
                     ap.tuftMatL.uniforms.uSoilAnchorV.value = spL.soilAnchorV;
                     ap.tuftMatR.uniforms.uSoilAnchorV.value = spR.soilAnchorV;
 
-                    // Grounded contact shadow directly underneath each tuft soil line
                     ap.tuftShadowL.position.set(tuftXA, GROUND_Y + 0.020, ap.mesh.position.z + shadowDelta);
                     ap.tuftShadowL.scale.set(wL * 0.90, Math.min(1.1, 0.72 * ap.scale), 1);
                     ap.tuftShadowR.position.set(tuftXB, GROUND_Y + 0.020, ap.mesh.position.z + shadowDelta);
@@ -2849,938 +3680,131 @@
                 });
             }
             syncTunnelGrounding();
-            scene.add(tunnelGroup);
 
-            function getAllArchMaterials() {
-                return [studioMat, ...tunnelArches.map(a => a.mat)];
-            }
+            // Outer Woodland Trees (20 staggered lightweight 1-pass trees)
+            const FOREST_COUNT = 20;
+            const forestTreeGeo = new THREE.PlaneGeometry(1.0, 1.0);
+            const forestShadowGeo = new THREE.PlaneGeometry(3.4, 1.35);
+            const forestTrees = [];
 
-            // =====================================================================
-            // 6. UI BINDINGS, GANTT BAR & SMART 5-FILE DRAG-AND-DROP
-            // =====================================================================
-            const ui = {
-                btnModeStudio: document.getElementById('btnModeStudio'),
-                btnModeTunnel: document.getElementById('btnModeTunnel'),
-                btnReplayIntroTop: document.getElementById('btnReplayIntroTop'),
-                btnTogglePanel: document.getElementById('btnTogglePanel'),
-                lblTogglePanel: document.getElementById('lblTogglePanel'),
-                controlPanel: document.getElementById('controlPanel'),
-                statusSubtitle: document.getElementById('statusSubtitle'),
-                multiDropzone: document.getElementById('multiDropzone'),
-                multiFileInput: document.getElementById('multiFileInput'),
-                btnResetAssets: document.getElementById('btnResetAssets'),
-                thumbHorizon: document.getElementById('thumbHorizon'),
-                tagHorizon: document.getElementById('tagHorizon'),
-                uploadHorizon: document.getElementById('uploadHorizon'),
-                visHorizon: document.getElementById('visHorizon'),
-                opHorizon: document.getElementById('opHorizon'),
-                lblOpHorizon: document.getElementById('lblOpHorizon'),
-                thumbPathway: document.getElementById('thumbPathway'),
-                tagPathway: document.getElementById('tagPathway'),
-                uploadPathway: document.getElementById('uploadPathway'),
-                visPathway: document.getElementById('visPathway'),
-                opPathway: document.getElementById('opPathway'),
-                lblOpPathway: document.getElementById('lblOpPathway'),
-                thumbTufts: document.getElementById('thumbTufts'),
-                tagTufts: document.getElementById('tagTufts'),
-                uploadTufts: document.getElementById('uploadTufts'),
-                visTufts: document.getElementById('visTufts'),
-                opTufts: document.getElementById('opTufts'),
-                lblOpTufts: document.getElementById('lblOpTufts'),
-                sliderPathWidth: document.getElementById('sliderPathWidth'),
-                lblPathWidth: document.getElementById('lblPathWidth'),
-                sliderPathTileLen: document.getElementById('sliderPathTileLen'),
-                lblPathTileLen: document.getElementById('lblPathTileLen'),
-                sliderContactShadow: document.getElementById('sliderContactShadow'),
-                lblContactShadow: document.getElementById('lblContactShadow'),
-                btnTuftBehind: document.getElementById('btnTuftBehind'),
-                btnTuftFront: document.getElementById('btnTuftFront'),
-                sliderTuftInset: document.getElementById('sliderTuftInset'),
-                lblTuftInset: document.getElementById('lblTuftInset'),
-                sliderTuftScale: document.getElementById('sliderTuftScale'),
-                lblTuftScale: document.getElementById('lblTuftScale'),
-                sliderTuftY: document.getElementById('sliderTuftY'),
-                lblTuftY: document.getElementById('lblTuftY'),
-                sliderDistanceMist: document.getElementById('sliderDistanceMist'),
-                lblDistanceMist: document.getElementById('lblDistanceMist'),
-                sliderSeamBlend: document.getElementById('sliderSeamBlend'),
-                lblSeamBlend: document.getElementById('lblSeamBlend'),
-                sliderSpawnFade: document.getElementById('sliderSpawnFade'),
-                lblSpawnFade: document.getElementById('lblSpawnFade'),
-                sliderClearingBlend: document.getElementById('sliderClearingBlend'),
-                lblClearingBlend: document.getElementById('lblClearingBlend'),
-                sliderClearingDepth: document.getElementById('sliderClearingDepth'),
-                lblClearingDepth: document.getElementById('lblClearingDepth'),
-                sliderHorizonScale: document.getElementById('sliderHorizonScale'),
-                lblHorizonScale: document.getElementById('lblHorizonScale'),
-                sliderHorizonY: document.getElementById('sliderHorizonY'),
-                lblHorizonY: document.getElementById('lblHorizonY'),
-                chkShowGround: document.getElementById('chkShowGround'),
-                btnBlendGlaze: document.getElementById('btnBlendGlaze'),
-                btnBlendMultiply: document.getElementById('btnBlendMultiply'),
-                btnInkFirst: document.getElementById('btnInkFirst'),
-                btnInkLast: document.getElementById('btnInkLast'),
-                sliderGlazeDelay: document.getElementById('sliderGlazeDelay'),
-                lblGlazeDelay: document.getElementById('lblGlazeDelay'),
-                sliderWetEdge: document.getElementById('sliderWetEdge'),
-                lblWetEdge: document.getElementById('lblWetEdge'),
-                sliderPaperGrain: document.getElementById('sliderPaperGrain'),
-                lblPaperGrain: document.getElementById('lblPaperGrain'),
-                sliderPaintSpeed: document.getElementById('sliderPaintSpeed'),
-                lblPaintSpeed: document.getElementById('lblPaintSpeed'),
-                tunnelOptionsBlock: document.getElementById('tunnelOptionsBlock'),
-                chkAutoWalk: document.getElementById('chkAutoWalk'),
-                sliderWalkSpeed: document.getElementById('sliderWalkSpeed'),
-                lblWalkSpeed: document.getElementById('lblWalkSpeed'),
-                chkOcclusion: document.getElementById('chkOcclusion'),
-                chkDebugFlow: document.getElementById('chkDebugFlow'),
-                studioBottomBar: document.getElementById('studioBottomBar'),
-                tunnelBottomBar: document.getElementById('tunnelBottomBar'),
-                btnPlayPause: document.getElementById('btnPlayPause'),
-                iconPlay: document.getElementById('iconPlay'),
-                iconPause: document.getElementById('iconPause'),
-                btnReplayStudio: document.getElementById('btnReplayStudio'),
-                btnLoopStudio: document.getElementById('btnLoopStudio'),
-                timelineSlider: document.getElementById('timelineSlider'),
-                lblTimeline: document.getElementById('lblTimeline'),
-                ganttPlayhead: document.getElementById('ganttPlayhead'),
-                ganttTrunkLight: document.getElementById('ganttTrunkLight'),
-                ganttTrunkDark: document.getElementById('ganttTrunkDark'),
-                ganttCanopy: document.getElementById('ganttCanopy'),
-                ganttShadow: document.getElementById('ganttShadow'),
-                ganttInk: document.getElementById('ganttInk'),
-                btnWalkHold: document.getElementById('btnWalkHold'),
-                btnAutoBottom: document.getElementById('btnAutoBottom'),
-                btnReplayTunnel: document.getElementById('btnReplayTunnel')
-            };
-
-            const THUMB_IDS = {
-                trunkLight: ['thumbTrunkLight', 'tagTrunkLight'],
-                trunkDark: ['thumbTrunkDark', 'tagTrunkDark'],
-                canopy: ['thumbCanopy', 'tagCanopy'],
-                shadow: ['thumbShadow', 'tagShadow'],
-                ink: ['thumbInk', 'tagInk']
-            };
-
-            function refreshThumbnails() {
-                if (ui.thumbHorizon && horizonCanvas) {
-                    ui.thumbHorizon.src = horizonCanvas.toDataURL('image/jpeg', 0.7);
-                }
-                if (ui.thumbPathway && pathwayCanvas) {
-                    ui.thumbPathway.src = pathwayCanvas.toDataURL('image/jpeg', 0.75);
-                }
-                if (ui.thumbTufts && tuftSprites.length > 0) {
-                    ui.thumbTufts.src = tuftSprites[0].canvas.toDataURL('image/png');
-                }
-                LAYER_KEYS.forEach((k) => {
-                    const imgEl = document.getElementById(THUMB_IDS[k][0]);
-                    if (imgEl && layerCanvases[k]) {
-                        imgEl.src = layerCanvases[k].toDataURL('image/jpeg', 0.7);
-                    }
-                });
-            }
-            refreshThumbnails();
-
-            function applyHorizonImage(img, fileName) {
-                const c = document.createElement('canvas');
-                c.width = img.naturalWidth || img.width;
-                c.height = img.naturalHeight || img.height;
-                const ctx = c.getContext('2d');
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(0, 0, c.width, c.height);
-                ctx.drawImage(img, 0, 0);
-
-                horizonCanvas = c;
-                horizonMetrics = measureHorizonMetrics(c);
-                horizonMesh.position.y = getHorizonBaseY() + state.horizonY;
-                syncHorizonUniforms();
-                if (horizonTexture) horizonTexture.dispose();
-                horizonTexture = new THREE.CanvasTexture(c);
-                horizonTexture.minFilter = THREE.LinearFilter;
-                horizonTexture.magFilter = THREE.LinearFilter;
-                horizonMat.uniforms.uHorizonTex.value = horizonTexture;
-
-                ui.thumbHorizon.src = c.toDataURL('image/jpeg', 0.7);
-                ui.tagHorizon.textContent = fileName;
-                state.horizonBloom = 0.0;
-                ui.statusSubtitle.textContent = `Pinned Horizon grounded • ${fileName}`;
-            }
-
-            // Auto-attempt to load center.png if served alongside this HTML file
-            (function tryAutoLoadHorizon() {
-                const probe = new Image();
-                probe.onload = () => applyHorizonImage(probe, 'center.png');
-                probe.onerror = () => {};
-                probe.src = 'center.png';
-            })();
-
-            function applyPathwayImage(img, fileName) {
-                const c = document.createElement('canvas');
-                c.width = img.naturalWidth || img.width;
-                c.height = img.naturalHeight || img.height;
-                const ctx = c.getContext('2d');
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(0, 0, c.width, c.height);
-                ctx.drawImage(img, 0, 0);
-
-                pathwayCanvas = prepareSeamlessTopDownTile(c);
-                if (pathwayTexture) pathwayTexture.dispose();
-                pathwayTexture = configurePathwayTexture(new THREE.CanvasTexture(pathwayCanvas));
-                groundMat.uniforms.uPathTex.value = pathwayTexture;
-
-                ui.thumbPathway.src = pathwayCanvas.toDataURL('image/jpeg', 0.75);
-                ui.tagPathway.textContent = `${fileName} (${pathwayCanvas.width}px)`;
-                ui.statusSubtitle.textContent = `Crisp top-down pathway loaded • ${fileName}`;
-            }
-
-            function applyTuftsImage(img, fileName) {
-                const c = document.createElement('canvas');
-                c.width = img.naturalWidth || img.width;
-                c.height = img.naturalHeight || img.height;
-                const ctx = c.getContext('2d');
-                ctx.clearRect(0, 0, c.width, c.height);
-                ctx.drawImage(img, 0, 0);
-
-                const sliced = sliceGrassTuftSheet(c);
-                buildTuftSprites(sliced);
-                syncTunnelGrounding();
-                ui.thumbTufts.src = tuftSprites[0].canvas.toDataURL('image/png');
-                ui.tagTufts.textContent = `${fileName} (${tuftSprites.length} sliced)`;
-                ui.statusSubtitle.textContent = `Root grass tufts sliced (${tuftSprites.length}) • ${fileName}`;
-            }
-
-            function updateGanttChoreography() {
-                let sLight, eLight, sDark, eDark, sCanopy, eCanopy, sShadow, eShadow, sInk, eInk;
-                if (state.inkFirst) {
-                    sInk = 0.00; eInk = 0.24;
-                    sLight = 0.16; eLight = 0.48;
-                    sDark = Math.min(0.70, sLight + state.glazeDelay);
-                    eDark = Math.min(0.92, sDark + 0.34);
-                    sCanopy = 0.40; eCanopy = 0.80;
-                    sShadow = 0.58; eShadow = 0.98;
-                } else {
-                    sLight = 0.00; eLight = 0.34;
-                    sDark = Math.min(0.58, sLight + state.glazeDelay);
-                    eDark = Math.min(0.84, sDark + 0.36);
-                    sCanopy = 0.28; eCanopy = 0.72;
-                    sShadow = 0.48; eShadow = 0.88;
-                    sInk = 0.74; eInk = 1.00;
-                }
-
-                const setBar = (el, s, e) => {
-                    el.style.left = `${(s * 100).toFixed(1)}%`;
-                    el.style.width = `${Math.max(4, (e - s) * 100).toFixed(1)}%`;
-                };
-                setBar(ui.ganttTrunkLight, sLight, eLight);
-                setBar(ui.ganttTrunkDark, sDark, eDark);
-                setBar(ui.ganttCanopy, sCanopy, eCanopy);
-                setBar(ui.ganttShadow, sShadow, eShadow);
-                setBar(ui.ganttInk, sInk, eInk);
-            }
-            updateGanttChoreography();
-
-            function applyImageToLayer(layerKey, img, fileName) {
-                const c = document.createElement('canvas');
-                c.width = img.naturalWidth || img.width;
-                c.height = img.naturalHeight || img.height;
-                const ctx = c.getContext('2d');
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(0, 0, c.width, c.height);
-                ctx.drawImage(img, 0, 0);
-
-                layerCanvases[layerKey] = c;
-                if (layerTextures[layerKey]) layerTextures[layerKey].dispose();
-                const tex = new THREE.CanvasTexture(c);
-                tex.minFilter = THREE.LinearFilter;
-                tex.magFilter = THREE.LinearFilter;
-                layerTextures[layerKey] = tex;
-
-                const uniformMap = {
-                    trunkLight: 'uTrunkLightTex',
-                    trunkDark: 'uTrunkDarkTex',
-                    canopy: 'uCanopyTex',
-                    shadow: 'uShadowTex',
-                    ink: 'uInkTex'
-                };
-
-                const mats = getAllArchMaterials();
-                mats.forEach((m) => {
-                    m.uniforms[uniformMap[layerKey]].value = tex;
-                });
-
-                // Recompute Geodesic BFS Flow Map & Root Baseline automatically for Light Trunk or Ink
-                if (layerKey === 'trunkLight') {
-                    if (trunkFlowTexture) trunkFlowTexture.dispose();
-                    trunkFlowTexture = computeGeodesicFlowTexture(c, 1);
-                    mats.forEach((m) => { m.uniforms.uTrunkFlowTex.value = trunkFlowTexture; });
-                    archMetrics = measureRootMetrics(c);
-                    syncTunnelGrounding();
-                } else if (layerKey === 'ink') {
-                    if (inkFlowTexture) inkFlowTexture.dispose();
-                    inkFlowTexture = computeGeodesicFlowTexture(c, 2);
-                    mats.forEach((m) => { m.uniforms.uInkFlowTex.value = inkFlowTexture; });
-                }
-
-                document.getElementById(THUMB_IDS[layerKey][0]).src = c.toDataURL('image/jpeg', 0.7);
-                document.getElementById(THUMB_IDS[layerKey][1]).textContent = fileName;
-                state.customCount++;
-                ui.statusSubtitle.textContent = `Custom artwork loaded • ${fileName}`;
-            }
-
-            function loadFileIntoLayer(file, layerKey) {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        if (layerKey === 'horizon') applyHorizonImage(img, file.name);
-                        else if (layerKey === 'pathway') applyPathwayImage(img, file.name);
-                        else if (layerKey === 'tufts') applyTuftsImage(img, file.name);
-                        else applyImageToLayer(layerKey, img, file.name);
-                    };
-                    img.src = ev.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
-
-            function guessLayerKey(filename) {
-                const f = filename.toLowerCase();
-                if (f.includes('tuft') || f.includes('sprite') || f.includes('grass') || f.includes('weed') || f.includes('foreground') || f.includes('9021338')) return 'tufts';
-                if (f.includes('pathway') || f.includes('path') || f.includes('ground') || f.includes('floor') || f.includes('road') || f.includes('meadow') || f.includes('tile') || f.includes('1440347')) return 'pathway';
-                if (f.includes('center') || f.includes('horizon') || f.includes('vanishing')) return 'horizon';
-                if (f.includes('ink') || f.includes('contour') || f.includes('line')) return 'ink';
-                if (f.includes('canopy') || f.includes('bloom') || f.includes('leaf') || f.includes('foliage')) return 'canopy';
-                if (f.includes('moss') || f.includes('shadow') || f.includes('accent')) return 'shadow';
-                if (f.includes('dark') || f.includes('glaze') || f.includes('bark') || f.includes('2b')) return 'trunkDark';
-                if (f.includes('light') || f.includes('underwash') || f.includes('base') || f.includes('trunk') || f.includes('2a')) return 'trunkLight';
-                return null;
-            }
-
-            function handleMultiFiles(fileList) {
-                const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
-                const unmatched = [];
-                const used = new Set();
-
-                files.forEach((file) => {
-                    const key = guessLayerKey(file.name);
-                    if (key && !used.has(key)) {
-                        used.add(key);
-                        loadFileIntoLayer(file, key);
-                    } else {
-                        unmatched.push(file);
-                    }
-                });
-
-                // Assign any remaining unmatched files to unused slots in order
-                const allKeys = ['horizon', 'pathway', 'tufts', ...LAYER_KEYS];
-                const remainingKeys = allKeys.filter(k => !used.has(k));
-                unmatched.forEach((file, i) => {
-                    if (remainingKeys[i]) loadFileIntoLayer(file, remainingKeys[i]);
+            function makeForestMaterial(seed, tex, soilAnchorV, lateralDepth) {
+                return new THREE.ShaderMaterial({
+                    vertexShader: FOREST_VERTEX_SHADER,
+                    fragmentShader: FOREST_FRAGMENT_SHADER,
+                    uniforms: {
+                        uTreeTex:       { value: tex },
+                        uPaperColor:    { value: PAPER_COLOR },
+                        uMistColor:     { value: MIST_COLOR },
+                        uOpacity:       { value: state.forestOpacity },
+                        uSpawnAlpha:    { value: 1.0 },
+                        uBloomProgress: { value: 0.0 },
+                        uForestHaze:    { value: state.forestHaze },
+                        uDistanceMist:  { value: state.distanceMist },
+                        uSeamBlend:     { value: state.seamBlend },
+                        uLateralDepth:  { value: lateralDepth },
+                        uSoilAnchorV:   { value: soilAnchorV || 0.0 },
+                        uContactShadow: { value: state.contactShadow },
+                        uTime:          { value: 0.0 },
+                        uSeed:          { value: seed }
+                    },
+                    transparent: true,
+                    depthWrite: false,
+                    depthTest: false,
+                    side: THREE.DoubleSide
                 });
             }
 
-            // Drag & Drop Events
-            ['dragenter', 'dragover'].forEach((ev) => {
-                ui.multiDropzone.addEventListener(ev, (e) => {
-                    e.preventDefault();
-                    ui.multiDropzone.classList.add('drop-highlight');
-                });
-            });
-            ['dragleave', 'drop'].forEach((ev) => {
-                ui.multiDropzone.addEventListener(ev, (e) => {
-                    e.preventDefault();
-                    ui.multiDropzone.classList.remove('drop-highlight');
-                });
-            });
-            ui.multiDropzone.addEventListener('drop', (e) => {
-                if (e.dataTransfer && e.dataTransfer.files) handleMultiFiles(e.dataTransfer.files);
-            });
-            ui.multiFileInput.addEventListener('change', (e) => {
-                if (e.target.files) handleMultiFiles(e.target.files);
-                e.target.value = '';
-            });
-
-            // Individual Upload Slots
-            ui.uploadHorizon.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) loadFileIntoLayer(e.target.files[0], 'horizon');
-                e.target.value = '';
-            });
-            ui.visHorizon.addEventListener('change', (e) => {
-                state.horizonVisible = e.target.checked;
-                horizonMesh.visible = state.horizonVisible;
-            });
-            ui.opHorizon.addEventListener('input', (e) => {
-                state.horizonOpacity = parseFloat(e.target.value);
-                ui.lblOpHorizon.textContent = `${Math.round(state.horizonOpacity * 100)}%`;
-                horizonMat.uniforms.uOpacity.value = state.horizonOpacity;
-            });
-            ui.uploadPathway.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) loadFileIntoLayer(e.target.files[0], 'pathway');
-                e.target.value = '';
-            });
-            ui.visPathway.addEventListener('change', (e) => {
-                state.showGround = e.target.checked;
-                ui.chkShowGround.checked = state.showGround;
-                groundMesh.visible = state.showGround;
-                syncHorizonUniforms();
-            });
-            ui.opPathway.addEventListener('input', (e) => {
-                state.pathwayOpacity = parseFloat(e.target.value);
-                ui.lblOpPathway.textContent = `${Math.round(state.pathwayOpacity * 100)}%`;
-                groundMat.uniforms.uOpacity.value = state.pathwayOpacity;
-                syncHorizonUniforms();
-            });
-            ui.sliderPathWidth.addEventListener('input', (e) => {
-                state.pathWidth = parseFloat(e.target.value);
-                ui.lblPathWidth.textContent = `${state.pathWidth.toFixed(2)}x`;
-                groundMat.uniforms.uPathWorldW.value = PATH_BASE_WORLD_W * state.pathWidth;
-                syncHorizonUniforms();
-            });
-            ui.sliderPathTileLen.addEventListener('input', (e) => {
-                state.pathTileLen = parseFloat(e.target.value);
-                ui.lblPathTileLen.textContent = state.pathTileLen.toFixed(1);
-                groundMat.uniforms.uPathTileLen.value = state.pathTileLen;
-            });
-            ui.uploadTufts.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) loadFileIntoLayer(e.target.files[0], 'tufts');
-                e.target.value = '';
-            });
-            ui.visTufts.addEventListener('change', (e) => {
-                state.tuftsVisible = e.target.checked;
-                tunnelArches.forEach((ap) => {
-                    ap.tuftL.visible = state.tuftsVisible;
-                    ap.tuftR.visible = state.tuftsVisible;
-                    ap.tuftShadowL.visible = state.tuftsVisible;
-                    ap.tuftShadowR.visible = state.tuftsVisible;
-                });
-            });
-            ui.opTufts.addEventListener('input', (e) => {
-                state.tuftsOpacity = parseFloat(e.target.value);
-                ui.lblOpTufts.textContent = `${Math.round(state.tuftsOpacity * 100)}%`;
-                tunnelArches.forEach((ap) => {
-                    ap.tuftMatL.uniforms.uOpacity.value = state.tuftsOpacity;
-                    ap.tuftMatR.uniforms.uOpacity.value = state.tuftsOpacity;
-                });
-            });
-            ui.sliderContactShadow.addEventListener('input', (e) => {
-                state.contactShadow = parseFloat(e.target.value);
-                ui.lblContactShadow.textContent = `${Math.round(state.contactShadow * 100)}%`;
-                syncHorizonUniforms();
-                tunnelArches.forEach((ap) => {
-                    ap.shadowMat.uniforms.uStrength.value = state.contactShadow;
-                    ap.tuftShadowMat.uniforms.uStrength.value = state.contactShadow * 0.68;
-                    ap.tuftMatL.uniforms.uContactShadow.value = state.contactShadow;
-                    ap.tuftMatR.uniforms.uContactShadow.value = state.contactShadow;
-                });
-            });
-            function setTuftInFront(inFront) {
-                state.tuftInFront = inFront;
-                ui.btnTuftBehind.classList.toggle('btn-active', !inFront);
-                ui.btnTuftFront.classList.toggle('btn-active', inFront);
-                syncTunnelGrounding();
-            }
-            ui.btnTuftBehind.addEventListener('click', () => setTuftInFront(false));
-            ui.btnTuftFront.addEventListener('click', () => setTuftInFront(true));
-            ui.sliderTuftInset.addEventListener('input', (e) => {
-                state.tuftInset = parseFloat(e.target.value);
-                ui.lblTuftInset.textContent = state.tuftInset.toFixed(2);
-                syncTunnelGrounding();
-            });
-            ui.sliderTuftScale.addEventListener('input', (e) => {
-                state.tuftScale = parseFloat(e.target.value);
-                ui.lblTuftScale.textContent = `${state.tuftScale.toFixed(2)}x`;
-                syncTunnelGrounding();
-            });
-            ui.sliderTuftY.addEventListener('input', (e) => {
-                state.tuftYOffset = parseFloat(e.target.value);
-                ui.lblTuftY.textContent = state.tuftYOffset.toFixed(2);
-                syncTunnelGrounding();
-            });
-
-            // Individual Upload Slots for the 5 Archway Paint Passes
-            const uploadMap = [
-                ['uploadTrunkLight', 'trunkLight'],
-                ['uploadTrunkDark', 'trunkDark'],
-                ['uploadCanopy', 'canopy'],
-                ['uploadShadow', 'shadow'],
-                ['uploadInk', 'ink']
+            const FOREST_SPECS = [
+                { side: -1, xBase:  7.5, zFrac: 0.04, row: 0, rank:  0, sMult: 1.02 },
+                { side:  1, xBase:  7.8, zFrac: 0.12, row: 0, rank:  1, sMult: 0.96 },
+                { side: -1, xBase:  8.6, zFrac: 0.21, row: 0, rank:  2, sMult: 1.08 },
+                { side:  1, xBase:  7.4, zFrac: 0.29, row: 0, rank:  3, sMult: 1.04 },
+                { side: -1, xBase:  7.9, zFrac: 0.37, row: 0, rank:  4, sMult: 0.95 },
+                { side:  1, xBase:  8.8, zFrac: 0.46, row: 0, rank:  5, sMult: 1.10 },
+                { side: -1, xBase:  7.6, zFrac: 0.54, row: 0, rank:  6, sMult: 1.00 },
+                { side:  1, xBase:  8.2, zFrac: 0.62, row: 0, rank:  7, sMult: 0.98 },
+                { side: -1, xBase:  8.9, zFrac: 0.71, row: 0, rank:  8, sMult: 1.06 },
+                { side:  1, xBase:  7.5, zFrac: 0.79, row: 0, rank:  9, sMult: 1.03 },
+                { side: -1, xBase:  8.1, zFrac: 0.87, row: 0, rank: 10, sMult: 0.97 },
+                { side:  1, xBase:  8.5, zFrac: 0.95, row: 0, rank: 11, sMult: 1.05 },
+                { side: -1, xBase: 11.4, zFrac: 0.09, row: 1, rank: 12, sMult: 1.12 },
+                { side:  1, xBase: 11.8, zFrac: 0.23, row: 1, rank: 13, sMult: 1.08 },
+                { side: -1, xBase: 12.6, zFrac: 0.35, row: 1, rank: 14, sMult: 1.15 },
+                { side:  1, xBase: 11.2, zFrac: 0.49, row: 1, rank: 15, sMult: 1.06 },
+                { side: -1, xBase: 11.9, zFrac: 0.60, row: 1, rank: 16, sMult: 1.10 },
+                { side:  1, xBase: 12.8, zFrac: 0.74, row: 1, rank: 17, sMult: 1.16 },
+                { side: -1, xBase: 11.5, zFrac: 0.84, row: 1, rank: 18, sMult: 1.07 },
+                { side:  1, xBase: 12.2, zFrac: 0.93, row: 1, rank: 19, sMult: 1.12 }
             ];
-            uploadMap.forEach(([id, key]) => {
-                document.getElementById(id).addEventListener('change', (e) => {
-                    if (e.target.files && e.target.files[0]) loadFileIntoLayer(e.target.files[0], key);
-                    e.target.value = '';
-                });
-            });
 
-            // Reset to Default
-            ui.btnResetAssets.addEventListener('click', () => {
-                const fresh = generateFallbackLayers();
-                const mats = getAllArchMaterials();
-                const uniformMap = {
-                    trunkLight: 'uTrunkLightTex',
-                    trunkDark: 'uTrunkDarkTex',
-                    canopy: 'uCanopyTex',
-                    shadow: 'uShadowTex',
-                    ink: 'uInkTex'
-                };
-                LAYER_KEYS.forEach((k) => {
-                    layerCanvases[k] = fresh[k];
-                    if (layerTextures[k]) layerTextures[k].dispose();
-                    const tex = new THREE.CanvasTexture(fresh[k]);
-                    tex.minFilter = THREE.LinearFilter;
-                    tex.magFilter = THREE.LinearFilter;
-                    layerTextures[k] = tex;
-                    mats.forEach((m) => { m.uniforms[uniformMap[k]].value = tex; });
-                    document.getElementById(THUMB_IDS[k][1]).textContent = 'Default Procedural';
-                });
-                if (trunkFlowTexture) trunkFlowTexture.dispose();
-                if (inkFlowTexture) inkFlowTexture.dispose();
-                trunkFlowTexture = computeGeodesicFlowTexture(layerCanvases.trunkLight, 1);
-                inkFlowTexture = computeGeodesicFlowTexture(layerCanvases.ink, 2);
-                mats.forEach((m) => {
-                    m.uniforms.uTrunkFlowTex.value = trunkFlowTexture;
-                    m.uniforms.uInkFlowTex.value = inkFlowTexture;
-                });
+            for (let i = 0; i < FOREST_COUNT; i++) {
+                const spSpec = FOREST_SPECS[i];
+                const spriteIdx = i % forestSprites.length;
+                const sprite = forestSprites[spriteIdx];
+                const lateralDepth = spSpec.row === 0 ? 0.28 : 0.85;
+                const mat = makeForestMaterial(i * 2.17 + 0.5, sprite.tex, sprite.soilAnchorV, lateralDepth);
+                const mesh = new THREE.Mesh(forestTreeGeo, mat);
+                const zPos = TUNNEL_FAR_Z + spSpec.zFrac * TUNNEL_DEPTH;
+                const flip = (i % 3 === 1) ? -1 : 1;
+                mesh.position.set(spSpec.side * spSpec.xBase, 0, zPos);
+                tunnelGroup.add(mesh);
 
-                horizonCanvas = generateFallbackHorizon();
-                horizonMetrics = measureHorizonMetrics(horizonCanvas);
-                horizonMesh.position.y = getHorizonBaseY() + state.horizonY;
-                syncHorizonUniforms();
-                if (horizonTexture) horizonTexture.dispose();
-                horizonTexture = new THREE.CanvasTexture(horizonCanvas);
-                horizonTexture.minFilter = THREE.LinearFilter;
-                horizonTexture.magFilter = THREE.LinearFilter;
-                horizonMat.uniforms.uHorizonTex.value = horizonTexture;
-                ui.tagHorizon.textContent = 'Default Misty Horizon';
+                const shadowMat = makeShadowMaterial(spSpec.row === 0 ? 0.58 : 0.36);
+                const shadow = new THREE.Mesh(forestShadowGeo, shadowMat);
+                shadow.rotation.x = -Math.PI / 2;
+                tunnelGroup.add(shadow);
 
-                pathwayCanvas = prepareSeamlessTopDownTile(generateFallbackPathway());
-                if (pathwayTexture) pathwayTexture.dispose();
-                pathwayTexture = configurePathwayTexture(new THREE.CanvasTexture(pathwayCanvas));
-                groundMat.uniforms.uPathTex.value = pathwayTexture;
-                ui.tagPathway.textContent = 'Default Top-Down Tile';
-
-                buildTuftSprites(generateFallbackTufts());
-                archMetrics = measureRootMetrics(layerCanvases.trunkLight);
-                syncTunnelGrounding();
-                ui.tagTufts.textContent = 'Default Procedural (5)';
-
-                refreshThumbnails();
-                ui.statusSubtitle.textContent = 'Top-Down Pathway + Grounded Tufts • Drop 5 layers + center + pathway + tufts';
-            });
-
-            // Visibility Checkboxes
-            [
-                ['visTrunkLight', 'uVisTrunkLight'],
-                ['visTrunkDark', 'uVisTrunkDark'],
-                ['visCanopy', 'uVisCanopy'],
-                ['visShadow', 'uVisShadow'],
-                ['visInk', 'uVisInk']
-            ].forEach(([id, uName]) => {
-                document.getElementById(id).addEventListener('change', (e) => {
-                    const v = e.target.checked ? 1.0 : 0.0;
-                    getAllArchMaterials().forEach((m) => { m.uniforms[uName].value = v; });
-                });
-            });
-
-            // Per-Layer Opacity Sliders
-            [
-                ['opTrunkLight', 'lblOpTrunkLight', 'uOpTrunkLight'],
-                ['opTrunkDark', 'lblOpTrunkDark', 'uOpTrunkDark'],
-                ['opCanopy', 'lblOpCanopy', 'uOpCanopy'],
-                ['opShadow', 'lblOpShadow', 'uOpShadow'],
-                ['opInk', 'lblOpInk', 'uOpInk']
-            ].forEach(([sliderId, lblId, uName]) => {
-                const slider = document.getElementById(sliderId);
-                const lbl = document.getElementById(lblId);
-                slider.addEventListener('input', (e) => {
-                    const v = parseFloat(e.target.value);
-                    lbl.textContent = `${Math.round(v * 100)}%`;
-                    getAllArchMaterials().forEach((m) => { m.uniforms[uName].value = v; });
-                });
-            });
-
-            // Collapsible Panel
-            ui.btnTogglePanel.addEventListener('click', () => {
-                const hidden = ui.controlPanel.classList.toggle('hidden');
-                ui.lblTogglePanel.textContent = hidden ? 'Show Controls' : 'Studio Controls';
-            });
-
-            // Mode Switcher
-            function setMode(mode) {
-                state.mode = mode;
-                const isStudio = mode === 'studio';
-                ui.btnModeStudio.classList.toggle('btn-active', isStudio);
-                ui.btnModeTunnel.classList.toggle('btn-active', !isStudio);
-                studioGroup.visible = isStudio;
-                tunnelGroup.visible = !isStudio;
-                ui.studioBottomBar.classList.toggle('hidden', !isStudio);
-                ui.tunnelBottomBar.classList.toggle('hidden', isStudio);
-                ui.tunnelBottomBar.classList.toggle('flex', !isStudio);
-                ui.tunnelOptionsBlock.classList.toggle('hidden', isStudio);
-                ui.tunnelOptionsBlock.classList.toggle('flex', !isStudio);
-                camera.position.set(0, 0, isStudio ? 11.5 : 4.2);
-                camera.lookAt(0, isStudio ? 0.35 : 0.15, -10);
-            }
-            ui.btnModeStudio.addEventListener('click', () => setMode('studio'));
-            ui.btnModeTunnel.addEventListener('click', () => setMode('tunnel'));
-
-            // Blend Mode Toggle
-            function setBlendMode(modeVal) {
-                state.blendMode = modeVal;
-                ui.btnBlendGlaze.classList.toggle('btn-active', modeVal < 0.5);
-                ui.btnBlendMultiply.classList.toggle('btn-active', modeVal >= 0.5);
-                getAllArchMaterials().forEach((m) => { m.uniforms.uBlendMode.value = modeVal; });
-            }
-            ui.btnBlendGlaze.addEventListener('click', () => setBlendMode(0.0));
-            ui.btnBlendMultiply.addEventListener('click', () => setBlendMode(1.0));
-
-            // Ink First / Ink Last
-            function setInkFirst(val) {
-                state.inkFirst = val;
-                ui.btnInkFirst.classList.toggle('btn-active', val);
-                ui.btnInkLast.classList.toggle('btn-active', !val);
-                getAllArchMaterials().forEach((m) => { m.uniforms.uInkFirst.value = val ? 1.0 : 0.0; });
-                updateGanttChoreography();
-            }
-            ui.btnInkFirst.addEventListener('click', () => setInkFirst(true));
-            ui.btnInkLast.addEventListener('click', () => setInkFirst(false));
-
-            // Sliders
-            ui.sliderGlazeDelay.addEventListener('input', (e) => {
-                state.glazeDelay = parseFloat(e.target.value);
-                ui.lblGlazeDelay.textContent = `+${Math.round(state.glazeDelay * 100)}%`;
-                getAllArchMaterials().forEach((m) => { m.uniforms.uGlazeDelay.value = state.glazeDelay; });
-                updateGanttChoreography();
-            });
-            ui.sliderWetEdge.addEventListener('input', (e) => {
-                state.wetEdge = parseFloat(e.target.value);
-                ui.lblWetEdge.textContent = `${Math.round(state.wetEdge * 100)}%`;
-                horizonMat.uniforms.uWetEdgeIntensity.value = state.wetEdge;
-                getAllArchMaterials().forEach((m) => { m.uniforms.uWetEdgeIntensity.value = state.wetEdge; });
-            });
-            ui.sliderPaperGrain.addEventListener('input', (e) => {
-                state.paperGrain = parseFloat(e.target.value);
-                ui.lblPaperGrain.textContent = `${state.paperGrain.toFixed(1)}x`;
-                bgMat.uniforms.uPaperGrain.value = state.paperGrain;
-                horizonMat.uniforms.uPaperGrain.value = state.paperGrain;
-                groundMat.uniforms.uPaperGrain.value = state.paperGrain;
-                getAllArchMaterials().forEach((m) => { m.uniforms.uPaperGrain.value = state.paperGrain; });
-            });
-            ui.sliderDistanceMist.addEventListener('input', (e) => {
-                state.distanceMist = parseFloat(e.target.value);
-                ui.lblDistanceMist.textContent = `${Math.round(state.distanceMist * 100)}%`;
-                groundMat.uniforms.uDistanceMist.value = state.distanceMist;
-                getAllArchMaterials().forEach((m) => { m.uniforms.uDistanceMist.value = state.distanceMist; });
-                tunnelArches.forEach((ap) => {
-                    ap.tuftMatL.uniforms.uDistanceMist.value = state.distanceMist;
-                    ap.tuftMatR.uniforms.uDistanceMist.value = state.distanceMist;
-                });
-            });
-            ui.sliderSeamBlend.addEventListener('input', (e) => {
-                state.seamBlend = parseFloat(e.target.value);
-                ui.lblSeamBlend.textContent = `${Math.round(state.seamBlend * 100)}%`;
-                horizonMat.uniforms.uSeamBlend.value = state.seamBlend;
-                groundMat.uniforms.uSeamBlend.value = state.seamBlend;
-                getAllArchMaterials().forEach((m) => { m.uniforms.uSeamBlend.value = state.seamBlend; });
-                tunnelArches.forEach((ap) => {
-                    ap.shadowMat.uniforms.uSeamBlend.value = state.seamBlend;
-                    ap.tuftShadowMat.uniforms.uSeamBlend.value = state.seamBlend;
-                    ap.tuftMatL.uniforms.uSeamBlend.value = state.seamBlend;
-                    ap.tuftMatR.uniforms.uSeamBlend.value = state.seamBlend;
-                });
-            });
-            ui.sliderSpawnFade.addEventListener('input', (e) => {
-                state.spawnFade = parseFloat(e.target.value);
-                ui.lblSpawnFade.textContent = `${Math.round(state.spawnFade * 100)}%`;
-            });
-            ui.sliderClearingBlend.addEventListener('input', (e) => {
-                state.clearingBlend = parseFloat(e.target.value);
-                ui.lblClearingBlend.textContent = `${Math.round(state.clearingBlend * 100)}%`;
-                syncHorizonUniforms();
-            });
-            ui.sliderClearingDepth.addEventListener('input', (e) => {
-                state.clearingDepth = parseFloat(e.target.value);
-                ui.lblClearingDepth.textContent = state.clearingDepth.toFixed(3);
-                syncHorizonUniforms();
-            });
-            ui.sliderHorizonScale.addEventListener('input', (e) => {
-                state.horizonScale = parseFloat(e.target.value);
-                ui.lblHorizonScale.textContent = `${state.horizonScale.toFixed(2)}x`;
-                horizonMesh.scale.set(state.horizonScale, state.horizonScale, 1);
-                horizonMesh.position.y = getHorizonBaseY() + state.horizonY;
-                syncHorizonUniforms();
-            });
-            ui.sliderHorizonY.addEventListener('input', (e) => {
-                state.horizonY = parseFloat(e.target.value);
-                ui.lblHorizonY.textContent = state.horizonY.toFixed(1);
-                horizonMesh.position.y = getHorizonBaseY() + state.horizonY;
-            });
-            ui.chkShowGround.addEventListener('change', (e) => {
-                state.showGround = e.target.checked;
-                ui.visPathway.checked = state.showGround;
-                groundMesh.visible = state.showGround;
-                syncHorizonUniforms();
-            });
-            ui.sliderPaintSpeed.addEventListener('input', (e) => {
-                state.paintSpeed = parseFloat(e.target.value);
-                ui.lblPaintSpeed.textContent = `${state.paintSpeed.toFixed(1)}x`;
-            });
-            ui.sliderWalkSpeed.addEventListener('input', (e) => {
-                state.walkSpeed = parseFloat(e.target.value);
-                ui.lblWalkSpeed.textContent = `${state.walkSpeed.toFixed(1)}x`;
-            });
-
-            ui.chkDebugFlow.addEventListener('change', (e) => {
-                state.debugFlow = e.target.checked;
-                const v = state.debugFlow ? 1.0 : 0.0;
-                getAllArchMaterials().forEach((m) => { m.uniforms.uDebugFlow.value = v; });
-            });
-
-            ui.chkOcclusion.addEventListener('change', (e) => {
-                state.occlusion = e.target.checked;
-                tunnelArches.forEach((ap) => {
-                    ap.mat.uniforms.uOcclusionMode.value = state.occlusion ? 1.0 : 0.0;
-                    ap.mat.needsUpdate = true;
-                });
-            });
-
-            // Studio Playback Controls
-            function syncPlayPauseUI() {
-                ui.iconPause.classList.toggle('hidden', !state.playing);
-                ui.iconPlay.classList.toggle('hidden', state.playing);
-            }
-            ui.btnPlayPause.addEventListener('click', () => {
-                state.playing = !state.playing;
-                if (state.playing && state.timeline >= 0.999) state.timeline = 0.0;
-                syncPlayPauseUI();
-            });
-            ui.btnReplayStudio.addEventListener('click', () => {
-                state.timeline = 0.0;
-                state.playing = true;
-                syncPlayPauseUI();
-            });
-            ui.btnLoopStudio.addEventListener('click', () => {
-                state.loop = !state.loop;
-                ui.btnLoopStudio.classList.toggle('btn-active', state.loop);
-            });
-            ui.timelineSlider.addEventListener('input', (e) => {
-                state.timeline = parseFloat(e.target.value);
-                state.playing = false;
-                syncPlayPauseUI();
-            });
-
-            // Tunnel Walk & Auto-Walk Controls
-            function setAutoWalk(val) {
-                state.autoWalk = val;
-                ui.chkAutoWalk.checked = val;
-                ui.btnAutoBottom.classList.toggle('btn-active', val);
-            }
-            ui.chkAutoWalk.addEventListener('change', (e) => setAutoWalk(e.target.checked));
-            ui.btnAutoBottom.addEventListener('click', () => setAutoWalk(!state.autoWalk));
-
-            ['mousedown', 'touchstart'].forEach((ev) => {
-                ui.btnWalkHold.addEventListener(ev, (e) => { e.preventDefault(); state.holdWalk = true; });
-            });
-            ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((ev) => {
-                ui.btnWalkHold.addEventListener(ev, () => { state.holdWalk = false; });
-            });
-
-            function replayTunnelIntro() {
-                state.horizonBloom = 0.0;
-                tunnelArches.forEach((ap, i) => {
-                    ap.mesh.position.z = TUNNEL_FAR_Z + i * TUNNEL_SPACING;
+                forestTrees.push({
+                    mesh, mat, shadow, shadowMat,
+                    spriteIdx, flip,
+                    side: spSpec.side,
+                    xBase: spSpec.xBase,
+                    zFrac: spSpec.zFrac,
+                    row: spSpec.row,
+                    rank: spSpec.rank,
+                    sMult: spSpec.sMult
                 });
             }
 
-            ui.btnReplayTunnel.addEventListener('click', replayTunnelIntro);
-            ui.btnReplayIntroTop.addEventListener('click', () => {
-                if (state.mode === 'studio') {
-                    state.timeline = 0.0;
-                    state.playing = true;
-                    syncPlayPauseUI();
-                } else {
-                    replayTunnelIntro();
-                }
-            });
+            function syncForestGrounding() {
+                const activeCount = Math.round(state.forestDensity * FOREST_COUNT);
+                forestTrees.forEach((ft) => {
+                    const sp = forestSprites[ft.spriteIdx % forestSprites.length];
+                    const h = 7.4 * ft.sMult * state.forestScale;
+                    const w = h * Math.min(1.25, sp.aspect);
+                    const isActive = state.forestVisible && (ft.rank < activeCount);
 
-            // Drag-to-walk on canvas in Tunnel mode
-            renderer.domElement.addEventListener('pointerdown', (e) => {
-                if (state.mode === 'tunnel') {
-                    state.dragWalking = true;
-                    state.dragLastY = e.clientY;
-                }
-            });
-            window.addEventListener('pointermove', (e) => {
-                if (state.dragWalking && state.mode === 'tunnel') {
-                    const dy = e.clientY - state.dragLastY;
-                    state.dragLastY = e.clientY;
-                    state.walkOffset += dy * 0.04;
-                    tunnelArches.forEach((ap) => { ap.mesh.position.z += dy * 0.04; });
-                }
-            });
-            window.addEventListener('pointerup', () => { state.dragWalking = false; });
+                    ft.mesh.visible = isActive;
+                    ft.shadow.visible = isActive;
+                    ft.mesh.scale.set(ft.flip * w, h, 1);
+                    ft.mesh.position.x = ft.side * ft.xBase;
+                    ft.mesh.position.y = (GROUND_Y - 0.04) + (0.5 - sp.soilAnchorV) * h;
 
-            // Keyboard, Scroll & Mouse Parallax
-            window.addEventListener('keydown', (e) => {
-                if (e.code === 'Space' && state.mode === 'studio') {
-                    e.preventDefault();
-                    state.playing = !state.playing;
-                    if (state.playing && state.timeline >= 0.999) state.timeline = 0.0;
-                    syncPlayPauseUI();
-                }
-                if (e.code === 'KeyW' || e.code === 'ArrowUp') state.keyWalk = true;
-            });
-            window.addEventListener('keyup', (e) => {
-                if (e.code === 'KeyW' || e.code === 'ArrowUp') state.keyWalk = false;
-            });
-            window.addEventListener('wheel', (e) => {
-                if (state.mode === 'tunnel') {
-                    const dz = e.deltaY * 0.008;
-                    state.walkOffset += dz;
-                    tunnelArches.forEach((ap) => { ap.mesh.position.z += dz; });
-                }
-            }, { passive: true });
-            window.addEventListener('mousemove', (e) => {
-                state.mouseX = (e.clientX / window.innerWidth - 0.5) * 2.0;
-                state.mouseY = (e.clientY / window.innerHeight - 0.5) * 2.0;
-            });
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            });
+                    ft.mat.uniforms.uTreeTex.value = sp.tex;
+                    ft.mat.uniforms.uSoilAnchorV.value = sp.soilAnchorV;
+
+                    const sx = 0.82 * ft.sMult * state.forestScale;
+                    ft.shadow.position.set(ft.mesh.position.x, GROUND_Y + 0.012, ft.mesh.position.z - 0.02);
+                    ft.shadow.scale.set(sx, sx * 0.85, 1);
+                });
+            }
+            syncForestGrounding();
 
             // =====================================================================
-            // 7. ANIMATION LOOP
+            // 5B. SWIRLING 3D OAK LEAVES (28 LIGHTWEIGHT QUADS WITH DISTANCE LOD)
             // =====================================================================
-            let lastTime = performance.now();
+            const LEAF_COUNT = 28;
+            const LEAF_FAR_Z = -37.0;
+            const LEAF_NEAR_Z = 3.6; // Travels smoothly right past camera lens
+            const LEAF_DEPTH = LEAF_NEAR_Z - LEAF_FAR_Z;
+            const leafGeo = new THREE.PlaneGeometry(1.0, 1.0, 2, 2); // 2x2 lets vertex bend flutter cleanly
+            const swirlingLeaves = [];
 
-            function animate(now) {
-                requestAnimationFrame(animate);
-                // COOLING FIX: skip frames to stay at TARGET_FPS
-                if (now - lastTime < FRAME_MS) return;
-                const dt = Math.min(0.05, (now - lastTime) * 0.001);
-                lastTime = now;
+            const CELL_OFFSETS = [
+                new THREE.Vector2(0.0, 0.5), // Top-left in canvas (WebGL V flipped)
+                new THREE.Vector2(0.5, 0.5),
+                new THREE.Vector2(0.0, 0.0),
+                new THREE.Vector2(0.5, 0.0)
+            ];
 
-                if (state.mode === 'studio') {
-                    if (state.playing) {
-                        state.timeline += dt * 0.14 * state.paintSpeed;
-                        if (state.timeline >= 1.0) {
-                            if (state.loop) {
-                                state.timeline = 0.0;
-                            } else {
-                                state.timeline = 1.0;
-                                state.playing = false;
-                                syncPlayPauseUI();
-                            }
-                        }
-                    }
-                    studioMat.uniforms.uTimeProgress.value = state.timeline;
-                    ui.timelineSlider.value = state.timeline.toFixed(3);
-                    ui.lblTimeline.textContent = `${Math.round(state.timeline * 100)}%`;
-                    ui.ganttPlayhead.style.left = `${(state.timeline * 100).toFixed(2)}%`;
-
-                    // Subtle studio camera breathing
-                    camera.position.x += (state.mouseX * 0.25 - camera.position.x) * 0.05;
-                    camera.position.y += (-state.mouseY * 0.18 - camera.position.y) * 0.05;
-                    camera.lookAt(0, 0.35, 0);
-                } else {
-                    // 2.5D Forest Tunnel Walk + Pinned Horizon Intro Bloom
-                    if (state.horizonBloom < 1.0) {
-                        state.horizonBloom = Math.min(1.0, state.horizonBloom + dt * 0.42 * state.paintSpeed);
-                    }
-                    horizonMat.uniforms.uBloomProgress.value = state.horizonBloom;
-                    groundMat.uniforms.uBloomProgress.value = state.horizonBloom;
-                    // Keep horizon root baseline glued directly to GROUND_Y (zero vertical gap on mouse movement)
-                    horizonMesh.position.x = -state.mouseX * 0.25;
-                    horizonMesh.position.y = getHorizonBaseY() + state.horizonY;
-                    horizonMat.uniforms.uHorizonOffsetX.value = horizonMesh.position.x;
-
-                    const moving = state.autoWalk || state.holdWalk || state.keyWalk;
-                    const speed = moving ? (state.holdWalk || state.keyWalk ? 5.2 : 2.3) * state.walkSpeed : 0.0;
-                    state.walkOffset += speed * dt;
-                    groundMat.uniforms.uWalkOffset.value = state.walkOffset;
-
-                    const timeSec = now * 0.001;
-                    tunnelArches.forEach((ap) => {
-                        ap.mesh.position.z += speed * dt;
-                        // Wrap receding archways seamlessly for an endless forest walk
-                        if (ap.mesh.position.z > TUNNEL_NEAR_Z) {
-                            ap.mesh.position.z -= TUNNEL_DEPTH;
-                        } else if (ap.mesh.position.z < TUNNEL_FAR_Z) {
-                            ap.mesh.position.z += TUNNEL_DEPTH;
-                        }
-                        // Sync grounded contact shadows & foreground grass tufts tightly to the arch Z
-                        const archZ = ap.mesh.position.z;
-                        const baseOrder = Math.round((archZ - TUNNEL_FAR_Z) * 10);
-                        ap.mesh.renderOrder = baseOrder;
-
-                        if (state.tuftInFront) {
-                            ap.shadowL.position.z = archZ - 0.03;
-                            ap.shadowR.position.z = archZ - 0.03;
-                            ap.tuftShadowL.position.z = archZ + 0.025;
-                            ap.tuftShadowR.position.z = archZ + 0.025;
-                            ap.tuftL.position.z = archZ + 0.04;
-                            ap.tuftR.position.z = archZ + 0.04;
-
-                            ap.shadowL.renderOrder = baseOrder - 2;
-                            ap.shadowR.renderOrder = baseOrder - 2;
-                            ap.tuftShadowL.renderOrder = baseOrder + 1;
-                            ap.tuftShadowR.renderOrder = baseOrder + 1;
-                            ap.tuftL.renderOrder = baseOrder + 2;
-                            ap.tuftR.renderOrder = baseOrder + 2;
-                        } else {
-                            // Draw tufts & tuft shadows strictly behind their own trunk so bark stays unobstructed
-                            ap.shadowL.position.z = archZ - 0.03;
-                            ap.shadowR.position.z = archZ - 0.03;
-                            ap.tuftShadowL.position.z = archZ - 0.025;
-                            ap.tuftShadowR.position.z = archZ - 0.025;
-                            ap.tuftL.position.z = archZ - 0.015;
-                            ap.tuftR.position.z = archZ - 0.015;
-
-                            ap.shadowL.renderOrder = baseOrder - 3;
-                            ap.shadowR.renderOrder = baseOrder - 3;
-                            ap.tuftShadowL.renderOrder = baseOrder - 2;
-                            ap.tuftShadowR.renderOrder = baseOrder - 2;
-                            ap.tuftL.renderOrder = baseOrder - 1;
-                            ap.tuftR.renderOrder = baseOrder - 1;
-                        }
-
-                        const normDist = (archZ - TUNNEL_FAR_Z) / TUNNEL_DEPTH;
-                        const progress = Math.max(0.0, Math.min(1.0, normDist * 0.90 + 0.16));
-                        ap.mat.uniforms.uTimeProgress.value = progress;
-
-                        const fadeSpan = Math.max(0.01, state.spawnFade * 0.22);
-                        const ft = Math.max(0.0, Math.min(1.0, normDist / fadeSpan));
-                        const spawnAlpha = state.spawnFade <= 0.001 ? 1.0 : (ft * ft * (3.0 - 2.0 * ft));
-                        ap.mat.uniforms.uSpawnAlpha.value = spawnAlpha;
-
-                        ap.shadowMat.uniforms.uSpawnAlpha.value = spawnAlpha;
-                        ap.shadowMat.uniforms.uBloomProgress.value = state.horizonBloom;
-                        ap.tuftShadowMat.uniforms.uSpawnAlpha.value = spawnAlpha;
-                        ap.tuftShadowMat.uniforms.uBloomProgress.value = state.horizonBloom;
-
-                        ap.tuftMatL.uniforms.uSpawnAlpha.value = spawnAlpha;
-                        ap.tuftMatL.uniforms.uBloomProgress.value = state.horizonBloom;
-                        ap.tuftMatL.uniforms.uTime.value = timeSec;
-
-                        ap.tuftMatR.uniforms.uSpawnAlpha.value = spawnAlpha;
-                        ap.tuftMatR.uniforms.uBloomProgress.value = state.horizonBloom;
-                        ap.tuftMatR.uniforms.uTime.value = timeSec;
-                    });
-
-                    camera.position.x += (state.mouseX * 0.75 - camera.position.x) * 0.06;
-                    camera.position.y += (-state.mouseY * 0.45 - camera.position.y) * 0.06;
-                    camera.lookAt(0, 0.15, -18);
-                }
-
-                renderer.render(scene, camera);
-            }
-
-            window.onload = function () {
-                lastTime = performance.now();
-                requestAnimationFrame(animate);
-            };
-        })();
-    </script>
-</body>
-</html>
+            function makeLeafMaterial(variantIdx
