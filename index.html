@@ -138,7 +138,7 @@
                     5-Pass Watercolor Archway &amp; Horizon Tunnel
                 </h1>
                 <span id="statusSubtitle" class="text-[10px] text-[#6e523c]/85">
-                    Pinned Horizon + 5-Pass Tunnel • Drop your 5 layers + center.png anytime
+                    Top-Down Pathway + Grounded Tufts • Drop 5 layers + center + pathway + tufts
                 </span>
             </div>
             <div class="flex items-center gap-1 p-1 rounded-xl bg-[#e8dfd0]/80 border border-[#6e523c]/15">
@@ -183,30 +183,70 @@
                     <svg class="w-5 h-5 text-[#5b7f52]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
                     </svg>
-                    <span class="text-xs font-medium text-[#3d3128]">Drop all 5 layers + center.png here</span>
-                    <span class="text-[10px] text-[#6e523c]/80">Auto-matches center/horizon &amp; 5 pass keywords</span>
+                    <span class="text-xs font-medium text-[#3d3128]">Drop 5 layers + center + pathway + tufts</span>
+                    <span class="text-[10px] text-[#6e523c]/80">Auto-matches horizon, pathway tile, grass tufts &amp; 5 passes</span>
                     <input id="multiFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden">
                 </label>
 
-                <!-- 6 Individual Layer Cards (Pinned Horizon + 5 Passes) -->
+                <!-- 8 Individual Layer Cards (Horizon + Top-Down Pathway + Grass Tufts + 5 Passes) -->
                 <div class="flex flex-col gap-1.5">
-                    <!-- 0: Pinned Horizon (center.png) -->
-                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#e7ede4]/85 border border-[#5b7f52]/25">
+                    <!-- 0: Pinned Vanishing-Point Horizon (center.png) -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#e7ede6]/90 border border-[#5b7f52]/30">
                         <div class="flex items-center gap-1.5">
                             <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
-                                <img id="thumbHorizon" alt="0 Pinned Horizon" class="w-10 h-6 object-cover rounded-md bg-white border border-[#5b7f52]/30 shrink-0">
+                                <img id="thumbHorizon" alt="0 Pinned Horizon" class="w-10 h-6 object-cover rounded-md bg-white border border-[#5b7f52]/35 shrink-0">
                                 <div class="flex flex-col min-w-0 flex-1">
-                                    <span class="text-[11px] font-medium truncate">0. Pinned Horizon (center.png)</span>
-                                    <span id="tagHorizon" class="text-[9px] text-[#4e6b46] truncate">Default Misty Horizon</span>
+                                    <span class="text-[11px] font-medium truncate">0. Pinned Horizon</span>
+                                    <span id="tagHorizon" class="text-[9px] text-[#4b683b] truncate">Default Misty Horizon</span>
                                 </div>
                                 <input id="uploadHorizon" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
                             </label>
                             <input id="visHorizon" type="checkbox" checked title="Show Horizon" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
                         </div>
                         <div class="flex items-center gap-2 px-1">
-                            <span class="text-[9px] uppercase tracking-wide text-[#4e6b46]/85">Opacity</span>
+                            <span class="text-[9px] uppercase tracking-wide text-[#4b683b]/85">Opacity</span>
                             <input id="opHorizon" type="range" min="0" max="1" step="0.01" value="0.95" class="wc-slider flex-1">
-                            <span id="lblOpHorizon" class="text-[10px] font-medium text-[#4e6b46] w-7 text-right tabular-nums">95%</span>
+                            <span id="lblOpHorizon" class="text-[10px] font-medium text-[#4b683b] w-7 text-right tabular-nums">95%</span>
+                        </div>
+                    </div>
+
+                    <!-- 0B: Seamless Top-Down Pathway Tile -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#f1eadc]/90 border border-[#b5925d]/30">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbPathway" alt="0B Top-Down Pathway" class="w-10 h-6 object-cover rounded-md bg-white border border-[#b5925d]/35 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">0B. Top-Down Pathway</span>
+                                    <span id="tagPathway" class="text-[9px] text-[#7a5d34] truncate">Default Top-Down Tile</span>
+                                </div>
+                                <input id="uploadPathway" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visPathway" type="checkbox" checked title="Show Pathway" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#7a5d34]/85">Opacity</span>
+                            <input id="opPathway" type="range" min="0" max="1" step="0.01" value="0.96" class="wc-slider flex-1">
+                            <span id="lblOpPathway" class="text-[10px] font-medium text-[#7a5d34] w-7 text-right tabular-nums">96%</span>
+                        </div>
+                    </div>
+
+                    <!-- 0C: Foreground Grass Tufts Sprite Sheet -->
+                    <div class="flex flex-col gap-1 p-1.5 rounded-xl bg-[#e9efe1]/90 border border-[#6a8754]/30">
+                        <div class="flex items-center gap-1.5">
+                            <label class="btn-soft flex items-center gap-2 flex-1 min-w-0 cursor-pointer">
+                                <img id="thumbTufts" alt="0C Grass Tufts" class="w-10 h-6 object-contain rounded-md bg-white border border-[#6a8754]/35 shrink-0">
+                                <div class="flex flex-col min-w-0 flex-1">
+                                    <span class="text-[11px] font-medium truncate">0C. Root Grass Tufts</span>
+                                    <span id="tagTufts" class="text-[9px] text-[#4b683b] truncate">Default Procedural (5)</span>
+                                </div>
+                                <input id="uploadTufts" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                            </label>
+                            <input id="visTufts" type="checkbox" checked title="Show Grass Tufts" class="accent-[#5b7f52] w-3.5 h-3.5 mr-1 cursor-pointer shrink-0">
+                        </div>
+                        <div class="flex items-center gap-2 px-1">
+                            <span class="text-[9px] uppercase tracking-wide text-[#4b683b]/85">Opacity</span>
+                            <input id="opTufts" type="range" min="0" max="1" step="0.01" value="0.96" class="wc-slider flex-1">
+                            <span id="lblOpTufts" class="text-[10px] font-medium text-[#4b683b] w-7 text-right tabular-nums">96%</span>
                         </div>
                     </div>
 
@@ -414,23 +454,63 @@
                 <div class="flex flex-col gap-1">
                     <div class="flex justify-between text-xs text-[#6e523c]">
                         <span>Horizon Scale</span>
-                        <span id="lblHorizonScale" class="font-medium tabular-nums">1.38x</span>
+                        <span id="lblHorizonScale" class="font-medium tabular-nums">1.18x</span>
                     </div>
-                    <input id="sliderHorizonScale" type="range" min="0.5" max="2.6" step="0.02" value="1.38" class="wc-slider w-full">
+                    <input id="sliderHorizonScale" type="range" min="0.5" max="2.6" step="0.02" value="1.18" class="wc-slider w-full">
                 </div>
 
                 <div class="flex flex-col gap-1">
                     <div class="flex justify-between text-xs text-[#6e523c]">
-                        <span>Horizon Y-Offset</span>
-                        <span id="lblHorizonY" class="font-medium tabular-nums">5.8</span>
+                        <span>Horizon Y-Nudge</span>
+                        <span id="lblHorizonY" class="font-medium tabular-nums">0.0</span>
                     </div>
-                    <input id="sliderHorizonY" type="range" min="-6.0" max="14.0" step="0.2" value="5.8" class="wc-slider w-full">
+                    <input id="sliderHorizonY" type="range" min="-5.0" max="5.0" step="0.1" value="0.0" class="wc-slider w-full">
                 </div>
 
                 <label class="flex items-center justify-between gap-2 cursor-pointer text-xs">
-                    <span class="font-medium">Watercolor Forest Floor</span>
+                    <span class="font-medium">Show Pathway Floor</span>
                     <input id="chkShowGround" type="checkbox" checked class="accent-[#5b7f52] w-4 h-4 cursor-pointer">
                 </label>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Path Width</span>
+                        <span id="lblPathWidth" class="font-medium tabular-nums">1.00x</span>
+                    </div>
+                    <input id="sliderPathWidth" type="range" min="0.55" max="1.80" step="0.02" value="1.00" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Path Tile Length</span>
+                        <span id="lblPathTileLen" class="font-medium tabular-nums">18.0</span>
+                    </div>
+                    <input id="sliderPathTileLen" type="range" min="8.0" max="32.0" step="0.5" value="18.0" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Root Contact Shadow</span>
+                        <span id="lblContactShadow" class="font-medium tabular-nums">58%</span>
+                    </div>
+                    <input id="sliderContactShadow" type="range" min="0.0" max="1.0" step="0.02" value="0.58" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Grass Tuft Scale</span>
+                        <span id="lblTuftScale" class="font-medium tabular-nums">0.92x</span>
+                    </div>
+                    <input id="sliderTuftScale" type="range" min="0.4" max="1.8" step="0.05" value="0.92" class="wc-slider w-full">
+                </div>
+
+                <div class="flex flex-col gap-1">
+                    <div class="flex justify-between text-xs text-[#6e523c]">
+                        <span>Tuft Root Y-Nudge</span>
+                        <span id="lblTuftY" class="font-medium tabular-nums">0.00</span>
+                    </div>
+                    <input id="sliderTuftY" type="range" min="-0.50" max="0.50" step="0.01" value="0.00" class="wc-slider w-full">
+                </div>
 
                 <label class="flex items-center justify-between gap-2 cursor-pointer text-xs">
                     <span class="font-medium">Auto-Walk Forward</span>
@@ -564,6 +644,10 @@
             const LAYER_KEYS = ['trunkLight', 'trunkDark', 'canopy', 'shadow', 'ink'];
             const BFS_W = 256;
             const BFS_H = 144;
+            const GROUND_Y = -2.92;
+            const ARCH_W = 13.5;
+            const ARCH_H = 7.6;
+            const PATH_BASE_WORLD_W = 19.0;
 
             const state = {
                 mode: 'tunnel', // 'tunnel' | 'studio'
@@ -586,13 +670,21 @@
                 dragLastY: 0,
                 walkOffset: 0.0,
                 showGround: true,
+                pathwayOpacity: 0.96,
+                pathWidth: 1.00,
+                pathTileLen: 18.0,
+                tuftsVisible: true,
+                tuftsOpacity: 0.96,
+                tuftScale: 0.92,
+                tuftYOffset: 0.00,
+                contactShadow: 0.58,
                 distanceMist: 0.65,
                 seamBlend: 0.82,
                 spawnFade: 0.78,
                 horizonVisible: true,
                 horizonOpacity: 0.95,
-                horizonScale: 1.38,
-                horizonY: 5.8,
+                horizonScale: 1.18,
+                horizonY: 0.0,
                 horizonBloom: 0.0,
                 mouseX: 0,
                 mouseY: 0,
@@ -603,16 +695,14 @@
             const layerCanvases = {};
             let horizonCanvas = null;
             let horizonTexture = null;
+            let pathwayCanvas = null;
+            let pathwayTexture = null;
+            let tuftSprites = []; // [{ canvas, tex, aspect }]
+            let archMetrics = { rootV: 0.11, leftRootV: 0.11, rightRootV: 0.11, leftRootU: 0.14, rightRootU: 0.86 };
+            let horizonRootV = 0.24;
             let trunkFlowTexture = null;
             let inkFlowTexture = null;
 
-            // =====================================================================
-            // 2. PROCEDURAL STORYBOOK ARCHWAY FALLBACK GENERATOR (1024 x 576)
-            //    Generates 5 aligned watercolor passes + Pinned Horizon on #FFFFFF
-            // =====================================================================
-            // 2. PROCEDURAL STORYBOOK ARCHWAY FALLBACK GENERATOR (1024 x 576)
-            //    Generates 5 aligned watercolor passes on pure #FFFFFF backgrounds
-            // =====================================================================
             function createCanvas(w, h) {
                 const c = document.createElement('canvas');
                 c.width = w;
@@ -621,6 +711,528 @@
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(0, 0, w, h);
                 return { c, ctx };
+            }
+
+            // Procedural 1024x1024 seamless top-down dirt pathway & wide lush meadow fallback
+            function generateFallbackPathway() {
+                const S = 1024;
+                const { c, ctx } = createCanvas(S, S);
+
+                // Warm lush yellow-green meadow base across entire square tile
+                ctx.fillStyle = '#d9de9e';
+                ctx.fillRect(0, 0, S, S);
+
+                // Layered horizontal meadow washes (periodic vertically so top & bottom tile cleanly)
+                const grassBlobs = [
+                    [0.09, 0.14, 0.16, 0.10, '#a2b77b', 0.68, 1.1],
+                    [0.14, 0.38, 0.15, 0.09, '#8fa675', 0.62, 2.3],
+                    [0.08, 0.64, 0.17, 0.11, '#a9bd79', 0.70, 3.4],
+                    [0.15, 0.88, 0.16, 0.10, '#7c9469', 0.64, 4.1],
+                    [0.91, 0.12, 0.16, 0.10, '#9eb379', 0.65, 5.2],
+                    [0.86, 0.34, 0.15, 0.09, '#8da473', 0.60, 6.1],
+                    [0.92, 0.58, 0.17, 0.11, '#b1c37f', 0.66, 7.2],
+                    [0.87, 0.84, 0.16, 0.10, '#80986b', 0.64, 8.0]
+                ];
+                grassBlobs.forEach(([fx, fy, frx, fry, col, a, s]) => {
+                    drawWatercolorBlob(ctx, fx * S, fy * S, frx * S, fry * S, col, a, s);
+                    drawWatercolorBlob(ctx, fx * S, (fy + 1) * S, frx * S, fry * S, col, a, s);
+                    drawWatercolorBlob(ctx, fx * S, (fy - 1) * S, frx * S, fry * S, col, a, s);
+                });
+
+                // Winding organic ochre dirt strip down the middle (exact periodic edges at y=0 and y=S)
+                const leftEdge = (v) => 0.25 + 0.028 * Math.sin(v * Math.PI * 2 + 0.4) + 0.015 * Math.cos(v * Math.PI * 4);
+                const rightEdge = (v) => 0.75 + 0.026 * Math.sin(v * Math.PI * 2 + 2.1) + 0.014 * Math.cos(v * Math.PI * 4 + 1.0);
+
+                ctx.save();
+                ctx.beginPath();
+                const steps = 64;
+                for (let i = 0; i <= steps; i++) {
+                    const v = i / steps;
+                    const x = leftEdge(v) * S;
+                    const y = v * S;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                for (let i = steps; i >= 0; i--) {
+                    const v = i / steps;
+                    ctx.lineTo(rightEdge(v) * S, v * S);
+                }
+                ctx.closePath();
+                ctx.fillStyle = '#f2dfb8';
+                ctx.fill();
+                ctx.clip();
+
+                // Soft ochre & warm tan watercolor puddles inside dirt lane
+                const puddles = [
+                    [0.37, 0.22, 0.13, 0.07, '#d6ab79', 0.56, 1.8],
+                    [0.64, 0.45, 0.14, 0.08, '#cca06e', 0.52, 3.2],
+                    [0.35, 0.72, 0.15, 0.09, '#d8b080', 0.54, 4.7],
+                    [0.63, 0.88, 0.13, 0.07, '#d0a372', 0.52, 5.9],
+                    [0.50, 0.10, 0.10, 0.06, '#e6c89a', 0.42, 7.1],
+                    [0.52, 0.56, 0.11, 0.06, '#e8cb9e', 0.40, 8.4]
+                ];
+                puddles.forEach(([fx, fy, frx, fry, col, a, s]) => {
+                    drawWatercolorBlob(ctx, fx * S, fy * S, frx * S, fry * S, col, a, s);
+                    drawWatercolorBlob(ctx, fx * S, (fy - 1) * S, frx * S, fry * S, col, a, s);
+                    drawWatercolorBlob(ctx, fx * S, (fy + 1) * S, frx * S, fry * S, col, a, s);
+                });
+                ctx.restore();
+
+                // Crisp ink border grass tufts & small outlined dirt pebbles
+                ctx.save();
+                ctx.strokeStyle = 'rgba(56, 46, 36, 0.68)';
+                ctx.lineWidth = 2.0;
+                ctx.lineCap = 'round';
+                for (let i = 0; i < 16; i++) {
+                    const v = (i + 0.35) / 16;
+                    const y = v * S;
+                    const lx = leftEdge(v) * S;
+                    const rx = rightEdge(v) * S;
+
+                    // Small ink tuft markers hugging both dirt edges
+                    for (const [bx, dir] of [[lx, -1], [rx, 1]]) {
+                        if (i % 2 === 0) {
+                            drawWatercolorBlob(ctx, bx + dir * 24, y, 40, 22, '#7d9763', 0.42, i * 1.9);
+                            for (let k = 0; k < 4; k++) {
+                                const ox = bx + dir * (4 + k * 7);
+                                ctx.beginPath();
+                                ctx.moveTo(ox, y + 6);
+                                ctx.quadraticCurveTo(ox + dir * 5, y - 10, ox + dir * (8 + k * 4), y - (18 + (k % 2) * 10));
+                                ctx.stroke();
+                            }
+                        }
+                    }
+
+                    // Crisp small pebbles along path shoulders
+                    const px = (i % 2 === 0 ? lx + 38 + (i % 3) * 26 : rx - 40 - (i % 3) * 24);
+                    const prx = 7 + (i % 3) * 3;
+                    const pry = 4.5 + (i % 2) * 2;
+                    ctx.fillStyle = i % 3 === 0 ? '#cfc0a6' : '#dfd2bc';
+                    ctx.beginPath();
+                    ctx.ellipse(px, y, prx, pry, (i % 5 - 2) * 0.25, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                return c;
+            }
+
+            // Generates 5 crisp watercolor grass-tuft & pebble sprites matching the storybook sheet
+            function generateFallbackTufts() {
+                const specs = [
+                    { w: 260, h: 170, blades: 11, stones: 3, seed: 11 },
+                    { w: 230, h: 165, blades: 9,  stones: 2, seed: 29 },
+                    { w: 250, h: 155, blades: 10, stones: 3, seed: 47 },
+                    { w: 270, h: 180, blades: 12, stones: 3, seed: 71 },
+                    { w: 300, h: 165, blades: 13, stones: 4, seed: 97 }
+                ];
+
+                return specs.map((sp) => {
+                    const c = document.createElement('canvas');
+                    c.width = sp.w;
+                    c.height = sp.h;
+                    const ctx = c.getContext('2d');
+                    const baseY = sp.h - 24;
+                    const cx = sp.w * 0.5;
+
+                    // Seeded PRNG
+                    let s = sp.seed;
+                    const rand = () => {
+                        s = (s * 16807) % 2147483647;
+                        return (s - 1) / 2147483646;
+                    };
+
+                    // Soft moss & soil wash anchoring the tuft base
+                    drawWatercolorBlob(ctx, cx, baseY + 2, sp.w * 0.36, 18, '#a4b26f', 0.68, sp.seed);
+                    drawWatercolorBlob(ctx, cx - 18, baseY - 2, sp.w * 0.22, 14, '#79925c', 0.55, sp.seed + 3);
+                    drawWatercolorBlob(ctx, cx + 16, baseY + 4, sp.w * 0.20, 12, '#cbb082', 0.45, sp.seed + 7);
+
+                    // Painted & ink-outlined grass blades fanning upward
+                    for (let i = 0; i < sp.blades; i++) {
+                        const t = (i / (sp.blades - 1)) - 0.5;
+                        const bx = cx + t * (sp.w * 0.54) + (rand() - 0.5) * 14;
+                        const h = 48 + (1.0 - Math.abs(t) * 1.1) * (58 + rand() * 34);
+                        const lean = t * 52 + (rand() - 0.5) * 32;
+                        const halfBase = 4.2 + rand() * 3.0;
+                        const ctrlX = bx + lean * 0.42;
+                        const ctrlY = baseY - h * 0.55;
+                        const tipX = bx + lean;
+                        const tipY = baseY - h;
+
+                        // Tapered watercolor grass blade wash
+                        ctx.fillStyle = i % 3 === 0 ? '#718c54' : (i % 2 === 0 ? '#9eb269' : '#859f5d');
+                        ctx.beginPath();
+                        ctx.moveTo(bx - halfBase, baseY + 2);
+                        ctx.quadraticCurveTo(ctrlX - halfBase * 0.45, ctrlY, tipX, tipY);
+                        ctx.quadraticCurveTo(ctrlX + halfBase * 0.45, ctrlY, bx + halfBase, baseY + 2);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        // Delicate sepia ink contour edge
+                        ctx.strokeStyle = 'rgba(48, 38, 28, 0.78)';
+                        ctx.lineWidth = 1.25;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(bx - halfBase * 0.65, baseY + 1);
+                        ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+                        ctx.stroke();
+
+                        // Occasional delicate seed stalk on taller central blades
+                        if (i === 2 || i === sp.blades - 3) {
+                            const sTipX = tipX + (i === 2 ? -6 : 6);
+                            const sTipY = tipY - 14;
+                            ctx.beginPath();
+                            ctx.moveTo(tipX, tipY);
+                            ctx.lineTo(sTipX, sTipY);
+                            ctx.stroke();
+                            ctx.fillStyle = '#aeb975';
+                            for (let k = 0; k < 3; k++) {
+                                const f = (k + 1) / 3.5;
+                                ctx.beginPath();
+                                ctx.ellipse(
+                                    tipX + (sTipX - tipX) * f,
+                                    tipY + (sTipY - tipY) * f,
+                                    2.5, 4.2, (i === 2 ? -0.45 : 0.45), 0, Math.PI * 2
+                                );
+                                ctx.fill();
+                                ctx.stroke();
+                            }
+                        }
+                    }
+
+                    // Small watercolor pebbles & ink outlines anchoring the root line
+                    for (let j = 0; j < sp.stones; j++) {
+                        const px = cx + ((j / Math.max(1, sp.stones - 1)) - 0.5) * (sp.w * 0.46) + (rand() - 0.5) * 14;
+                        const py = baseY + 2 + (rand() - 0.5) * 5;
+                        const rx = 6 + rand() * 5;
+                        const ry = 3.6 + rand() * 2.5;
+                        ctx.fillStyle = j % 2 === 0 ? '#cdb899' : '#dfd0b8';
+                        ctx.strokeStyle = 'rgba(48, 38, 28, 0.78)';
+                        ctx.lineWidth = 1.25;
+                        ctx.beginPath();
+                        ctx.ellipse(px, py, rx, ry, (rand() - 0.5) * 0.3, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+
+                    return c;
+                });
+            }
+
+            // Removes pure white background into clean alpha while preserving crisp edges over dark bark
+            function keyOutWhiteCanvas(srcCanvas) {
+                const w = srcCanvas.width;
+                const h = srcCanvas.height;
+                const out = document.createElement('canvas');
+                out.width = w;
+                out.height = h;
+                const ctx = out.getContext('2d');
+                ctx.drawImage(srcCanvas, 0, 0);
+                const img = ctx.getImageData(0, 0, w, h);
+                const d = img.data;
+
+                for (let i = 0; i < d.length; i += 4) {
+                    const r = d[i], g = d[i + 1], b = d[i + 2];
+                    const aIn = d[i + 3] / 255;
+                    if (aIn < 0.02) {
+                        d[i + 3] = 0;
+                        continue;
+                    }
+                    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                    const minC = Math.min(r, g, b) / 255;
+                    const maxC = Math.max(r, g, b) / 255;
+                    const sat = maxC - minC;
+                    const darkness = 1.0 - minC;
+                    const coverage = darkness + sat * 0.65;
+
+                    let a;
+                    if (lum < 0.48) {
+                        // Lock dark sepia ink spines and deep blade shadows fully opaque
+                        a = 1.0;
+                    } else {
+                        const t = Math.max(0.0, Math.min(1.0, (coverage - 0.06) / 0.24));
+                        a = t * t * (3.0 - 2.0 * t);
+                    }
+
+                    if (a <= 0.02) {
+                        d[i + 3] = 0;
+                    } else {
+                        // Gentle de-multiply clamped at 0.32 to stop glowing white/neon rims over brown bark
+                        const denom = Math.max(0.32, a);
+                        let rr = (r - 255 * (1.0 - a)) / denom;
+                        let gg = (g - 255 * (1.0 - a)) / denom;
+                        let bb = (b - 255 * (1.0 - a)) / denom;
+                        // Nudge semi-transparent edge fringe slightly toward muted olive so edges don't look milky
+                        if (a < 0.85) {
+                            const rimMix = (0.85 - a) * 0.32;
+                            rr = rr * (1.0 - rimMix) + 108 * rimMix;
+                            gg = gg * (1.0 - rimMix) + 116 * rimMix;
+                            bb = bb * (1.0 - rimMix) + 78 * rimMix;
+                        }
+                        d[i]     = Math.max(0, Math.min(255, Math.round(rr)));
+                        d[i + 1] = Math.max(0, Math.min(255, Math.round(gg)));
+                        d[i + 2] = Math.max(0, Math.min(255, Math.round(bb)));
+                        d[i + 3] = Math.round(a * aIn * 255);
+                    }
+                }
+                ctx.putImageData(img, 0, 0);
+                return out;
+            }
+
+            // Tightly trims empty transparent bottom/side air and measures exact soil baseline V
+            function trimAndMeasureTuftCanvas(srcCanvas) {
+                const w = srcCanvas.width;
+                const h = srcCanvas.height;
+                const tmp = document.createElement('canvas');
+                tmp.width = w;
+                tmp.height = h;
+                const tctx = tmp.getContext('2d');
+                tctx.drawImage(srcCanvas, 0, 0);
+                const d = tctx.getImageData(0, 0, w, h).data;
+
+                let minX = w, maxX = -1, minY = h, maxY = -1;
+                const rowCounts = new Int32Array(h);
+
+                for (let y = 0; y < h; y++) {
+                    let rowSolid = 0;
+                    for (let x = 0; x < w; x++) {
+                        const a = d[(y * w + x) * 4 + 3];
+                        if (a > 28) {
+                            if (x < minX) minX = x;
+                            if (x > maxX) maxX = x;
+                            if (y < minY) minY = y;
+                            if (y > maxY) maxY = y;
+                        }
+                        if (a > 100) rowSolid++;
+                    }
+                    rowCounts[y] = rowSolid;
+                }
+
+                if (maxX < minX || maxY < minY) {
+                    return { canvas: srcCanvas, soilAnchorV: 0.0 };
+                }
+
+                // Stop bottom crop at the lowest painted base row (zero blank air beneath tuft!)
+                let solidBottomY = maxY;
+                for (let y = maxY; y >= minY; y--) {
+                    if (rowCounts[y] >= 3) {
+                        solidBottomY = y;
+                        break;
+                    }
+                }
+
+                const x0 = Math.max(0, minX - 2);
+                const x1 = Math.min(w - 1, maxX + 2);
+                const y0 = Math.max(0, minY - 2);
+                const y1 = Math.min(h - 1, solidBottomY);
+                const cw = Math.max(4, x1 - x0 + 1);
+                const ch = Math.max(4, y1 - y0 + 1);
+
+                const trimmed = document.createElement('canvas');
+                trimmed.width = cw;
+                trimmed.height = ch;
+                trimmed.getContext('2d').drawImage(srcCanvas, x0, y0, cw, ch, 0, 0, cw, ch);
+
+                // Find true soil baseline where horizontal wash/pebble coverage is substantial
+                let peakRow = 1;
+                for (let y = y0; y <= y1; y++) {
+                    if (rowCounts[y] > peakRow) peakRow = rowCounts[y];
+                }
+                const baseThreshold = Math.max(6, Math.floor(peakRow * 0.22));
+                let soilRow = y1;
+                for (let y = y1; y >= y0; y--) {
+                    if (rowCounts[y] >= baseThreshold) {
+                        soilRow = y;
+                        break;
+                    }
+                }
+                // Cap soil anchor so front pebbles nestle into the dirt rather than disappearing
+                const rawAnchorV = (y1 - soilRow) / Math.max(1, ch);
+                const soilAnchorV = Math.max(0.0, Math.min(0.11, rawAnchorV));
+
+                return { canvas: trimmed, soilAnchorV };
+            }
+
+            // Auto-slices a white-background grass-tuft sprite sheet into tightly trimmed RGBA canvases
+            function sliceGrassTuftSheet(sourceCanvas) {
+                try {
+                    const GW = 160;
+                    const GH = Math.max(64, Math.round((sourceCanvas.height / sourceCanvas.width) * GW));
+                    const scan = createCanvas(GW, GH);
+                    scan.ctx.drawImage(sourceCanvas, 0, 0, GW, GH);
+                    const sData = scan.ctx.getImageData(0, 0, GW, GH).data;
+
+                    // Detect if image already has transparent background
+                    let hasAlpha = false;
+                    for (let i = 3; i < sData.length; i += 16) {
+                        if (sData[i] < 200) { hasAlpha = true; break; }
+                    }
+
+                    const occ = new Uint8Array(GW * GH);
+                    for (let y = 0; y < GH; y++) {
+                        for (let x = 0; x < GW; x++) {
+                            const idx = (y * GW + x) * 4;
+                            const a = sData[idx + 3];
+                            const lum = 0.299 * sData[idx] + 0.587 * sData[idx + 1] + 0.114 * sData[idx + 2];
+                            if ((hasAlpha && a > 30) || (!hasAlpha && lum < 238)) {
+                                occ[y * GW + x] = 1;
+                            }
+                        }
+                    }
+
+                    // Moderate dilation bridges pebbles & seed stems without bloating bottom margin
+                    const dil = new Uint8Array(GW * GH);
+                    for (let y = 0; y < GH; y++) {
+                        for (let x = 0; x < GW; x++) {
+                            if (!occ[y * GW + x]) continue;
+                            for (let dy = -1; dy <= 1; dy++) {
+                                const ny = y + dy;
+                                if (ny < 0 || ny >= GH) continue;
+                                for (let dx = -3; dx <= 3; dx++) {
+                                    const nx = x + dx;
+                                    if (nx >= 0 && nx < GW) dil[ny * GW + nx] = 1;
+                                }
+                            }
+                        }
+                    }
+
+                    // 4-connected BFS islands
+                    const visited = new Uint8Array(GW * GH);
+                    const q = new Int32Array(GW * GH);
+                    const boxes = [];
+
+                    for (let y = 0; y < GH; y++) {
+                        for (let x = 0; x < GW; x++) {
+                            const start = y * GW + x;
+                            if (!dil[start] || visited[start]) continue;
+                            let head = 0, tail = 0;
+                            q[tail++] = start;
+                            visited[start] = 1;
+                            let mnX = x, mxX = x, mnY = y, mxY = y, area = 0;
+                            while (head < tail) {
+                                const cur = q[head++];
+                                const cx = cur % GW;
+                                const cy = (cur / GW) | 0;
+                                if (occ[cur]) area++;
+                                if (cx < mnX) mnX = cx;
+                                if (cx > mxX) mxX = cx;
+                                if (cy < mnY) mnY = cy;
+                                if (cy > mxY) mxY = cy;
+
+                                if (cx > 0 && dil[cur - 1] && !visited[cur - 1]) { visited[cur - 1] = 1; q[tail++] = cur - 1; }
+                                if (cx < GW - 1 && dil[cur + 1] && !visited[cur + 1]) { visited[cur + 1] = 1; q[tail++] = cur + 1; }
+                                if (cy > 0 && dil[cur - GW] && !visited[cur - GW]) { visited[cur - GW] = 1; q[tail++] = cur - GW; }
+                                if (cy < GH - 1 && dil[cur + GW] && !visited[cur + GW]) { visited[cur + GW] = 1; q[tail++] = cur + GW; }
+                            }
+                            if (area >= 22 && (mxX - mnX) >= 8 && (mxY - mnY) >= 6) {
+                                boxes.push({ mnX, mxX, mnY, mxY, area });
+                            }
+                        }
+                    }
+
+                    if (boxes.length === 0) {
+                        const keyed = hasAlpha ? sourceCanvas : keyOutWhiteCanvas(sourceCanvas);
+                        return [trimAndMeasureTuftCanvas(keyed)];
+                    }
+
+                    boxes.sort((a, b) => (a.mnY - b.mnY) || (a.mnX - b.mnX));
+                    const sx = sourceCanvas.width / GW;
+                    const sy = sourceCanvas.height / GH;
+
+                    return boxes.slice(0, 6).map((b) => {
+                        const pad = 4;
+                        const x0 = Math.max(0, Math.floor(b.mnX * sx) - pad);
+                        const y0 = Math.max(0, Math.floor(b.mnY * sy) - pad);
+                        const x1 = Math.min(sourceCanvas.width, Math.ceil((b.mxX + 1) * sx) + pad);
+                        const y1 = Math.min(sourceCanvas.height, Math.ceil((b.mxY + 1) * sy) + pad);
+                        const cw = Math.max(8, x1 - x0);
+                        const ch = Math.max(8, y1 - y0);
+
+                        const crop = document.createElement('canvas');
+                        crop.width = cw;
+                        crop.height = ch;
+                        crop.getContext('2d').drawImage(sourceCanvas, x0, y0, cw, ch, 0, 0, cw, ch);
+                        const keyed = hasAlpha ? crop : keyOutWhiteCanvas(crop);
+                        return trimAndMeasureTuftCanvas(keyed);
+                    });
+                } catch (err) {
+                    return generateFallbackTufts().map(trimAndMeasureTuftCanvas);
+                }
+            }
+
+            // Scans trunk layer to measure exact root baseline V and left/right foot center U coordinates
+            function measureRootMetrics(sourceCanvas) {
+                const SW = 256;
+                const SH = 144;
+                const scan = createCanvas(SW, SH);
+                scan.ctx.drawImage(sourceCanvas, 0, 0, SW, SH);
+                const d = scan.ctx.getImageData(0, 0, SW, SH).data;
+
+                function scanHalf(xStart, xEnd) {
+                    let maxY = -1;
+                    for (let y = SH - 1; y >= Math.floor(SH * 0.45); y--) {
+                        let count = 0;
+                        for (let x = xStart; x < xEnd; x++) {
+                            const idx = (y * SW + x) * 4;
+                            const lum = 0.299 * d[idx] + 0.587 * d[idx + 1] + 0.114 * d[idx + 2];
+                            if (lum < 235) count++;
+                        }
+                        if (count >= 3) {
+                            maxY = y;
+                            break;
+                        }
+                    }
+                    if (maxY < 0) return { rootV: 0.10, footU: xStart < SW * 0.5 ? 0.14 : 0.86 };
+
+                    // Find centroid X within bottom band of that trunk foot
+                    const yMin = Math.max(0, maxY - 10);
+                    let sumX = 0, sumW = 0;
+                    for (let y = yMin; y <= maxY; y++) {
+                        for (let x = xStart; x < xEnd; x++) {
+                            const idx = (y * SW + x) * 4;
+                            const lum = 0.299 * d[idx] + 0.587 * d[idx + 1] + 0.114 * d[idx + 2];
+                            if (lum < 235) {
+                                sumX += x;
+                                sumW += 1;
+                            }
+                        }
+                    }
+                    const footU = sumW > 0 ? (sumX / sumW) / SW : (xStart < SW * 0.5 ? 0.14 : 0.86);
+                    const rootV = 1.0 - (maxY / (SH - 1));
+                    return { rootV, footU };
+                }
+
+                const L = scanHalf(0, SW >> 1);
+                const R = scanHalf(SW >> 1, SW);
+                return {
+                    leftRootV: L.rootV,
+                    rightRootV: R.rootV,
+                    rootV: (L.rootV + R.rootV) * 0.5,
+                    leftRootU: L.footU,
+                    rightRootU: R.footU
+                };
+            }
+
+            // Measures lowest painted trunk baseline on center.png so horizon auto-locks onto GROUND_Y
+            function measureHorizonRootV(sourceCanvas) {
+                const SW = 256, SH = 144;
+                const scan = createCanvas(SW, SH);
+                scan.ctx.drawImage(sourceCanvas, 0, 0, SW, SH);
+                const d = scan.ctx.getImageData(0, 0, SW, SH).data;
+
+                for (let y = SH - 1; y >= Math.floor(SH * 0.35); y--) {
+                    let count = 0;
+                    for (let x = 0; x < SW; x++) {
+                        const idx = (y * SW + x) * 4;
+                        const lum = 0.299 * d[idx] + 0.587 * d[idx + 1] + 0.114 * d[idx + 2];
+                        if (lum < 234) count++;
+                    }
+                    if (count >= 8) {
+                        return 1.0 - (y / (SH - 1));
+                    }
+                }
+                return 0.24;
             }
 
             // Shared organic branch skeleton for both trunks so all 5 passes align perfectly
@@ -1120,11 +1732,13 @@
 
             const GROUND_VERTEX_SHADER = `
                 varying vec2 vUv;
+                varying float vWorldX;
                 varying float vWorldZ;
                 varying float vFogDepth;
                 void main() {
                     vUv = uv;
                     vec4 worldPos = modelMatrix * vec4(position, 1.0);
+                    vWorldX = worldPos.x;
                     vWorldZ = worldPos.z;
                     vec4 mvPosition = viewMatrix * worldPos;
                     vFogDepth = -mvPosition.z;
@@ -1134,46 +1748,172 @@
 
             const GROUND_FRAGMENT_SHADER = `
                 precision highp float;
+                uniform sampler2D uPathTex;
                 uniform vec3 uPaperColor;
                 uniform vec3 uMistColor;
                 uniform float uPaperGrain;
                 uniform float uWalkOffset;
                 uniform float uDistanceMist;
+                uniform float uSeamBlend;
+                uniform float uPathWorldW;
+                uniform float uPathTileLen;
+                uniform float uOpacity;
+                uniform float uBloomProgress;
                 varying vec2 vUv;
+                varying float vWorldX;
                 varying float vWorldZ;
                 varying float vFogDepth;
 
                 ${NOISE_AND_PAPER_GLSL}
 
+                vec3 cleanWhiteG(vec3 rgb) {
+                    float lum = dot(rgb, vec3(0.299, 0.587, 0.114));
+                    float maxC = max(rgb.r, max(rgb.g, rgb.b));
+                    float minC = min(rgb.r, min(rgb.g, rgb.b));
+                    float sat = maxC - minC;
+                    float clean = smoothstep(0.94, 0.995, lum) * (1.0 - smoothstep(0.03, 0.10, sat));
+                    return mix(rgb, vec3(1.0), clean);
+                }
+
                 void main() {
                     vec3 paperCol = sampleScreenPaper(gl_FragCoord.xy, uPaperColor, uPaperGrain);
+                    // Exact 1:1 world-space scroll locked to receding archway trunks
                     float zCoord = vWorldZ - uWalkOffset;
-                    float n1 = fbm(vec2(vUv.x * 8.0, zCoord * 0.14));
-                    float n2 = pNoise(vec2(vUv.x * 18.0, zCoord * 0.35));
+                    float pathV = -zCoord / max(4.0, uPathTileLen);
+                    float rawU = (vWorldX / max(4.0, uPathWorldW)) + 0.5;
 
-                    // Gentle winding dirt path leading into the pinned horizon opening
-                    float curve = sin(zCoord * 0.11) * 0.045 + cos(zCoord * 0.05) * 0.025;
-                    float distFromCenter = abs((vUv.x - 0.5) - curve);
+                    // Mirror-repeat ONLY the outer green meadow margins beyond [0, 1]
+                    // with triangle mirroring so lush meadow continues seamlessly under outer trunks
+                    float sampleU = rawU;
+                    if (rawU < 0.0) {
+                        float m = mod(abs(rawU), 0.34);
+                        sampleU = (m < 0.17 ? m : 0.34 - m) + 0.01;
+                    } else if (rawU > 1.0) {
+                        float m = mod(rawU - 1.0, 0.34);
+                        sampleU = 0.99 - (m < 0.17 ? m : 0.34 - m);
+                    }
 
-                    float pathMask = smoothstep(0.115 + (n1 - 0.5) * 0.035, 0.035, distFromCenter);
-                    float grassMask = smoothstep(0.42, 0.09, distFromCenter) * (1.0 - pathMask * 0.78);
+                    vec3 pathRGB = cleanWhiteG(texture2D(uPathTex, vec2(sampleU, pathV)).rgb);
 
-                    vec3 warmOchre = vec3(0.93, 0.85, 0.71);
-                    vec3 softGrass = mix(vec3(0.84, 0.89, 0.67), vec3(0.70, 0.80, 0.61), n2);
+                    // Multiply crisp top-down watercolor dirt & meadow onto screen-locked cold-press paper
+                    vec3 col = paperCol * pathRGB;
 
-                    vec3 col = paperCol;
-                    col = mix(col, paperCol * softGrass, grassMask * 0.62);
-                    col = mix(col, paperCol * warmOchre, pathMask * 0.72);
+                    // Soft wet-wash intro sweep radiating forward from the vanishing point alongside center.png
+                    float n = fbm(vec2(vWorldX * 0.25, zCoord * 0.14));
+                    float farNorm = clamp((46.5 - vFogDepth) / 42.0, 0.0, 1.0);
+                    float sweep = farNorm + (n - 0.5) * 0.10;
+                    float introMask = smoothstep(uBloomProgress * 1.25 + 0.08, uBloomProgress * 1.25 - 0.06, sweep);
 
-                    // Fade smoothly into the distant horizon so center.png's clearing stays clean
-                    float farFade = smoothstep(22.0, 42.0, vFogDepth);
-                    float nearFade = smoothstep(0.5, 4.5, vFogDepth);
-                    float edgeFade = smoothstep(0.49, 0.36, abs(vUv.x - 0.5));
-                    float alpha = (1.0 - farFade) * nearFade * edgeFade;
+                    // Continuous Horizon Blending: carry the ground ALL THE WAY to center.png's roots (z = -42)
+                    // with NO early horizontal cutoff gap!
+                    float farCool = smoothstep(22.0, 44.5, vFogDepth);
+                    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+                    vec3 sageMistPath = mix(vec3(0.75, 0.79, 0.71), paperCol, smoothstep(0.72, 0.96, luma));
+                    col = mix(col, sageMistPath, farCool * uSeamBlend * 0.65);
 
-                    col = mix(col, mix(uMistColor, paperCol, 0.55), farFade * uDistanceMist);
+                    float veil = smoothstep(32.0, 46.2, vFogDepth);
+                    col = mix(col, mix(uMistColor, paperCol, 0.45), veil * uDistanceMist * 0.52);
+
+                    float horizonKiss = 1.0 - smoothstep(45.2, 46.6, vFogDepth);
+                    float nearFade = smoothstep(0.25, 2.2, vFogDepth);
+                    float alpha = horizonKiss * nearFade * introMask * uOpacity;
                     if (alpha < 0.01) discard;
                     gl_FragColor = vec4(col, alpha);
+                }
+            `;
+
+            // Soft damp watercolor root contact shadow pooling on the ground beneath each trunk foot
+            const SHADOW_VERTEX_SHADER = `
+                varying vec2 vUv;
+                varying float vFogDepth;
+                void main() {
+                    vUv = uv;
+                    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                    vFogDepth = -mvPosition.z;
+                    gl_Position = projectionMatrix * mvPosition;
+                }
+            `;
+
+            const SHADOW_FRAGMENT_SHADER = `
+                precision highp float;
+                uniform float uStrength;
+                uniform float uSpawnAlpha;
+                uniform float uBloomProgress;
+                uniform float uSeamBlend;
+                uniform vec3 uMistColor;
+                varying vec2 vUv;
+                varying float vFogDepth;
+                ${NOISE_AND_PAPER_GLSL}
+
+                void main() {
+                    vec2 d = (vUv - vec2(0.5)) * vec2(2.0, 2.0);
+                    float n = fbm(vUv * 5.0 + vec2(3.1, 7.4));
+                    float dist = length(d) + (n - 0.5) * 0.24;
+                    float mask = smoothstep(1.0, 0.12, dist);
+                    float farFade = smoothstep(20.0, 42.0, vFogDepth);
+                    vec3 shadowCol = mix(vec3(0.32, 0.27, 0.18), vec3(0.46, 0.50, 0.42), farFade * uSeamBlend);
+                    shadowCol = mix(shadowCol, uMistColor, farFade * 0.25);
+                    float a = mask * uStrength * uSpawnAlpha * uBloomProgress;
+                    if (a < 0.01) discard;
+                    gl_FragColor = vec4(shadowCol, a);
+                }
+            `;
+
+            // Overlapping foreground watercolor grass-tuft & pebble sprites planted directly in front of trunk roots
+            const TUFT_VERTEX_SHADER = `
+                uniform float uTime;
+                uniform float uSeed;
+                uniform float uSoilAnchorV;
+                varying vec2 vUv;
+                varying float vFogDepth;
+                void main() {
+                    vUv = uv;
+                    vec3 pos = position;
+                    // Gentle storybook breeze sway on blade tips only (soil base & pebbles stay 100% frozen on ground)
+                    float flex = max(0.0, (uv.y - uSoilAnchorV) / max(0.1, 1.0 - uSoilAnchorV));
+                    float sway = sin(uTime * 1.45 + uSeed) * 0.048 * (flex * flex);
+                    pos.x += sway;
+                    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                    vFogDepth = -mvPosition.z;
+                    gl_Position = projectionMatrix * mvPosition;
+                }
+            `;
+
+            const TUFT_FRAGMENT_SHADER = `
+                precision highp float;
+                uniform sampler2D uTuftTex;
+                uniform float uOpacity;
+                uniform float uSpawnAlpha;
+                uniform float uBloomProgress;
+                uniform float uSeamBlend;
+                uniform float uDistanceMist;
+                uniform float uSoilAnchorV;
+                uniform float uContactShadow;
+                uniform vec3 uMistColor;
+                varying vec2 vUv;
+                varying float vFogDepth;
+
+                void main() {
+                    vec4 tex = texture2D(uTuftTex, vUv);
+                    // Crisp edge cutoff stops pale translucent fringes from glowing over dark brown bark
+                    float crispAlpha = smoothstep(0.06, 0.28, tex.a);
+                    float a = crispAlpha * uOpacity * uSpawnAlpha * uBloomProgress;
+                    if (a < 0.03) discard;
+
+                    vec3 col = tex.rgb;
+                    // Ground-contact AO darkening directly at the tuft soil & root base seam
+                    float aoHeight = max(0.0, vUv.y - uSoilAnchorV);
+                    float aoMask = 1.0 - smoothstep(0.0, 0.26, aoHeight);
+                    vec3 aoTint = mix(vec3(1.0), vec3(0.70, 0.66, 0.54), aoMask * (0.34 + uContactShadow * 0.50));
+                    col *= aoTint;
+
+                    float mistFactor = smoothstep(13.0, 41.0, vFogDepth);
+                    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+                    vec3 sageCol = mix(vec3(0.42, 0.47, 0.39), vec3(0.76, 0.80, 0.72), smoothstep(0.25, 0.88, luma));
+                    col = mix(col, sageCol, mistFactor * uSeamBlend * 0.75);
+                    col = mix(col, uMistColor, mistFactor * uDistanceMist * 0.28);
+
+                    gl_FragColor = vec4(col, a);
                 }
             `;
 
@@ -1441,11 +2181,10 @@
 
                         // Restrained distant atmospheric veil so silhouettes stay grounded
                         vec3 mistTarget = mix(uMistColor, paperCol, 0.42);
-                        float veilFactor = smoothstep(uFogNear + 7.0, uFogFar + 2.0, vFogDepth);
-                        base = mix(hueShifted, mistTarget, veilFactor * uDistanceMist * 0.34);
+                        base = mix(hueShifted, mistTarget, mistFactor * mistFactor * uDistanceMist * 0.46);
                     }
 
-                    // 3. Soft Emergence Fade at the Spawn Line (melts new archways smoothly out of the mist)
+                    // 3. Soft Emergence Fade at the Spawn Line (tight & mist-blended so roots never hover as a gray curtain)
                     if (uOcclusionMode > 0.5) {
                         // Soft-edged opaque cutout: eliminates 1px white halos while keeping interiors 100% opaque
                         float edgeAlpha = smoothstep(0.025, 0.16, totalDensity) * uSpawnAlpha;
@@ -1466,6 +2205,10 @@
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
             renderer.setSize(window.innerWidth, window.innerHeight);
             container.appendChild(renderer.domElement);
+
+            const maxAniso = renderer.capabilities && renderer.capabilities.getMaxAnisotropy
+                ? Math.min(16, renderer.capabilities.getMaxAnisotropy())
+                : 1;
 
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
@@ -1498,12 +2241,115 @@
             });
             trunkFlowTexture = computeGeodesicFlowTexture(layerCanvases.trunkLight, 1);
             inkFlowTexture = computeGeodesicFlowTexture(layerCanvases.ink, 2);
+            archMetrics = measureRootMetrics(layerCanvases.trunkLight);
 
             // Initialize Pinned Horizon Texture (Fallback + Auto-Attempt center.png)
             horizonCanvas = generateFallbackHorizon();
+            horizonRootV = measureHorizonRootV(horizonCanvas);
             horizonTexture = new THREE.CanvasTexture(horizonCanvas);
             horizonTexture.minFilter = THREE.LinearFilter;
             horizonTexture.magFilter = THREE.LinearFilter;
+
+            function configurePathwayTexture(tex) {
+                tex.wrapS = THREE.ClampToEdgeWrapping;
+                tex.wrapT = THREE.RepeatWrapping;
+                tex.minFilter = THREE.LinearMipmapLinearFilter;
+                tex.magFilter = THREE.LinearFilter;
+                tex.anisotropy = maxAniso;
+                tex.needsUpdate = true;
+                return tex;
+            }
+
+            // Prepares crisp top-down pathway tile (up to 1024px) & softens vertical wrap seam only if needed
+            function prepareSeamlessTopDownTile(srcCanvas) {
+                const maxDim = 1024;
+                const scale = Math.min(1.0, maxDim / Math.max(srcCanvas.width, srcCanvas.height));
+                const w = Math.max(64, Math.round(srcCanvas.width * scale));
+                const h = Math.max(64, Math.round(srcCanvas.height * scale));
+
+                const out = document.createElement('canvas');
+                out.width = w;
+                out.height = h;
+                const ctx = out.getContext('2d');
+                ctx.drawImage(srcCanvas, 0, 0, w, h);
+
+                try {
+                    const topRow = ctx.getImageData(0, 0, w, 1).data;
+                    const botRow = ctx.getImageData(0, h - 1, w, 1).data;
+                    let diffSum = 0;
+                    const step = Math.max(1, Math.floor(w / 64));
+                    let samples = 0;
+                    for (let x = 0; x < w; x += step) {
+                        const i = x * 4;
+                        diffSum += Math.abs(topRow[i] - botRow[i])
+                                 + Math.abs(topRow[i + 1] - botRow[i + 1])
+                                 + Math.abs(topRow[i + 2] - botRow[i + 2]);
+                        samples++;
+                    }
+                    const avgDiff = diffSum / Math.max(1, samples * 3);
+
+                    // Only blend seam if top & bottom edges do not already tile smoothly
+                    if (avgDiff > 10.0) {
+                        const shifted = document.createElement('canvas');
+                        shifted.width = w;
+                        shifted.height = h;
+                        const sctx = shifted.getContext('2d');
+                        const halfH = Math.floor(h * 0.5);
+                        sctx.drawImage(out, 0, halfH, w, h - halfH, 0, 0, w, h - halfH);
+                        sctx.drawImage(out, 0, 0, w, halfH, 0, h - halfH, w, halfH);
+
+                        const blendBand = Math.max(24, Math.floor(h * 0.14));
+                        const bandY0 = Math.max(0, halfH - blendBand);
+                        const bandH = Math.min(h - bandY0, blendBand * 2);
+                        const sImg = sctx.getImageData(0, bandY0, w, bandH);
+                        const oImg = ctx.getImageData(0, bandY0, w, bandH);
+                        const sd = sImg.data;
+                        const od = oImg.data;
+
+                        for (let y = 0; y < bandH; y++) {
+                            const t = y / Math.max(1, bandH - 1);
+                            const wFade = Math.sin(t * Math.PI);
+                            const mixA = wFade * wFade;
+                            for (let x = 0; x < w; x++) {
+                                const idx = (y * w + x) * 4;
+                                sd[idx]     = Math.round(sd[idx]     * (1 - mixA) + od[idx]     * mixA);
+                                sd[idx + 1] = Math.round(sd[idx + 1] * (1 - mixA) + od[idx + 1] * mixA);
+                                sd[idx + 2] = Math.round(sd[idx + 2] * (1 - mixA) + od[idx + 2] * mixA);
+                            }
+                        }
+                        sctx.putImageData(sImg, 0, bandY0);
+                        return shifted;
+                    }
+                } catch (err) {
+                    // Return unshifted canvas if pixel inspection is blocked
+                }
+                return out;
+            }
+
+            // Initialize Seamless Top-Down Pathway Texture
+            pathwayCanvas = prepareSeamlessTopDownTile(generateFallbackPathway());
+            pathwayTexture = configurePathwayTexture(new THREE.CanvasTexture(pathwayCanvas));
+
+            // Initialize 5 Crisp Procedural Grass-Tuft Sprites (trimmed to exact soil baseline)
+            function buildTuftSprites(items) {
+                tuftSprites.forEach((t) => { if (t.tex) t.tex.dispose(); });
+                tuftSprites = items.map((item) => {
+                    const entry = (item && item.canvas) ? item : trimAndMeasureTuftCanvas(item);
+                    const cv = entry.canvas;
+                    const tex = new THREE.CanvasTexture(cv);
+                    tex.minFilter = THREE.LinearMipmapLinearFilter;
+                    tex.magFilter = THREE.LinearFilter;
+                    tex.anisotropy = maxAniso;
+                    tex.needsUpdate = true;
+                    return {
+                        canvas: cv,
+                        tex,
+                        aspect: Math.max(0.6, cv.width / Math.max(1, cv.height)),
+                        soilAnchorV: entry.soilAnchorV || 0.0
+                    };
+                });
+            }
+            buildTuftSprites(generateFallbackTufts());
 
             function createArchMaterial(isTunnel) {
                 return new THREE.ShaderMaterial({
@@ -1580,30 +2426,40 @@
                 depthWrite: false,
                 depthTest: false
             });
-            const horizonMesh = new THREE.Mesh(new THREE.PlaneGeometry(46.0, 25.875), horizonMat);
-            horizonMesh.position.set(0, state.horizonY, -42.0);
+            const horizonMesh = new THREE.Mesh(new THREE.PlaneGeometry(56.8, 32.0), horizonMat);
+            function getHorizonBaseY() {
+                return GROUND_Y - (horizonRootV - 0.5) * 32.0 * state.horizonScale;
+            }
+            horizonMesh.position.set(0, getHorizonBaseY() + state.horizonY, -42.0);
             horizonMesh.scale.set(state.horizonScale, state.horizonScale, 1);
-            horizonMesh.renderOrder = -5;
+            horizonMesh.visible = state.horizonVisible;
+            horizonMesh.renderOrder = -6;
             tunnelGroup.add(horizonMesh);
 
-            // Soft Watercolor Forest Floor & Winding Path
+            // Wide Seamless Watercolor Forest Floor & Scrolling Top-Down Pathway (runs right under center.png!)
             const groundMat = new THREE.ShaderMaterial({
                 vertexShader: GROUND_VERTEX_SHADER,
                 fragmentShader: GROUND_FRAGMENT_SHADER,
                 uniforms: {
-                    uPaperColor:   { value: PAPER_COLOR },
-                    uMistColor:    { value: MIST_COLOR },
-                    uPaperGrain:   { value: state.paperGrain },
-                    uWalkOffset:   { value: 0.0 },
-                    uDistanceMist: { value: state.distanceMist }
+                    uPathTex:       { value: pathwayTexture },
+                    uPaperColor:    { value: PAPER_COLOR },
+                    uMistColor:     { value: MIST_COLOR },
+                    uPaperGrain:    { value: state.paperGrain },
+                    uWalkOffset:    { value: 0.0 },
+                    uDistanceMist:  { value: state.distanceMist },
+                    uSeamBlend:     { value: state.seamBlend },
+                    uPathWorldW:    { value: PATH_BASE_WORLD_W * state.pathWidth },
+                    uPathTileLen:   { value: state.pathTileLen },
+                    uOpacity:       { value: state.pathwayOpacity },
+                    uBloomProgress: { value: 0.0 }
                 },
                 transparent: true,
                 depthWrite: false,
                 depthTest: false
             });
-            const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(34.0, 48.0), groundMat);
+            const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(64.0, 56.0), groundMat);
             groundMesh.rotation.x = -Math.PI / 2;
-            groundMesh.position.set(0, -3.15, -19.0);
+            groundMesh.position.set(0, GROUND_Y, -23.0);
             groundMesh.renderOrder = -4;
             tunnelGroup.add(groundMesh);
 
@@ -1614,18 +2470,163 @@
             const TUNNEL_SPACING = TUNNEL_DEPTH / TUNNEL_COUNT;
             const tunnelArches = [];
 
+            const shadowGeo = new THREE.PlaneGeometry(3.8, 1.55);
+            const tuftShadowGeo = new THREE.PlaneGeometry(1.0, 0.72);
+            const tuftGeo = new THREE.PlaneGeometry(1.0, 1.0);
+
+            function makeShadowMaterial(strengthScale) {
+                return new THREE.ShaderMaterial({
+                    vertexShader: SHADOW_VERTEX_SHADER,
+                    fragmentShader: SHADOW_FRAGMENT_SHADER,
+                    uniforms: {
+                        uStrength:      { value: state.contactShadow * (strengthScale || 1.0) },
+                        uSpawnAlpha:    { value: 1.0 },
+                        uBloomProgress: { value: 0.0 },
+                        uSeamBlend:     { value: state.seamBlend },
+                        uMistColor:     { value: MIST_COLOR }
+                    },
+                    transparent: true,
+                    depthWrite: false,
+                    depthTest: false
+                });
+            }
+
+            function makeTuftMaterial(seed, tex, soilAnchorV) {
+                return new THREE.ShaderMaterial({
+                    vertexShader: TUFT_VERTEX_SHADER,
+                    fragmentShader: TUFT_FRAGMENT_SHADER,
+                    uniforms: {
+                        uTuftTex:       { value: tex },
+                        uOpacity:       { value: state.tuftsOpacity },
+                        uSpawnAlpha:    { value: 1.0 },
+                        uBloomProgress: { value: 0.0 },
+                        uSeamBlend:     { value: state.seamBlend },
+                        uDistanceMist:  { value: state.distanceMist },
+                        uSoilAnchorV:   { value: soilAnchorV || 0.0 },
+                        uContactShadow: { value: state.contactShadow },
+                        uMistColor:     { value: MIST_COLOR },
+                        uTime:          { value: 0.0 },
+                        uSeed:          { value: seed }
+                    },
+                    transparent: true,
+                    depthWrite: false,
+                    depthTest: false,
+                    side: THREE.DoubleSide
+                });
+            }
+
             for (let i = 0; i < TUNNEL_COUNT; i++) {
                 const mat = createArchMaterial(true);
-                const mesh = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 7.6), mat);
+                const mesh = new THREE.Mesh(new THREE.PlaneGeometry(ARCH_W, ARCH_H), mat);
                 const zPos = TUNNEL_FAR_Z + i * TUNNEL_SPACING;
                 const flip = (i % 2 === 1) ? -1 : 1;
-                const scale = 0.96 + ((i * 37) % 10) * 0.012;
-                mesh.position.set(((i % 3) - 1) * 0.35, 0.15 + ((i * 19) % 5) * 0.06, zPos);
+                const scale = 0.96 + ((i * 37) % 10) * 0.011;
+                const posX = ((i % 3) - 1) * 0.28;
+                mesh.position.set(posX, 0.0, zPos);
                 mesh.scale.set(flip * scale, scale, 1);
-                mesh.rotation.z = ((i % 2 === 0 ? 1 : -1) * 0.015);
+                // Zero Z-rotation tilt so BOTH left & right roots stay physically locked on GROUND_Y!
+                mesh.rotation.z = 0;
                 tunnelGroup.add(mesh);
-                tunnelArches.push({ mesh, mat, baseZ: zPos });
+
+                // Grounded root contact shadows (1 left foot + 1 right foot behind trunk)
+                const shadowMat = makeShadowMaterial(1.0);
+                const shadowL = new THREE.Mesh(shadowGeo, shadowMat);
+                shadowL.rotation.x = -Math.PI / 2;
+                const shadowR = new THREE.Mesh(shadowGeo, shadowMat);
+                shadowR.rotation.x = -Math.PI / 2;
+                tunnelGroup.add(shadowL);
+                tunnelGroup.add(shadowR);
+
+                // Dedicated tuft-base contact shadow sitting directly on GROUND_Y over root seam
+                const tuftShadowMat = makeShadowMaterial(0.68);
+                const tuftShadowL = new THREE.Mesh(tuftShadowGeo, tuftShadowMat);
+                tuftShadowL.rotation.x = -Math.PI / 2;
+                const tuftShadowR = new THREE.Mesh(tuftShadowGeo, tuftShadowMat);
+                tuftShadowR.rotation.x = -Math.PI / 2;
+                tuftShadowL.visible = state.tuftsVisible;
+                tuftShadowR.visible = state.tuftsVisible;
+                tunnelGroup.add(tuftShadowL);
+                tunnelGroup.add(tuftShadowR);
+
+                // Overlapping foreground grass tufts directly hugging each trunk root edge
+                const tIdxL = (i * 2) % tuftSprites.length;
+                const tIdxR = (i * 2 + 1) % tuftSprites.length;
+                const spInitL = tuftSprites[tIdxL];
+                const spInitR = tuftSprites[tIdxR];
+                const tuftMatL = makeTuftMaterial(i * 1.73, spInitL.tex, spInitL.soilAnchorV);
+                const tuftMatR = makeTuftMaterial(i * 2.41 + 0.9, spInitR.tex, spInitR.soilAnchorV);
+                const tuftL = new THREE.Mesh(tuftGeo, tuftMatL);
+                const tuftR = new THREE.Mesh(tuftGeo, tuftMatR);
+                tuftL.visible = state.tuftsVisible;
+                tuftR.visible = state.tuftsVisible;
+                tunnelGroup.add(tuftL);
+                tunnelGroup.add(tuftR);
+
+                tunnelArches.push({
+                    mesh, mat, baseZ: zPos, flip, scale,
+                    shadowMat, shadowL, shadowR,
+                    tuftShadowMat, tuftShadowL, tuftShadowR,
+                    tuftMatL, tuftMatR, tuftL, tuftR,
+                    tIdxL, tIdxR
+                });
             }
+
+            // Computes exact world Y for every arch and pins shadows + foreground tufts to each individual foot baseline
+            function syncTunnelGrounding() {
+                tunnelArches.forEach((ap, i) => {
+                    const localRootY = (archMetrics.rootV - 0.5) * ARCH_H * ap.scale;
+                    // Seat roots just 0.05 units into the soft grass margin so zero hovering occurs
+                    ap.mesh.position.y = GROUND_Y - localRootY - 0.05;
+
+                    // Account for horizontal flipping of alternating archways
+                    const rawLeftX  = (archMetrics.leftRootU - 0.5) * ARCH_W * ap.scale;
+                    const rawRightX = (archMetrics.rightRootU - 0.5) * ARCH_W * ap.scale;
+                    const xA = ap.mesh.position.x + rawLeftX * ap.flip;
+                    const xB = ap.mesh.position.x + rawRightX * ap.flip;
+
+                    // Exact world Y of each individual painted trunk foot (handles asymmetric source art)
+                    const footYA = ap.mesh.position.y + (archMetrics.leftRootV - 0.5) * ARCH_H * ap.scale;
+                    const footYB = ap.mesh.position.y + (archMetrics.rightRootV - 0.5) * ARCH_H * ap.scale;
+                    const soilBaseYA = Math.min(GROUND_Y, footYA) - 0.04 + state.tuftYOffset;
+                    const soilBaseYB = Math.min(GROUND_Y, footYB) - 0.04 + state.tuftYOffset;
+
+                    const sx = 0.95 * ap.scale;
+                    ap.shadowL.position.set(xA, GROUND_Y + 0.015, ap.mesh.position.z - 0.03);
+                    ap.shadowL.scale.set(sx, sx, 1);
+                    ap.shadowR.position.set(xB, GROUND_Y + 0.015, ap.mesh.position.z - 0.03);
+                    ap.shadowR.scale.set(sx, sx, 1);
+
+                    const spL = tuftSprites[ap.tIdxL % tuftSprites.length];
+                    const spR = tuftSprites[ap.tIdxR % tuftSprites.length];
+                    const hL = (1.02 + (i % 3) * 0.11) * state.tuftScale * ap.scale;
+                    const hR = (0.98 + ((i + 1) % 3) * 0.11) * state.tuftScale * ap.scale;
+                    // Clamp extreme wide sprite-sheet strips slightly so tufts stay proportional around trunks
+                    const wL = hL * Math.min(1.85, spL.aspect);
+                    const wR = hR * Math.min(1.85, spR.aspect);
+
+                    // Hug root shoulder slightly inward (0.16 instead of 0.35) & lock tight in Z (+0.04)
+                    const tuftXA = xA + (xA < 0 ? 0.16 : -0.16);
+                    const tuftXB = xB + (xB < 0 ? 0.16 : -0.16);
+                    const tuftZA = ap.mesh.position.z + 0.04;
+
+                    // Align UV v = soilAnchorV exactly to soilBaseY so empty padding can never lift a tuft
+                    ap.tuftL.scale.set(ap.flip * wL, hL, 1);
+                    ap.tuftR.scale.set(-ap.flip * wR, hR, 1);
+                    ap.tuftL.position.set(tuftXA, soilBaseYA + (0.5 - spL.soilAnchorV) * hL, tuftZA);
+                    ap.tuftR.position.set(tuftXB, soilBaseYB + (0.5 - spR.soilAnchorV) * hR, tuftZA);
+                    ap.tuftMatL.uniforms.uTuftTex.value = spL.tex;
+                    ap.tuftMatR.uniforms.uTuftTex.value = spR.tex;
+                    ap.tuftMatL.uniforms.uSoilAnchorV.value = spL.soilAnchorV;
+                    ap.tuftMatR.uniforms.uSoilAnchorV.value = spR.soilAnchorV;
+
+                    // Grounded contact shadow directly underneath each tuft soil line
+                    ap.tuftShadowL.position.set(tuftXA, GROUND_Y + 0.020, ap.mesh.position.z + 0.025);
+                    ap.tuftShadowL.scale.set(wL * 0.90, Math.min(1.1, 0.72 * ap.scale), 1);
+                    ap.tuftShadowR.position.set(tuftXB, GROUND_Y + 0.020, ap.mesh.position.z + 0.025);
+                    ap.tuftShadowR.scale.set(wR * 0.90, Math.min(1.1, 0.72 * ap.scale), 1);
+                });
+            }
+            syncTunnelGrounding();
             scene.add(tunnelGroup);
 
             function getAllArchMaterials() {
@@ -1652,6 +2653,28 @@
                 visHorizon: document.getElementById('visHorizon'),
                 opHorizon: document.getElementById('opHorizon'),
                 lblOpHorizon: document.getElementById('lblOpHorizon'),
+                thumbPathway: document.getElementById('thumbPathway'),
+                tagPathway: document.getElementById('tagPathway'),
+                uploadPathway: document.getElementById('uploadPathway'),
+                visPathway: document.getElementById('visPathway'),
+                opPathway: document.getElementById('opPathway'),
+                lblOpPathway: document.getElementById('lblOpPathway'),
+                thumbTufts: document.getElementById('thumbTufts'),
+                tagTufts: document.getElementById('tagTufts'),
+                uploadTufts: document.getElementById('uploadTufts'),
+                visTufts: document.getElementById('visTufts'),
+                opTufts: document.getElementById('opTufts'),
+                lblOpTufts: document.getElementById('lblOpTufts'),
+                sliderPathWidth: document.getElementById('sliderPathWidth'),
+                lblPathWidth: document.getElementById('lblPathWidth'),
+                sliderPathTileLen: document.getElementById('sliderPathTileLen'),
+                lblPathTileLen: document.getElementById('lblPathTileLen'),
+                sliderContactShadow: document.getElementById('sliderContactShadow'),
+                lblContactShadow: document.getElementById('lblContactShadow'),
+                sliderTuftScale: document.getElementById('sliderTuftScale'),
+                lblTuftScale: document.getElementById('lblTuftScale'),
+                sliderTuftY: document.getElementById('sliderTuftY'),
+                lblTuftY: document.getElementById('lblTuftY'),
                 sliderDistanceMist: document.getElementById('sliderDistanceMist'),
                 lblDistanceMist: document.getElementById('lblDistanceMist'),
                 sliderSeamBlend: document.getElementById('sliderSeamBlend'),
@@ -1713,6 +2736,12 @@
                 if (ui.thumbHorizon && horizonCanvas) {
                     ui.thumbHorizon.src = horizonCanvas.toDataURL('image/jpeg', 0.7);
                 }
+                if (ui.thumbPathway && pathwayCanvas) {
+                    ui.thumbPathway.src = pathwayCanvas.toDataURL('image/jpeg', 0.75);
+                }
+                if (ui.thumbTufts && tuftSprites.length > 0) {
+                    ui.thumbTufts.src = tuftSprites[0].canvas.toDataURL('image/png');
+                }
                 LAYER_KEYS.forEach((k) => {
                     const imgEl = document.getElementById(THUMB_IDS[k][0]);
                     if (imgEl && layerCanvases[k]) {
@@ -1732,6 +2761,8 @@
                 ctx.drawImage(img, 0, 0);
 
                 horizonCanvas = c;
+                horizonRootV = measureHorizonRootV(c);
+                horizonMesh.position.y = getHorizonBaseY() + state.horizonY;
                 if (horizonTexture) horizonTexture.dispose();
                 horizonTexture = new THREE.CanvasTexture(c);
                 horizonTexture.minFilter = THREE.LinearFilter;
@@ -1740,16 +2771,52 @@
 
                 ui.thumbHorizon.src = c.toDataURL('image/jpeg', 0.7);
                 ui.tagHorizon.textContent = fileName;
-                ui.statusSubtitle.textContent = `Pinned Horizon loaded • ${fileName}`;
+                state.horizonBloom = 0.0;
+                ui.statusSubtitle.textContent = `Pinned Horizon grounded • ${fileName}`;
             }
 
             // Auto-attempt to load center.png if served alongside this HTML file
-            (function tryAutoLoadCenter() {
+            (function tryAutoLoadHorizon() {
                 const probe = new Image();
                 probe.onload = () => applyHorizonImage(probe, 'center.png');
                 probe.onerror = () => {};
                 probe.src = 'center.png';
             })();
+
+            function applyPathwayImage(img, fileName) {
+                const c = document.createElement('canvas');
+                c.width = img.naturalWidth || img.width;
+                c.height = img.naturalHeight || img.height;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, c.width, c.height);
+                ctx.drawImage(img, 0, 0);
+
+                pathwayCanvas = prepareSeamlessTopDownTile(c);
+                if (pathwayTexture) pathwayTexture.dispose();
+                pathwayTexture = configurePathwayTexture(new THREE.CanvasTexture(pathwayCanvas));
+                groundMat.uniforms.uPathTex.value = pathwayTexture;
+
+                ui.thumbPathway.src = pathwayCanvas.toDataURL('image/jpeg', 0.75);
+                ui.tagPathway.textContent = `${fileName} (${pathwayCanvas.width}px)`;
+                ui.statusSubtitle.textContent = `Crisp top-down pathway loaded • ${fileName}`;
+            }
+
+            function applyTuftsImage(img, fileName) {
+                const c = document.createElement('canvas');
+                c.width = img.naturalWidth || img.width;
+                c.height = img.naturalHeight || img.height;
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, c.width, c.height);
+                ctx.drawImage(img, 0, 0);
+
+                const sliced = sliceGrassTuftSheet(c);
+                buildTuftSprites(sliced);
+                syncTunnelGrounding();
+                ui.thumbTufts.src = tuftSprites[0].canvas.toDataURL('image/png');
+                ui.tagTufts.textContent = `${fileName} (${tuftSprites.length} sliced)`;
+                ui.statusSubtitle.textContent = `Root grass tufts sliced (${tuftSprites.length}) • ${fileName}`;
+            }
 
             function updateGanttChoreography() {
                 let sLight, eLight, sDark, eDark, sCanopy, eCanopy, sShadow, eShadow, sInk, eInk;
@@ -1810,11 +2877,13 @@
                     m.uniforms[uniformMap[layerKey]].value = tex;
                 });
 
-                // Recompute Geodesic BFS Flow Map automatically for Light Trunk or Ink
+                // Recompute Geodesic BFS Flow Map & Root Baseline automatically for Light Trunk or Ink
                 if (layerKey === 'trunkLight') {
                     if (trunkFlowTexture) trunkFlowTexture.dispose();
                     trunkFlowTexture = computeGeodesicFlowTexture(c, 1);
                     mats.forEach((m) => { m.uniforms.uTrunkFlowTex.value = trunkFlowTexture; });
+                    archMetrics = measureRootMetrics(c);
+                    syncTunnelGrounding();
                 } else if (layerKey === 'ink') {
                     if (inkFlowTexture) inkFlowTexture.dispose();
                     inkFlowTexture = computeGeodesicFlowTexture(c, 2);
@@ -1833,6 +2902,8 @@
                     const img = new Image();
                     img.onload = () => {
                         if (layerKey === 'horizon') applyHorizonImage(img, file.name);
+                        else if (layerKey === 'pathway') applyPathwayImage(img, file.name);
+                        else if (layerKey === 'tufts') applyTuftsImage(img, file.name);
                         else applyImageToLayer(layerKey, img, file.name);
                     };
                     img.src = ev.target.result;
@@ -1842,6 +2913,8 @@
 
             function guessLayerKey(filename) {
                 const f = filename.toLowerCase();
+                if (f.includes('tuft') || f.includes('sprite') || f.includes('grass') || f.includes('weed') || f.includes('foreground') || f.includes('9021338')) return 'tufts';
+                if (f.includes('pathway') || f.includes('path') || f.includes('ground') || f.includes('floor') || f.includes('road') || f.includes('meadow') || f.includes('tile') || f.includes('1440347')) return 'pathway';
                 if (f.includes('center') || f.includes('horizon') || f.includes('vanishing')) return 'horizon';
                 if (f.includes('ink') || f.includes('contour') || f.includes('line')) return 'ink';
                 if (f.includes('canopy') || f.includes('bloom') || f.includes('leaf') || f.includes('foliage')) return 'canopy';
@@ -1867,7 +2940,7 @@
                 });
 
                 // Assign any remaining unmatched files to unused slots in order
-                const allKeys = ['horizon', ...LAYER_KEYS];
+                const allKeys = ['horizon', 'pathway', 'tufts', ...LAYER_KEYS];
                 const remainingKeys = allKeys.filter(k => !used.has(k));
                 unmatched.forEach((file, i) => {
                     if (remainingKeys[i]) loadFileIntoLayer(file, remainingKeys[i]);
@@ -1909,7 +2982,73 @@
                 ui.lblOpHorizon.textContent = `${Math.round(state.horizonOpacity * 100)}%`;
                 horizonMat.uniforms.uOpacity.value = state.horizonOpacity;
             });
+            ui.uploadPathway.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) loadFileIntoLayer(e.target.files[0], 'pathway');
+                e.target.value = '';
+            });
+            ui.visPathway.addEventListener('change', (e) => {
+                state.showGround = e.target.checked;
+                ui.chkShowGround.checked = state.showGround;
+                groundMesh.visible = state.showGround;
+            });
+            ui.opPathway.addEventListener('input', (e) => {
+                state.pathwayOpacity = parseFloat(e.target.value);
+                ui.lblOpPathway.textContent = `${Math.round(state.pathwayOpacity * 100)}%`;
+                groundMat.uniforms.uOpacity.value = state.pathwayOpacity;
+            });
+            ui.sliderPathWidth.addEventListener('input', (e) => {
+                state.pathWidth = parseFloat(e.target.value);
+                ui.lblPathWidth.textContent = `${state.pathWidth.toFixed(2)}x`;
+                groundMat.uniforms.uPathWorldW.value = PATH_BASE_WORLD_W * state.pathWidth;
+            });
+            ui.sliderPathTileLen.addEventListener('input', (e) => {
+                state.pathTileLen = parseFloat(e.target.value);
+                ui.lblPathTileLen.textContent = state.pathTileLen.toFixed(1);
+                groundMat.uniforms.uPathTileLen.value = state.pathTileLen;
+            });
+            ui.uploadTufts.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) loadFileIntoLayer(e.target.files[0], 'tufts');
+                e.target.value = '';
+            });
+            ui.visTufts.addEventListener('change', (e) => {
+                state.tuftsVisible = e.target.checked;
+                tunnelArches.forEach((ap) => {
+                    ap.tuftL.visible = state.tuftsVisible;
+                    ap.tuftR.visible = state.tuftsVisible;
+                    ap.tuftShadowL.visible = state.tuftsVisible;
+                    ap.tuftShadowR.visible = state.tuftsVisible;
+                });
+            });
+            ui.opTufts.addEventListener('input', (e) => {
+                state.tuftsOpacity = parseFloat(e.target.value);
+                ui.lblOpTufts.textContent = `${Math.round(state.tuftsOpacity * 100)}%`;
+                tunnelArches.forEach((ap) => {
+                    ap.tuftMatL.uniforms.uOpacity.value = state.tuftsOpacity;
+                    ap.tuftMatR.uniforms.uOpacity.value = state.tuftsOpacity;
+                });
+            });
+            ui.sliderContactShadow.addEventListener('input', (e) => {
+                state.contactShadow = parseFloat(e.target.value);
+                ui.lblContactShadow.textContent = `${Math.round(state.contactShadow * 100)}%`;
+                tunnelArches.forEach((ap) => {
+                    ap.shadowMat.uniforms.uStrength.value = state.contactShadow;
+                    ap.tuftShadowMat.uniforms.uStrength.value = state.contactShadow * 0.68;
+                    ap.tuftMatL.uniforms.uContactShadow.value = state.contactShadow;
+                    ap.tuftMatR.uniforms.uContactShadow.value = state.contactShadow;
+                });
+            });
+            ui.sliderTuftScale.addEventListener('input', (e) => {
+                state.tuftScale = parseFloat(e.target.value);
+                ui.lblTuftScale.textContent = `${state.tuftScale.toFixed(2)}x`;
+                syncTunnelGrounding();
+            });
+            ui.sliderTuftY.addEventListener('input', (e) => {
+                state.tuftYOffset = parseFloat(e.target.value);
+                ui.lblTuftY.textContent = state.tuftYOffset.toFixed(2);
+                syncTunnelGrounding();
+            });
 
+            // Individual Upload Slots for the 5 Archway Paint Passes
             const uploadMap = [
                 ['uploadTrunkLight', 'trunkLight'],
                 ['uploadTrunkDark', 'trunkDark'],
@@ -1955,6 +3094,8 @@
                 });
 
                 horizonCanvas = generateFallbackHorizon();
+                horizonRootV = measureHorizonRootV(horizonCanvas);
+                horizonMesh.position.y = getHorizonBaseY() + state.horizonY;
                 if (horizonTexture) horizonTexture.dispose();
                 horizonTexture = new THREE.CanvasTexture(horizonCanvas);
                 horizonTexture.minFilter = THREE.LinearFilter;
@@ -1962,8 +3103,19 @@
                 horizonMat.uniforms.uHorizonTex.value = horizonTexture;
                 ui.tagHorizon.textContent = 'Default Misty Horizon';
 
+                pathwayCanvas = prepareSeamlessTopDownTile(generateFallbackPathway());
+                if (pathwayTexture) pathwayTexture.dispose();
+                pathwayTexture = configurePathwayTexture(new THREE.CanvasTexture(pathwayCanvas));
+                groundMat.uniforms.uPathTex.value = pathwayTexture;
+                ui.tagPathway.textContent = 'Default Top-Down Tile';
+
+                buildTuftSprites(generateFallbackTufts());
+                archMetrics = measureRootMetrics(layerCanvases.trunkLight);
+                syncTunnelGrounding();
+                ui.tagTufts.textContent = 'Default Procedural (5)';
+
                 refreshThumbnails();
-                ui.statusSubtitle.textContent = 'Pinned Horizon + 5-Pass Tunnel • Drop your 5 layers + center.png anytime';
+                ui.statusSubtitle.textContent = 'Top-Down Pathway + Grounded Tufts • Drop 5 layers + center + pathway + tufts';
             });
 
             // Visibility Checkboxes
@@ -2069,12 +3221,23 @@
                 ui.lblDistanceMist.textContent = `${Math.round(state.distanceMist * 100)}%`;
                 groundMat.uniforms.uDistanceMist.value = state.distanceMist;
                 getAllArchMaterials().forEach((m) => { m.uniforms.uDistanceMist.value = state.distanceMist; });
+                tunnelArches.forEach((ap) => {
+                    ap.tuftMatL.uniforms.uDistanceMist.value = state.distanceMist;
+                    ap.tuftMatR.uniforms.uDistanceMist.value = state.distanceMist;
+                });
             });
             ui.sliderSeamBlend.addEventListener('input', (e) => {
                 state.seamBlend = parseFloat(e.target.value);
                 ui.lblSeamBlend.textContent = `${Math.round(state.seamBlend * 100)}%`;
                 horizonMat.uniforms.uSeamBlend.value = state.seamBlend;
+                groundMat.uniforms.uSeamBlend.value = state.seamBlend;
                 getAllArchMaterials().forEach((m) => { m.uniforms.uSeamBlend.value = state.seamBlend; });
+                tunnelArches.forEach((ap) => {
+                    ap.shadowMat.uniforms.uSeamBlend.value = state.seamBlend;
+                    ap.tuftShadowMat.uniforms.uSeamBlend.value = state.seamBlend;
+                    ap.tuftMatL.uniforms.uSeamBlend.value = state.seamBlend;
+                    ap.tuftMatR.uniforms.uSeamBlend.value = state.seamBlend;
+                });
             });
             ui.sliderSpawnFade.addEventListener('input', (e) => {
                 state.spawnFade = parseFloat(e.target.value);
@@ -2084,14 +3247,16 @@
                 state.horizonScale = parseFloat(e.target.value);
                 ui.lblHorizonScale.textContent = `${state.horizonScale.toFixed(2)}x`;
                 horizonMesh.scale.set(state.horizonScale, state.horizonScale, 1);
+                horizonMesh.position.y = getHorizonBaseY() + state.horizonY;
             });
             ui.sliderHorizonY.addEventListener('input', (e) => {
                 state.horizonY = parseFloat(e.target.value);
                 ui.lblHorizonY.textContent = state.horizonY.toFixed(1);
-                horizonMesh.position.y = state.horizonY;
+                horizonMesh.position.y = getHorizonBaseY() + state.horizonY;
             });
             ui.chkShowGround.addEventListener('change', (e) => {
                 state.showGround = e.target.checked;
+                ui.visPathway.checked = state.showGround;
                 groundMesh.visible = state.showGround;
             });
             ui.sliderPaintSpeed.addEventListener('input', (e) => {
@@ -2261,36 +3426,66 @@
                         state.horizonBloom = Math.min(1.0, state.horizonBloom + dt * 0.42 * state.paintSpeed);
                     }
                     horizonMat.uniforms.uBloomProgress.value = state.horizonBloom;
-
-                    // Subtle parallax on pinned horizon so it stays anchored at the vanishing point
-                    horizonMesh.position.x = -state.mouseX * 0.35;
-                    horizonMesh.position.y = state.horizonY + state.mouseY * 0.20;
+                    groundMat.uniforms.uBloomProgress.value = state.horizonBloom;
+                    // Subtle parallax on pinned horizon while staying auto-locked to GROUND_Y
+                    horizonMesh.position.x = -state.mouseX * 0.25;
+                    horizonMesh.position.y = getHorizonBaseY() + state.horizonY + state.mouseY * 0.12;
 
                     const moving = state.autoWalk || state.holdWalk || state.keyWalk;
                     const speed = moving ? (state.holdWalk || state.keyWalk ? 5.2 : 2.3) * state.walkSpeed : 0.0;
                     state.walkOffset += speed * dt;
                     groundMat.uniforms.uWalkOffset.value = state.walkOffset;
 
+                    const timeSec = now * 0.001;
                     tunnelArches.forEach((ap) => {
                         ap.mesh.position.z += speed * dt;
+                        // Wrap receding archways seamlessly for an endless forest walk
                         if (ap.mesh.position.z > TUNNEL_NEAR_Z) {
                             ap.mesh.position.z -= TUNNEL_DEPTH;
                         } else if (ap.mesh.position.z < TUNNEL_FAR_Z) {
                             ap.mesh.position.z += TUNNEL_DEPTH;
                         }
+                        // Sync grounded contact shadows & foreground grass tufts tightly to the arch Z
+                        const archZ = ap.mesh.position.z;
+                        ap.shadowL.position.z = archZ - 0.03;
+                        ap.shadowR.position.z = archZ - 0.03;
+                        ap.tuftShadowL.position.z = archZ + 0.025;
+                        ap.tuftShadowR.position.z = archZ + 0.025;
+                        ap.tuftL.position.z = archZ + 0.04;
+                        ap.tuftR.position.z = archZ + 0.04;
 
-                        // Back-to-front Z-sorted renderOrder so soft-edged cutouts blend cleanly
-                        ap.mesh.renderOrder = Math.round((ap.mesh.position.z - TUNNEL_FAR_Z) * 10);
+                        // Back-to-front Z-sorted renderOrder: trunk shadow (-2) < arch (0) < tuft ground shadow (+1) < foreground tuft (+2)
+                        const baseOrder = Math.round((archZ - TUNNEL_FAR_Z) * 10);
+                        ap.mesh.renderOrder = baseOrder;
+                        ap.shadowL.renderOrder = baseOrder - 2;
+                        ap.shadowR.renderOrder = baseOrder - 2;
+                        ap.tuftShadowL.renderOrder = baseOrder + 1;
+                        ap.tuftShadowR.renderOrder = baseOrder + 1;
+                        ap.tuftL.renderOrder = baseOrder + 2;
+                        ap.tuftR.renderOrder = baseOrder + 2;
 
-                        // Distance-Driven Staggered 5-Pass LOD + Soft Emergence Fade at Spawn Line:
-                        const normDist = (ap.mesh.position.z - TUNNEL_FAR_Z) / TUNNEL_DEPTH;
+                        // Distance-Driven Staggered 5-Pass LOD + tighter emergence fade right at spawn line
+                        const normDist = (archZ - TUNNEL_FAR_Z) / TUNNEL_DEPTH;
                         const progress = Math.max(0.0, Math.min(1.0, normDist * 0.90 + 0.16));
                         ap.mat.uniforms.uTimeProgress.value = progress;
 
-                        const fadeSpan = Math.max(0.01, state.spawnFade * 0.30);
+                        const fadeSpan = Math.max(0.01, state.spawnFade * 0.22);
                         const ft = Math.max(0.0, Math.min(1.0, normDist / fadeSpan));
                         const spawnAlpha = state.spawnFade <= 0.001 ? 1.0 : (ft * ft * (3.0 - 2.0 * ft));
                         ap.mat.uniforms.uSpawnAlpha.value = spawnAlpha;
+
+                        ap.shadowMat.uniforms.uSpawnAlpha.value = spawnAlpha;
+                        ap.shadowMat.uniforms.uBloomProgress.value = state.horizonBloom;
+                        ap.tuftShadowMat.uniforms.uSpawnAlpha.value = spawnAlpha;
+                        ap.tuftShadowMat.uniforms.uBloomProgress.value = state.horizonBloom;
+
+                        ap.tuftMatL.uniforms.uSpawnAlpha.value = spawnAlpha;
+                        ap.tuftMatL.uniforms.uBloomProgress.value = state.horizonBloom;
+                        ap.tuftMatL.uniforms.uTime.value = timeSec;
+
+                        ap.tuftMatR.uniforms.uSpawnAlpha.value = spawnAlpha;
+                        ap.tuftMatR.uniforms.uBloomProgress.value = state.horizonBloom;
+                        ap.tuftMatR.uniforms.uTime.value = timeSec;
                     });
 
                     camera.position.x += (state.mouseX * 0.75 - camera.position.x) * 0.06;
